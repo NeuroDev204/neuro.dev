@@ -75,6 +75,12 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: enableRevealScript }} />
+        {/* AdSense site verification: must be in the server-rendered <head>, so no next/script. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7965148254310152"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="antialiased">
         <Providers>{children}</Providers>
