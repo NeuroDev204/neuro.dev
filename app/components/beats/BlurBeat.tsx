@@ -48,13 +48,14 @@ export function BlurBeat({ isActive }: BlurBeatProps) {
                         </span>
                     </div>
 
-                    <div className="aspect-video w-full max-h-[250px] overflow-hidden bg-surface-2 xl:max-h-[340px]">
+                    <div className="aspect-video w-full max-h-[225px] lg:max-h-[235px] overflow-hidden bg-surface-2 xl:max-h-[340px]">
                         <BlurVideo
                             sources={BLUR_DEMO_SOURCES}
                             poster="/blur-demo-poster.webp"
                             pauseLabel={blur.pauseVideo}
                             playLabel={blur.playVideo}
                             durationLabel={blur.durationLabel}
+                            isActive={isActive}
                         />
                     </div>
                 </div>

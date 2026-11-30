@@ -11,7 +11,7 @@ export function Footer() {
                 <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm font-semibold text-fg">
                         <span className="h-2 w-2 rounded-full bg-accent" />
-                        <span>neuro.dev · Pham Van Sy</span>
+                        <span>neuro.dev · © {new Date().getFullYear()} Pham Van Sy (neuro)</span>
                     </div>
                     <p className="font-mono text-xs text-muted">
                         Ho Chi Minh City · Next.js · Rust · Kafka · PhoBERT ONNX
@@ -19,6 +19,14 @@ export function Footer() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-fg-2">
+                    <a
+                        href="https://morphix.neuro.io.vn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-accent"
+                    >
+                        Morphix
+                    </a>
                     <a
                         href="https://github.com/NeuroDev204"
                         target="_blank"

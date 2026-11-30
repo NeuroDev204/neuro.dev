@@ -48,6 +48,7 @@ export function MorphixSimulator() {
                                 <button
                                     key={file.key}
                                     type="button"
+                                    aria-pressed={selected}
                                     onClick={() => handleSelectFile(idx)}
                                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
                                         selected
@@ -101,8 +102,9 @@ export function MorphixSimulator() {
                             const selected = idx === activeActionIndex;
                             return (
                                 <button
-                                    key={action.label}
+                                    key={action.ext}
                                     type="button"
+                                    aria-pressed={selected}
                                     onClick={() => setActiveActionIndex(idx)}
                                     className={`relative flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
                                         selected

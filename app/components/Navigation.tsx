@@ -10,8 +10,6 @@ interface NavigationProps {
     onSelectBeat: (index: number) => void;
 }
 
-const COMPACT_INDICES = new Set([0, 1, 4, 5]);
-
 export function Navigation({
     activeBeat,
     scrollProgress,
@@ -31,14 +29,14 @@ export function Navigation({
 
     return (
         <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-            <div className="wrap flex h-16 items-center justify-between gap-2 lg:gap-4">
+            <div className="wrap flex h-16 items-center justify-between gap-1.5 lg:gap-4">
                 <a
                     href="#intro"
                     onClick={(e) => {
                         e.preventDefault();
                         handleBeatClick(0);
                     }}
-                    className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight text-fg"
+                    className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold tracking-tight text-fg lg:gap-2 lg:text-sm"
                 >
                     <span className="h-2 w-2 rounded-full bg-accent ping-dot relative" />
                     <span>neuro.dev</span>
@@ -49,20 +47,17 @@ export function Navigation({
 
                 <nav
                     aria-label={t.nav.primary}
-                    className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1 md:flex lg:gap-1"
+                    className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/80 p-0.5 md:flex lg:gap-1 lg:p-1"
                 >
                     {t.nav.beats.map((label, index) => {
                         const isActive = activeBeat === index;
-                        const hideAtMd = !COMPACT_INDICES.has(index);
                         return (
                             <button
-                                key={label}
+                                key={index}
                                 type="button"
                                 onClick={() => handleBeatClick(index)}
                                 aria-current={isActive ? "step" : undefined}
-                                className={`${
-                                    hideAtMd ? "hidden lg:inline-flex" : "inline-flex"
-                                } relative shrink-0 items-center whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium transition-colors lg:px-2.5 lg:text-[13px] ${
+                                className={`inline-flex relative shrink-0 items-center whitespace-nowrap rounded-full px-1.5 py-1 text-[11px] font-medium transition-colors lg:px-2.5 lg:text-[13px] ${
                                     isActive
                                         ? "text-surface"
                                         : "text-fg-2 hover:text-fg"
@@ -85,9 +80,11 @@ export function Navigation({
                     })}
                 </nav>
 
-                <div className="hidden shrink-0 items-center gap-1.5 md:flex lg:gap-2">
+                <div className="hidden shrink-0 items-center gap-1 md:flex lg:gap-2">
                     <a
                         href="/api/download-cv"
+                        aria-label={t.nav.cv}
+                        title={t.nav.cv}
                         className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-2 py-1.5 font-mono text-xs font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg lg:px-3"
                     >
                         <svg
@@ -100,19 +97,19 @@ export function Navigation({
                         >
                             <path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M2.5 12.5h11" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        <span>{t.nav.cv}</span>
+                        <span className="hidden lg:inline">{t.nav.cv}</span>
                     </a>
 
                     <div
                         role="group"
                         aria-label={t.nav.language}
-                        className="inline-flex shrink-0 items-center rounded-full border border-line bg-surface p-0.5 font-mono text-[11px]"
+                        className="inline-flex shrink-0 items-center rounded-full border border-line bg-surface p-0.5 font-mono text-[10px] lg:text-[11px]"
                     >
                         <button
                             type="button"
                             onClick={() => toggleLanguage("en")}
                             aria-pressed={language === "en"}
-                            className={`rounded-full px-2 py-1 whitespace-nowrap transition-colors ${
+                            className={`rounded-full px-1.5 py-1 whitespace-nowrap transition-colors lg:px-2 ${
                                 language === "en"
                                     ? "bg-fg font-semibold text-surface"
                                     : "text-muted hover:text-fg"
@@ -124,7 +121,7 @@ export function Navigation({
                             type="button"
                             onClick={() => toggleLanguage("vi")}
                             aria-pressed={language === "vi"}
-                            className={`rounded-full px-2 py-1 whitespace-nowrap transition-colors ${
+                            className={`rounded-full px-1.5 py-1 whitespace-nowrap transition-colors lg:px-2 ${
                                 language === "vi"
                                     ? "bg-fg font-semibold text-surface"
                                     : "text-muted hover:text-fg"
@@ -137,7 +134,7 @@ export function Navigation({
                     <button
                         type="button"
                         onClick={() => handleBeatClick(t.nav.beats.length - 1)}
-                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-accent-fg transition-colors hover:bg-accent-hover lg:px-4"
+                        className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-2.5 py-1.5 text-[11px] font-medium text-accent-fg transition-colors hover:bg-accent-hover lg:px-4 lg:text-xs"
                     >
                         {t.nav.cta}
                     </button>
@@ -220,7 +217,7 @@ export function Navigation({
                                 const isActive = activeBeat === index;
                                 return (
                                     <button
-                                        key={label}
+                                        key={index}
                                         type="button"
                                         onClick={() => handleBeatClick(index)}
                                         className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${

@@ -10,7 +10,6 @@ import {
 import {
     motion,
     useMotionValueEvent,
-    useReducedMotion,
     useScroll,
     useSpring,
     useTransform,
@@ -102,7 +101,7 @@ function BeatLayer({
         <motion.div
             style={{ opacity, y, scale }}
             data-beat-index={index}
-            aria-hidden={!isActive}
+            data-beat-active={isActive ? "true" : "false"}
             onFocusCapture={() => {
                 if (!isActive) {
                     onFocusJump(index);
@@ -117,7 +116,7 @@ function BeatLayer({
                 className="pointer-events-none absolute inset-0 transition-opacity duration-500"
                 style={{ background: TONE_GLOWS[tone] }}
             />
-            <div className="wrap relative z-10 w-full py-3 xl:py-6">{children}</div>
+            <div className="wrap relative z-10 w-full py-3 pb-14 xl:py-6 xl:pb-12">{children}</div>
         </motion.div>
     );
 }
@@ -130,18 +129,26 @@ export function ScrollStage({
     scrollProgress,
     onRegisterJump,
 }: ScrollStageProps) {
-    const prefersReducedMotion = useReducedMotion();
     const runwayRef = useRef<HTMLDivElement>(null);
     const [viewportEligible, setViewportEligible] = useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
     useEffect(() => {
-        const mq = window.matchMedia(
+        const vpMq = window.matchMedia(
             "(min-width: 1024px) and (min-height: 720px)",
         );
-        const update = () => setViewportEligible(mq.matches);
+        const rmMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const update = () => {
+            setViewportEligible(vpMq.matches);
+            setPrefersReducedMotion(rmMq.matches);
+        };
         update();
-        mq.addEventListener("change", update);
-        return () => mq.removeEventListener("change", update);
+        vpMq.addEventListener("change", update);
+        rmMq.addEventListener("change", update);
+        return () => {
+            vpMq.removeEventListener("change", update);
+            rmMq.removeEventListener("change", update);
+        };
     }, []);
 
     const isStageActive = viewportEligible && !prefersReducedMotion;
@@ -244,7 +251,9 @@ export function ScrollStage({
                     top: targetY,
                     behavior: instant ? "instant" : "smooth",
                 });
-                onActiveBeatChange(clamped);
+                if (instant) {
+                    onActiveBeatChange(clamped);
+                }
                 return;
             }
 

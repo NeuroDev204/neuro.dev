@@ -15,6 +15,7 @@ interface BlurVideoProps {
     pauseLabel: string;
     playLabel: string;
     durationLabel?: string;
+    isActive?: boolean;
 }
 
 /**
@@ -22,32 +23,47 @@ interface BlurVideoProps {
  * decoding in the background. A visible pause control satisfies WCAG 2.2.2 for
  * auto-playing motion; reduced-motion users get a paused video they can start themselves.
  */
-export default function BlurVideo({ sources, poster, pauseLabel, playLabel, durationLabel }: BlurVideoProps) {
+export default function BlurVideo({
+    sources,
+    poster,
+    pauseLabel,
+    playLabel,
+    durationLabel,
+    isActive = true,
+}: BlurVideoProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const userPausedRef = useRef<boolean>(false);
+    const [isIntersecting, setIsIntersecting] = useState<boolean>(false);
     const [isPlaying, setIsPlaying] = useState<boolean>(false);
     const [isUnplayable, setIsUnplayable] = useState<boolean>(false);
 
     useEffect(() => {
         const video = videoRef.current;
         if (!video) return;
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting && !userPausedRef.current && !prefersReducedMotion) {
-                    video.play().catch((error: unknown) => {
-                        console.warn("Blur demo autoplay blocked:", error);
-                    });
-                } else {
-                    video.pause();
-                }
+                setIsIntersecting(entry.isIntersecting);
             },
             { threshold: 0.35 },
         );
         observer.observe(video);
         return () => observer.disconnect();
     }, []);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (isActive && isIntersecting && !userPausedRef.current && !prefersReducedMotion) {
+            video.play().catch((error: unknown) => {
+                console.warn("Blur demo autoplay blocked:", error);
+            });
+        } else {
+            video.pause();
+        }
+    }, [isActive, isIntersecting]);
 
     const togglePlayback = (): void => {
         const video = videoRef.current;

@@ -19,8 +19,8 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [projectTypeIndex, setProjectTypeIndex] = useState(0);
-    const [budgetIndex, setBudgetIndex] = useState(0);
-    const [timelineIndex, setTimelineIndex] = useState(0);
+    const [budgetIndex, setBudgetIndex] = useState<number | null>(null);
+    const [timelineIndex, setTimelineIndex] = useState<number | null>(null);
     const [message, setMessage] = useState("");
     const [status, setStatus] = useState<
         "idle" | "sending" | "sent" | "error"
@@ -37,8 +37,14 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
             email,
             projectType:
                 enForm.projectTypes[projectTypeIndex] ?? enForm.projectTypes[0],
-            budget: enForm.budgets[budgetIndex] ?? enForm.budgets[0],
-            timeline: enForm.timelines[timelineIndex] ?? enForm.timelines[0],
+            budget:
+                budgetIndex === null
+                    ? "Not specified"
+                    : (enForm.budgets[budgetIndex] ?? "Not specified"),
+            timeline:
+                timelineIndex === null
+                    ? "Not specified"
+                    : (enForm.timelines[timelineIndex] ?? "Not specified"),
             message,
         };
 
@@ -144,6 +150,8 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
                             </span>
                             <input
                                 type="text"
+                                name="name"
+                                autoComplete="name"
                                 required
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
@@ -157,6 +165,8 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
                             </span>
                             <input
                                 type="email"
+                                name="email"
+                                autoComplete="email"
                                 required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -192,22 +202,26 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
                         </div>
                     </div>
 
-                    <div className="grid gap-3 sm:grid-cols-2">
-                        <div className="space-y-1.5">
-                            <span className="block font-mono text-[11px] font-medium text-fg-2">
-                                {form.budgetAndTimeline}{" "}
-                                <span className="text-muted">
-                                    {form.optionalLabel}
-                                </span>
+                    <div className="space-y-1.5">
+                        <span className="block font-mono text-[11px] font-medium text-fg-2">
+                            {form.budgetAndTimeline}{" "}
+                            <span className="text-muted">
+                                {form.optionalLabel}
                             </span>
+                        </span>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap gap-1.5">
                                 {form.budgets.map((label, idx) => {
                                     const selected = idx === budgetIndex;
                                     return (
                                         <button
-                                            key={label}
+                                            key={idx}
                                             type="button"
-                                            onClick={() => setBudgetIndex(idx)}
+                                            onClick={() =>
+                                                setBudgetIndex((prev) =>
+                                                    prev === idx ? null : idx,
+                                                )
+                                            }
                                             aria-pressed={selected}
                                             className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] transition-colors ${
                                                 selected
@@ -220,20 +234,19 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
                                     );
                                 })}
                             </div>
-                        </div>
 
-                        <div className="space-y-1.5">
-                            <span className="block font-mono text-[11px] font-medium text-muted sm:text-right">
-                                {form.timelines[timelineIndex]}
-                            </span>
-                            <div className="flex flex-wrap gap-1.5 sm:justify-end">
+                            <div className="flex flex-wrap gap-1.5">
                                 {form.timelines.map((label, idx) => {
                                     const selected = idx === timelineIndex;
                                     return (
                                         <button
-                                            key={label}
+                                            key={idx}
                                             type="button"
-                                            onClick={() => setTimelineIndex(idx)}
+                                            onClick={() =>
+                                                setTimelineIndex((prev) =>
+                                                    prev === idx ? null : idx,
+                                                )
+                                            }
                                             aria-pressed={selected}
                                             className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] transition-colors ${
                                                 selected
@@ -254,6 +267,7 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
                             {form.message}
                         </span>
                         <textarea
+                            name="message"
                             rows={3}
                             required
                             value={message}
@@ -273,12 +287,12 @@ export function ContactBeat({ isActive }: ContactBeatProps) {
                         </button>
 
                         {status === "sent" && (
-                            <p className="text-xs font-medium text-success">
+                            <p role="status" className="text-xs font-medium text-success">
                                 {form.sent}
                             </p>
                         )}
                         {status === "error" && (
-                            <p className="text-xs font-medium text-danger">
+                            <p role="alert" className="text-xs font-medium text-danger">
                                 {form.errorLead}{" "}
                                 <a
                                     href="mailto:phamvansy204@gmail.com"
