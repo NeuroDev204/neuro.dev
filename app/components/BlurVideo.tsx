@@ -111,7 +111,7 @@ export default function BlurVideo({
                     type="button"
                     onClick={togglePlayback}
                     aria-label={actionText}
-                    className="absolute right-3 bottom-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-900/12 bg-white/92 px-3 py-1.5 font-mono text-[11.5px] font-semibold text-fg shadow-md backdrop-blur-sm transition-colors hover:bg-white"
+                    className="absolute right-3 bottom-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface/90 px-3 py-1.5 font-mono text-[11.5px] font-semibold text-fg shadow-md backdrop-blur-sm transition-colors hover:bg-surface"
                 >
                     {isPlaying ? <LuPause className="size-3.5" aria-hidden /> : <LuPlay className="size-3.5" aria-hidden />}
                     <span>
