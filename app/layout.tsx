@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     locale: "en_US",
-    images: [{ url: "/profile.webp", width: 500, height: 462, alt: "Pham Van Sy" }],
+    images: [{ url: "/profile.webp", width: 1000, height: 924, alt: "Pham Van Sy" }],
   },
   twitter: {
     card: "summary_large_image",
