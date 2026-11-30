@@ -1,27 +1,18 @@
 "use client";
 
-import type { IconType } from "react-icons";
-import { LuArrowRight, LuBrainCircuit, LuLayoutList, LuMessageSquare, LuShieldCheck, LuWorkflow } from "react-icons/lu";
+import Image from "next/image";
+import { LuArrowDownToLine, LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import { useLanguage } from "../i18n";
 
-// Icons follow the order of t.hero.pipeline.steps; the highlighted step is the model call.
-const PIPELINE_ICONS: IconType[] = [LuMessageSquare, LuWorkflow, LuBrainCircuit, LuShieldCheck, LuLayoutList];
-const MODEL_STEP_INDEX = 2;
-
-const STACK: string[] = [
+const CORE_STACK: string[] = [
     "Python",
     "PyTorch",
-    "Transformers",
-    "ONNX Runtime",
+    "ONNX",
     "FastAPI",
-    "Gemini API",
     "Spring Boot",
     "Kafka",
+    "Rust",
     "Redis",
-    "PostgreSQL",
-    "MongoDB",
-    "Neo4j",
-    "Keycloak",
     "Docker",
     "Next.js",
     "TypeScript",
@@ -29,112 +20,170 @@ const STACK: string[] = [
 
 export default function Hero() {
     const { t } = useLanguage();
+    const { profile, architecture } = t.hero;
 
     return (
-        <>
-            <section id="top" className="relative overflow-hidden">
-                <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
-                <div className="aurora pointer-events-none absolute -top-40 right-[-10%] size-[640px]" aria-hidden />
-                <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-28 lg:pt-24">
+        <section className="py-6 lg:py-7">
+            <div className="grid items-stretch gap-4.5 lg:grid-cols-[1.2fr_0.8fr] min-[1360px]:grid-cols-[1.35fr_0.85fr_0.8fr]">
+                {/* Left Card: Positioning, CTAs, and Verified Benchmarks */}
+                <div className="studio-card flex flex-col justify-between gap-6 bg-[linear-gradient(165deg,#ffffff_62%,#f0fdfa_100%)] p-6 sm:p-9 lg:p-10">
                     <div>
-                        <p className="fade-up inline-flex h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-[13px] text-fg-2">
-                            <span className="ping-dot relative size-2 rounded-full bg-accent" />
+                        <p className="inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent">
+                            <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden />
                             {t.hero.badge}
                         </p>
-                        <h1
-                            className="fade-up mt-6 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[64px]"
-                            style={{ "--delay": "80ms" } as React.CSSProperties}
-                        >
-                            {t.hero.titleLead} <span className="text-gradient">{t.hero.titleAccent}</span>
+
+                        <h1 className="mt-4 max-w-[18ch] text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-fg sm:text-5xl xl:text-[54px]">
+                            {t.hero.title}
                         </h1>
-                        <p
-                            className="fade-up mt-6 max-w-xl text-[17px] leading-relaxed text-fg-2"
-                            style={{ "--delay": "160ms" } as React.CSSProperties}
-                        >
+
+                        <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-fg-2 sm:text-[16.5px]">
                             {t.hero.description}
                         </p>
-                        <div className="fade-up mt-8 flex flex-wrap gap-3" style={{ "--delay": "240ms" } as React.CSSProperties}>
+
+                        <div className="mt-6 flex flex-wrap items-center gap-2.5">
                             <a
                                 href="#contact"
-                                className="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-[15px] font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+                                className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4.5 text-sm font-semibold text-accent-fg shadow-[0_4px_14px_-4px_rgb(15_118_110/0.45)] transition-all hover:bg-accent-hover active:translate-y-px"
                             >
                                 {t.hero.primaryCta}
                                 <LuArrowRight className="size-4" aria-hidden />
                             </a>
                             <a
                                 href="#work"
-                                className="inline-flex h-11 items-center rounded-lg border border-line-strong px-5 text-[15px] font-medium text-fg transition-colors hover:bg-white/5"
+                                className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-4.5 text-sm font-semibold text-fg transition-colors hover:bg-bg-soft"
                             >
                                 {t.hero.secondaryCta}
                             </a>
+                            <a
+                                href="/api/download-cv"
+                                className="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 font-mono text-[13px] font-medium text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent"
+                            >
+                                {t.hero.cvCta}
+                                <LuArrowDownToLine className="size-3.5" aria-hidden />
+                            </a>
                         </div>
-                        <dl
-                            className="fade-up mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6"
-                            style={{ "--delay": "320ms" } as React.CSSProperties}
-                        >
-                            {t.hero.stats.map((stat) => (
-                                <div key={stat.value} className="flex flex-col-reverse justify-end">
-                                    <dt className="mt-1 text-[13px] leading-snug text-muted">{stat.label}</dt>
-                                    <dd className="font-mono text-2xl font-medium">{stat.value}</dd>
+                    </div>
+
+                    <dl className="grid grid-cols-1 gap-4 border-t border-line pt-5 sm:grid-cols-3">
+                        {t.hero.metrics.map((metric) => (
+                            <div key={metric.value} className="flex flex-col-reverse justify-end">
+                                <dt className="mt-1 text-[12.5px] leading-snug text-muted">{metric.label}</dt>
+                                <dd className="font-mono text-[22px] font-bold tracking-tight text-accent">{metric.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+
+                {/* Center Card (Wide Desktop): Blur Live Pipeline + Core Stack */}
+                <div className="studio-card hidden flex-col justify-between gap-4 p-6 min-[1360px]:flex">
+                    <div>
+                        <p className="font-mono text-[11.5px] font-semibold tracking-[0.08em] text-accent uppercase">
+                            {architecture.eyebrow}
+                        </p>
+                        <ol className="mt-3 grid gap-2">
+                            {architecture.steps.map((step) => (
+                                <li
+                                    key={step.detail}
+                                    className={`flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 ${
+                                        step.highlight
+                                            ? "border-accent-border bg-accent-soft"
+                                            : "border-line bg-bg-soft"
+                                    }`}
+                                >
+                                    <div className="min-w-0">
+                                        <p className="text-[13px] font-semibold text-fg">{step.title}</p>
+                                        <p className="truncate font-mono text-[11px] text-muted">{step.detail}</p>
+                                    </div>
+                                    <span
+                                        className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                                            step.highlight
+                                                ? "border-accent-border bg-surface text-accent"
+                                                : "border-line bg-surface text-fg-2"
+                                        }`}
+                                    >
+                                        {step.tag}
+                                    </span>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+
+                    <div className="border-t border-line pt-3.5">
+                        <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-muted uppercase">
+                            {t.hero.stackLabel}
+                        </p>
+                        <ul className="mt-2 flex flex-wrap gap-1.5 font-mono text-[11px] font-semibold text-fg-2">
+                            {CORE_STACK.map((item) => (
+                                <li key={item} className="rounded-md border border-line bg-bg-soft px-2 py-1">
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+
+                {/* Right Card: Cropped HUTECH Portrait + Updated AIDT Credentials */}
+                <aside className="group studio-card flex flex-col overflow-hidden">
+                    <div className="relative aspect-[500/390] w-full overflow-hidden border-b border-line bg-surface-2">
+                        <Image
+                            src="/profile.webp"
+                            alt={profile.photoAlt}
+                            width={500}
+                            height={462}
+                            priority
+                            sizes="(min-width: 1360px) 26vw, (min-width: 1024px) 38vw, 94vw"
+                            className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 group-hover:scale-[1.025]"
+                        />
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between gap-3.5 p-5">
+                        <div className="flex items-baseline justify-between gap-2">
+                            <h2 className="text-[17px] font-bold tracking-tight text-fg">{profile.name}</h2>
+                            <span className="font-mono text-xs font-semibold text-accent">{profile.role}</span>
+                        </div>
+
+                        <dl className="grid grid-cols-1 gap-x-3 gap-y-2.5 border-t border-line pt-3 text-xs text-fg-2 sm:grid-cols-2">
+                            {profile.credentials.map((cred) => (
+                                <div key={cred.label}>
+                                    <dt className="text-[11.5px] font-semibold text-fg">{cred.label}</dt>
+                                    <dd className="mt-0.5 leading-snug">{cred.value}</dd>
                                 </div>
                             ))}
                         </dl>
-                    </div>
 
-                    {/* Real Blur moderation flow; the packet animation shows a comment travelling through it. */}
-                    <div
-                        className="fade-up spotlight rounded-2xl border border-line bg-surface/80 p-5 backdrop-blur-sm sm:p-6"
-                        style={{ "--delay": "200ms" } as React.CSSProperties}
-                    >
-                        <p className="font-mono text-xs text-muted">{t.hero.pipeline.title}</p>
-                        <ol className="relative mt-6 grid gap-5">
-                            <span className="absolute bottom-4 left-4 top-4 w-px bg-line-strong" aria-hidden>
-                                <span className="pipeline-packet absolute -left-[3px] size-[7px] rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
-                            </span>
-                            {t.hero.pipeline.steps.map((step, index) => {
-                                const Icon = PIPELINE_ICONS[index];
-                                const isModelStep = index === MODEL_STEP_INDEX;
-                                return (
-                                    <li key={step.detail} className="relative flex items-center gap-4">
-                                        <span
-                                            className={`grid size-8 shrink-0 place-items-center rounded-lg border ${
-                                                isModelStep
-                                                    ? "border-accent/40 bg-accent-soft text-accent"
-                                                    : "border-line bg-surface-2 text-fg-2"
-                                            }`}
-                                        >
-                                            <Icon className="size-4" aria-hidden />
-                                        </span>
-                                        <div className="min-w-0 flex-1">
-                                            <p className="text-sm font-medium">{step.title}</p>
-                                            <p className="font-mono text-xs text-muted">{step.detail}</p>
-                                        </div>
-                                        {step.badge && (
-                                            <span className="rounded-md bg-accent-soft px-2 py-1 font-mono text-xs text-accent">
-                                                {step.badge}
-                                            </span>
-                                        )}
-                                    </li>
-                                );
-                            })}
-                        </ol>
+                        <div className="flex flex-wrap gap-1.5 border-t border-line pt-3 font-mono text-[11px] font-semibold">
+                            <a
+                                href="https://github.com/NeuroDev204"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md border border-line bg-bg-soft px-2.5 py-1 text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
+                            >
+                                {profile.github}
+                                <LuArrowUpRight className="size-3" aria-hidden />
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/in/syvan2004/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md border border-line bg-bg-soft px-2.5 py-1 text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
+                            >
+                                {profile.linkedin}
+                                <LuArrowUpRight className="size-3" aria-hidden />
+                            </a>
+                            <a
+                                href="https://morphix.neuro.io.vn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 text-accent transition-colors hover:bg-accent-mid/60"
+                            >
+                                {profile.morphix}
+                                <LuArrowUpRight className="size-3" aria-hidden />
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </section>
-
-            <section className="border-y border-line bg-surface/40 py-6" aria-label={t.stack.label}>
-                <div className="marquee mx-auto max-w-6xl overflow-hidden">
-                    {/* The list is rendered twice so the -50% translate loops seamlessly. */}
-                    {/* Spacing is padding, not gap, so both halves are exactly equal width and the loop never jumps. */}
-                    <ul className="marquee-track flex w-max font-mono text-sm text-muted">
-                        {[...STACK, ...STACK].map((name, index) => (
-                            <li key={`${name}-${index}`} className="pr-10" aria-hidden={index >= STACK.length || undefined}>
-                                {name}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-        </>
+                </aside>
+            </div>
+        </section>
     );
 }

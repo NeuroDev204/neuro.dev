@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LuMenu, LuX } from "react-icons/lu";
+import { LuArrowDownToLine, LuMenu, LuX } from "react-icons/lu";
 import { useLanguage } from "../i18n";
 import type { Language } from "../i18n";
 
@@ -12,10 +12,10 @@ export default function Navigation() {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
     const links: { href: string; label: string }[] = [
-        { href: "#about", label: t.nav.about },
-        { href: "#services", label: t.nav.services },
         { href: "#work", label: t.nav.work },
+        { href: "#capabilities", label: t.nav.capabilities },
         { href: "#process", label: t.nav.process },
+        { href: "#contact", label: t.nav.contact },
     ];
 
     useEffect(() => {
@@ -31,13 +31,17 @@ export default function Navigation() {
 
     return (
         <>
-            <header className="sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl">
-                <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-                    <a href="#top" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
-                        <span className="grid size-8 place-items-center rounded-lg bg-accent font-mono text-[15px] font-bold text-accent-fg">
+            <header className="sticky top-0 z-40 border-b border-line bg-surface/88 backdrop-blur-md">
+                <div className="wrap flex h-16 items-center justify-between gap-4">
+                    <a
+                        href="#top"
+                        className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                        <span className="grid size-8 place-items-center rounded-lg bg-accent font-mono text-[14px] font-bold text-accent-fg shadow-[0_4px_12px_-2px_rgb(15_118_110/0.35)]">
                             N
                         </span>
-                        neuro
+                        <span>neuro</span>
+                        <span className="hidden text-[13px] font-normal text-muted sm:inline">· Pham Van Sy</span>
                     </a>
 
                     <nav className="hidden items-center gap-1 md:flex" aria-label={t.nav.primary}>
@@ -45,7 +49,7 @@ export default function Navigation() {
                             <a
                                 key={link.href}
                                 href={link.href}
-                                className="rounded-lg px-3 py-2 text-sm text-fg-2 transition-colors hover:bg-white/5 hover:text-fg"
+                                className="rounded-lg px-3.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                                 {link.label}
                             </a>
@@ -53,8 +57,16 @@ export default function Navigation() {
                     </nav>
 
                     <div className="flex items-center gap-2">
+                        <a
+                            href="/api/download-cv"
+                            className="hidden h-9 items-center gap-1.5 rounded-lg px-3 font-mono text-[13px] font-medium text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent sm:inline-flex"
+                        >
+                            <LuArrowDownToLine className="size-3.5" aria-hidden />
+                            {t.nav.cv}
+                        </a>
+
                         <div
-                            className="flex h-9 items-center overflow-hidden rounded-lg border border-line font-mono text-sm"
+                            className="inline-flex h-9 items-center rounded-lg border border-line bg-surface-2 p-0.5 font-mono text-xs"
                             role="group"
                             aria-label={t.nav.language}
                         >
@@ -64,27 +76,31 @@ export default function Navigation() {
                                     type="button"
                                     aria-pressed={language === code}
                                     onClick={() => setLanguage(code)}
-                                    className={`h-full px-3 uppercase transition-colors ${
-                                        language === code ? "bg-white/10 text-fg" : "text-muted hover:text-fg"
+                                    className={`h-full cursor-pointer rounded-md px-2.5 font-semibold uppercase transition-colors ${
+                                        language === code
+                                            ? "bg-surface text-fg shadow-xs"
+                                            : "text-muted hover:text-fg"
                                     }`}
                                 >
                                     {code}
                                 </button>
                             ))}
                         </div>
+
                         <a
                             href="#contact"
-                            className="hidden h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover sm:inline-flex"
+                            className="hidden h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-[13px] font-semibold text-accent-fg shadow-[0_4px_14px_-4px_rgb(15_118_110/0.45)] transition-all hover:bg-accent-hover active:translate-y-px sm:inline-flex"
                         >
                             {t.nav.cta}
                         </a>
+
                         <button
                             type="button"
                             onClick={() => setIsMenuOpen(true)}
                             aria-label={t.nav.openMenu}
                             aria-expanded={isMenuOpen}
                             aria-controls="mobile-menu"
-                            className="grid size-9 place-items-center rounded-lg border border-line text-fg-2 hover:text-fg md:hidden"
+                            className="grid size-9 cursor-pointer place-items-center rounded-lg border border-line bg-surface text-fg-2 transition-colors hover:border-line-strong hover:text-fg md:hidden"
                         >
                             <LuMenu className="size-[18px]" aria-hidden />
                         </button>
@@ -92,9 +108,8 @@ export default function Navigation() {
                 </div>
             </header>
 
-            {/* Mobile menu: drops from the top over a scrim; Esc, scrim click or a link closes it. */}
             <div
-                className={`fixed inset-0 z-50 bg-black/60 transition-opacity duration-300 md:hidden ${
+                className={`fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs transition-opacity duration-200 md:hidden ${
                     isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
                 onClick={closeMenu}
@@ -106,17 +121,17 @@ export default function Navigation() {
                 aria-modal="true"
                 aria-label={t.nav.menu}
                 inert={!isMenuOpen}
-                className={`fixed inset-x-0 top-0 z-50 border-b border-line-strong bg-surface-2 px-4 pb-6 pt-4 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.8)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+                className={`fixed inset-x-0 top-0 z-50 border-b border-line-strong bg-surface px-4 pb-6 pt-4 shadow-xl transition-transform duration-200 ease-out md:hidden ${
                     isMenuOpen ? "translate-y-0" : "-translate-y-full"
                 }`}
             >
                 <div className="mb-4 flex h-9 items-center justify-between">
-                    <span className="text-sm font-semibold">{t.nav.menu}</span>
+                    <span className="text-sm font-semibold text-fg">{t.nav.menu}</span>
                     <button
                         type="button"
                         onClick={closeMenu}
                         aria-label={t.nav.closeMenu}
-                        className="grid size-9 place-items-center rounded-lg text-fg-2 hover:text-fg"
+                        className="grid size-9 cursor-pointer place-items-center rounded-lg text-fg-2 hover:bg-surface-2 hover:text-fg"
                     >
                         <LuX className="size-[18px]" aria-hidden />
                     </button>
@@ -127,19 +142,29 @@ export default function Navigation() {
                             key={link.href}
                             href={link.href}
                             onClick={closeMenu}
-                            className="rounded-lg px-3 py-3 text-fg-2 hover:bg-white/5 hover:text-fg"
+                            className="rounded-lg px-3 py-3 font-medium text-fg-2 hover:bg-surface-2 hover:text-fg"
                         >
                             {link.label}
                         </a>
                     ))}
                 </nav>
-                <a
-                    href="#contact"
-                    onClick={closeMenu}
-                    className="mt-4 flex h-11 items-center justify-center rounded-lg bg-accent text-sm font-medium text-accent-fg"
-                >
-                    {t.nav.cta}
-                </a>
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                    <a
+                        href="/api/download-cv"
+                        onClick={closeMenu}
+                        className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-surface text-sm font-semibold text-fg"
+                    >
+                        <LuArrowDownToLine className="size-4" aria-hidden />
+                        {t.nav.cv}
+                    </a>
+                    <a
+                        href="#contact"
+                        onClick={closeMenu}
+                        className="flex h-11 items-center justify-center rounded-lg bg-accent text-sm font-semibold text-accent-fg"
+                    >
+                        {t.nav.cta}
+                    </a>
+                </div>
             </div>
         </>
     );
