@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { LuArrowUpRight, LuCheck, LuGithub } from "react-icons/lu";
 import { useLanguage } from "../i18n";
 import BlurVideo from "./BlurVideo";
@@ -64,23 +65,34 @@ export default function Work() {
                     </div>
 
                     <div className="flex flex-1 flex-col gap-3 p-6">
-                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold">
-                            {morphix.badges.map((badge, index) => (
-                                <span
-                                    key={badge}
-                                    className={
-                                        index === 0
-                                            ? "inline-flex items-center gap-1.5 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 text-accent"
-                                            : pillClass
-                                    }
-                                >
-                                    {index === 0 && <span className="size-1.5 rounded-full bg-accent" aria-hidden />}
-                                    {badge}
-                                </span>
-                            ))}
+                        <div className="flex items-start gap-3.5">
+                            <Image
+                                src="/logos/morphix.svg"
+                                alt="Morphix logo"
+                                width={44}
+                                height={44}
+                                className="size-11 shrink-0 rounded-xl shadow-xs"
+                            />
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold">
+                                    {morphix.badges.map((badge, index) => (
+                                        <span
+                                            key={badge}
+                                            className={
+                                                index === 0
+                                                    ? "inline-flex items-center gap-1.5 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 text-accent"
+                                                    : pillClass
+                                            }
+                                        >
+                                            {index === 0 && <span className="size-1.5 rounded-full bg-accent" aria-hidden />}
+                                            {badge}
+                                        </span>
+                                    ))}
+                                </div>
+                                <h3 className="mt-2 text-xl font-bold tracking-tight text-fg">{morphix.title}</h3>
+                            </div>
                         </div>
 
-                        <h3 className="text-xl font-bold tracking-tight text-fg">{morphix.title}</h3>
                         <p className="text-[14.5px] leading-relaxed text-fg-2">{morphix.description}</p>
 
                         <ul className="grid gap-1.5 text-[13.5px] text-fg-2">
@@ -150,16 +162,27 @@ export default function Work() {
                         </div>
                     </div>
 
-                    <div className="flex flex-col gap-3 p-6">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                            {blur.badges.map((badge) => (
-                                <span key={badge} className={pillClass}>
-                                    {badge}
-                                </span>
-                            ))}
+                    <div className="flex flex-1 flex-col gap-3 p-6">
+                        <div className="flex items-start gap-3.5">
+                            <Image
+                                src="/blur.webp"
+                                alt="Blur logo"
+                                width={44}
+                                height={44}
+                                className="size-11 shrink-0 rounded-xl border border-line object-cover shadow-xs"
+                            />
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {blur.badges.map((badge) => (
+                                        <span key={badge} className={pillClass}>
+                                            {badge}
+                                        </span>
+                                    ))}
+                                </div>
+                                <h3 className="mt-2 text-xl font-bold tracking-tight text-fg">{blur.title}</h3>
+                            </div>
                         </div>
 
-                        <h3 className="text-xl font-bold tracking-tight text-fg">{blur.title}</h3>
                         <p className="text-[14.5px] leading-relaxed text-fg-2">{blur.description}</p>
 
                         <ul className="grid gap-1.5 text-[13.5px] text-fg-2">
@@ -226,15 +249,26 @@ export default function Work() {
                     </div>
 
                     <div className="min-w-0">
-                        <div className="mb-1.5 flex flex-wrap gap-1.5">
-                            {ecommerce.badges.map((badge) => (
-                                <span key={badge} className={pillClass}>
-                                    {badge}
-                                </span>
-                            ))}
+                        <div className="flex items-start gap-3">
+                            <Image
+                                src="/ecommerce.jpg"
+                                alt="Neuro Ecommerce API logo"
+                                width={40}
+                                height={40}
+                                className="size-10 shrink-0 rounded-xl border border-line bg-surface object-contain p-0.5 shadow-xs"
+                            />
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap gap-1.5">
+                                    {ecommerce.badges.map((badge) => (
+                                        <span key={badge} className={pillClass}>
+                                            {badge}
+                                        </span>
+                                    ))}
+                                </div>
+                                <h3 className="mt-1.5 text-[17px] font-bold text-fg">{ecommerce.title}</h3>
+                            </div>
                         </div>
-                        <h3 className="text-[17px] font-bold text-fg">{ecommerce.title}</h3>
-                        <p className="mt-1 text-[13.5px] leading-relaxed text-fg-2">{ecommerce.description}</p>
+                        <p className="mt-2 text-[13.5px] leading-relaxed text-fg-2">{ecommerce.description}</p>
                         <a
                             href={ECOMMERCE_REPO_URL}
                             target="_blank"
@@ -281,15 +315,26 @@ export default function Work() {
                     </div>
 
                     <div className="min-w-0">
-                        <div className="mb-1.5 flex flex-wrap gap-1.5">
-                            {coral.badges.map((badge) => (
-                                <span key={badge} className={pillClass}>
-                                    {badge}
-                                </span>
-                            ))}
+                        <div className="flex items-start gap-3">
+                            <Image
+                                src="/logos/coral.svg"
+                                alt="Coral logo"
+                                width={40}
+                                height={40}
+                                className="size-10 shrink-0 rounded-xl border border-line bg-surface object-contain p-1.5 shadow-xs"
+                            />
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap gap-1.5">
+                                    {coral.badges.map((badge) => (
+                                        <span key={badge} className={pillClass}>
+                                            {badge}
+                                        </span>
+                                    ))}
+                                </div>
+                                <h3 className="mt-1.5 text-[17px] font-bold text-fg">{coral.title}</h3>
+                            </div>
                         </div>
-                        <h3 className="text-[17px] font-bold text-fg">{coral.title}</h3>
-                        <p className="mt-1 text-[13.5px] leading-relaxed text-fg-2">{coral.description}</p>
+                        <p className="mt-2 text-[13.5px] leading-relaxed text-fg-2">{coral.description}</p>
                         <a
                             href={CORAL_REPO_URL}
                             target="_blank"
