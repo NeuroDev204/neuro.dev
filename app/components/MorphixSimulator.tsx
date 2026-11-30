@@ -1,157 +1,170 @@
 "use client";
 
 import { useState } from "react";
-import { LuArrowRight, LuCheck, LuChevronRight, LuFileText, LuImage, LuVideo, LuZap } from "react-icons/lu";
+import { AnimatePresence, motion } from "motion/react";
 import { useLanguage } from "../i18n";
 
-const FILE_ICONS = [LuImage, LuVideo, LuFileText] as const;
-
-export default function MorphixSimulator() {
+export function MorphixSimulator() {
     const { t } = useLanguage();
     const sim = t.work.morphix.simulator;
 
-    // Store selections by index so switching EN <-> VI keeps the exact file and task active.
-    const [activeFileIndex, setActiveFileIndex] = useState<number>(0);
-    const [activeActionIndex, setActiveActionIndex] = useState<number>(0);
+    const [activeFileIndex, setActiveFileIndex] = useState(0);
+    const [activeActionIndex, setActiveActionIndex] = useState(0);
 
     const activeFile = sim.files[activeFileIndex] ?? sim.files[0];
-    const activeAction = activeFile.actions[activeActionIndex] ?? activeFile.actions[0];
-    const FileIcon = FILE_ICONS[activeFileIndex] ?? LuImage;
+    const activeAction =
+        activeFile.actions[activeActionIndex] ?? activeFile.actions[0];
 
-    const handleSelectFile = (index: number): void => {
+    const handleSelectFile = (index: number) => {
         setActiveFileIndex(index);
         setActiveActionIndex(0);
     };
 
     return (
-        <div className="studio-win flex flex-1 flex-col overflow-hidden">
-            {/* Light macOS-style Window Bar */}
-            <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-bg-soft px-3.5 text-[11.5px] text-muted">
-                <span className="flex items-center gap-1.5" aria-hidden>
-                    <i className="block size-2.5 rounded-full bg-rose-500" />
-                    <i className="block size-2.5 rounded-full bg-amber-500" />
-                    <i className="block size-2.5 rounded-full bg-emerald-500" />
-                </span>
-                <span className="truncate font-mono font-medium text-fg-2">{sim.windowTitle}</span>
-                <span className="shrink-0 rounded-md border border-accent-border bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
-                    v0.1.7
+        <div className="studio-win overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line bg-bg-soft/80 px-4 py-2.5">
+                <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500/75" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-success/75" />
+                    <span className="ml-2 font-mono text-[11px] text-muted">
+                        {sim.windowTitle}
+                    </span>
+                </div>
+                <span className="rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-medium text-accent">
+                    {sim.rightClickBadge}
                 </span>
             </div>
 
-            <div className="flex flex-1 flex-col justify-between gap-2.5 p-3.5 sm:p-4">
-                {/* File Selector Tabs */}
-                <div>
-                    <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-bold tracking-[0.06em] text-muted uppercase">
-                        <span>{sim.selectLabel}</span>
-                        <span className="font-semibold tracking-normal text-accent normal-case">{sim.selectHint}</span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                        {sim.files.map((file, index) => {
-                            const isSelected = index === activeFileIndex;
+            <div className="space-y-3.5 p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-medium text-muted">
+                        {sim.selectLabel}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                        {sim.files.map((file, idx) => {
+                            const selected = idx === activeFileIndex;
                             return (
                                 <button
                                     key={file.key}
                                     type="button"
-                                    aria-pressed={isSelected}
-                                    onClick={() => handleSelectFile(index)}
-                                    className={`flex min-w-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left text-xs font-semibold transition-all ${
-                                        isSelected
-                                            ? "border-accent bg-accent-soft text-accent shadow-xs"
-                                            : "border-line bg-bg-soft text-fg-2 hover:border-line-strong hover:bg-surface hover:text-fg"
+                                    onClick={() => handleSelectFile(idx)}
+                                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
+                                        selected
+                                            ? "border-accent bg-accent-soft font-semibold text-accent"
+                                            : "border-line bg-surface text-fg-2 hover:border-line-strong hover:text-fg"
                                     }`}
                                 >
                                     <span
-                                        className="size-2 shrink-0 rounded-[3px]"
-                                        style={{ backgroundColor: file.dotColor }}
-                                        aria-hidden
+                                        className="h-1.5 w-1.5 rounded-full"
+                                        style={{
+                                            backgroundColor: file.dotColor,
+                                        }}
                                     />
-                                    <span className="truncate">{file.tabLabel}</span>
+                                    <span>{file.tabLabel}</span>
                                 </button>
                             );
                         })}
                     </div>
                 </div>
 
-                {/* Selected File Info Row */}
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-bg-soft px-3 py-2.5">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="grid size-8.5 shrink-0 place-items-center rounded-lg bg-accent-mid text-accent">
-                            <FileIcon className="size-4" aria-hidden />
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-bg/70 px-3.5 py-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <span className="inline-flex h-8 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[11px] font-semibold text-fg">
+                            {activeFile.ico}
                         </span>
                         <div className="min-w-0">
-                            <p className="truncate text-[13px] font-bold text-fg">{activeFile.name}</p>
-                            <p className="truncate font-mono text-[11px] text-muted">{activeFile.meta}</p>
+                            <p className="truncate font-mono text-xs font-semibold text-fg">
+                                {activeFile.name}
+                            </p>
+                            <p className="truncate font-mono text-[11px] text-muted">
+                                {activeFile.meta}
+                            </p>
                         </div>
                     </div>
-                    <span className="shrink-0 rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[10px] font-bold text-accent uppercase">
-                        {sim.rightClickBadge}
+                    <span className="hidden shrink-0 font-mono text-[10px] text-muted sm:inline">
+                        {sim.selectHint}
                     </span>
                 </div>
 
-                {/* Elevated Context Menu */}
-                <div className="rounded-xl border border-line-strong bg-surface p-2 shadow-[0_8px_24px_-10px_rgb(15_23_42/0.14)]">
-                    <div className="mb-1.5 flex items-center justify-between border-b border-line px-1.5 pb-1.5 text-[10.5px] font-bold tracking-[0.05em] text-muted uppercase">
-                        <span className="flex items-center gap-1.5">
-                            <span className="grid size-4 place-items-center rounded bg-accent font-mono text-[9.5px] font-bold text-accent-fg">
-                                M
-                            </span>
+                <div className="rounded-xl border border-line bg-surface p-2">
+                    <div className="mb-1.5 flex items-center justify-between px-2 pt-0.5">
+                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">
                             {sim.menuTitle}
                         </span>
-                        <span className="font-semibold tracking-normal text-accent normal-case">{sim.menuHint}</span>
+                        <span className="font-mono text-[10px] text-muted">
+                            {sim.menuHint}
+                        </span>
                     </div>
-                    <div className="grid gap-1">
-                        {activeFile.actions.map((action, index) => {
-                            const isActive = index === activeActionIndex;
+                    <div className="space-y-1">
+                        {activeFile.actions.map((action, idx) => {
+                            const selected = idx === activeActionIndex;
                             return (
                                 <button
-                                    key={action.ext}
+                                    key={action.label}
                                     type="button"
-                                    aria-pressed={isActive}
-                                    onClick={() => setActiveActionIndex(index)}
-                                    className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-all ${
-                                        isActive
-                                            ? "border-accent-border bg-accent-soft font-semibold text-accent"
-                                            : "border-transparent font-medium text-fg-2 hover:bg-bg-soft hover:text-fg"
+                                    onClick={() => setActiveActionIndex(idx)}
+                                    className={`relative flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+                                        selected
+                                            ? "font-semibold text-fg"
+                                            : "text-fg-2 hover:text-fg"
                                     }`}
                                 >
-                                    <span className="flex min-w-0 items-center gap-1.5">
-                                        {isActive ? (
-                                            <LuZap className="size-3.5 shrink-0 text-accent" aria-hidden />
-                                        ) : (
-                                            <LuChevronRight className="size-3.5 shrink-0 text-muted" aria-hidden />
-                                        )}
-                                        <span className="truncate">{action.label}</span>
+                                    {selected && (
+                                        <motion.span
+                                            layoutId="morphix-active-action"
+                                            transition={{
+                                                type: "spring",
+                                                stiffness: 420,
+                                                damping: 34,
+                                            }}
+                                            className="absolute inset-0 rounded-lg border border-accent-border bg-accent-soft"
+                                        />
+                                    )}
+                                    <span className="relative z-10 truncate">
+                                        {action.label}
                                     </span>
-                                    <LuArrowRight className="size-3.5 shrink-0 opacity-70" aria-hidden />
+                                    <span className="relative z-10 shrink-0 rounded-md bg-bg px-1.5 py-0.5 font-mono text-[10px] text-accent">
+                                        {action.ms}
+                                    </span>
                                 </button>
                             );
                         })}
                     </div>
                 </div>
 
-                {/* Instant Completion Notification */}
-                <div className="flex items-center gap-2.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2.5">
-                    <span className="grid size-6.5 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white">
-                        <LuCheck className="size-3.5" aria-hidden />
-                    </span>
-                    <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-emerald-950">
-                            <span>{sim.doneTitle}</span>
-                            <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-800">
-                                {activeAction.ms}
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={`${activeFileIndex}-${activeActionIndex}`}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="rounded-xl border border-accent-border bg-accent-soft/80 px-3.5 py-2.5"
+                    >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-accent">
+                                {sim.doneTitle}
                             </span>
+                            <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                                <span className="rounded bg-surface px-1.5 py-0.5 font-semibold text-fg">
+                                    {activeAction.size}
+                                </span>
+                                <span className="rounded bg-accent px-1.5 py-0.5 font-semibold text-accent-fg">
+                                    {activeAction.saving}
+                                </span>
+                            </div>
                         </div>
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-emerald-800">
+                        <p className="mt-1 font-mono text-[11px] text-fg-2">
                             {sim.savedPrefix}
-                            <strong className="font-semibold text-emerald-950">
+                            <strong className="text-fg">
                                 {activeFile.base}
                                 {activeAction.ext}
-                            </strong>{" "}
-                            ({activeAction.size}) {activeAction.saving}
+                            </strong>
                             {sim.savedSuffix}
                         </p>
-                    </div>
-                </div>
+                    </motion.div>
+                </AnimatePresence>
             </div>
         </div>
     );
