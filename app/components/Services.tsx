@@ -1,61 +1,39 @@
 "use client";
 
-import type { IconType } from "react-icons";
-import { LuCheck, LuRocket, LuServer, LuSparkles } from "react-icons/lu";
 import { useLanguage } from "../i18n";
-
-// Index-aligned with t.services.items. Stack names are not translated, so they live here.
-const SERVICE_ICONS: IconType[] = [LuSparkles, LuServer, LuRocket];
-const SERVICE_STACKS: string[][] = [
-    ["PyTorch", "ONNX", "FastAPI"],
-    ["Spring Boot", "Kafka", "Redis"],
-    ["Next.js", "Docker", "CI/CD"],
-];
 
 export default function Services() {
     const { t } = useLanguage();
 
     return (
-        <section id="services" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-32">
-            <div data-reveal className="max-w-2xl">
-                <p className="font-mono text-[13px] text-accent">{t.services.eyebrow}</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">{t.services.title}</h2>
-                <p className="mt-4 text-[17px] leading-relaxed text-fg-2">{t.services.description}</p>
+        <div id="capabilities" className="studio-card flex flex-col gap-5 p-6 sm:p-7">
+            <div>
+                <p className="font-mono text-[11.5px] font-semibold tracking-[0.08em] text-accent uppercase">
+                    {t.services.eyebrow}
+                </p>
+                <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.025em] text-fg sm:text-[28px]">{t.services.title}</h2>
             </div>
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
-                {t.services.items.map((service, index) => {
-                    const Icon = SERVICE_ICONS[index];
-                    return (
-                        <article
-                            key={service.title}
-                            data-reveal
-                            style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
-                            className="spotlight flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
-                        >
-                            <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-                                <Icon className="size-5" aria-hidden />
-                            </span>
-                            <h3 className="mt-5 text-lg font-semibold">{service.title}</h3>
-                            <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{service.description}</p>
-                            <ul className="mt-5 grid gap-2.5 text-sm text-fg-2">
-                                {service.deliverables.map((deliverable) => (
-                                    <li key={deliverable} className="flex gap-2.5">
-                                        <LuCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                                        {deliverable}
-                                    </li>
-                                ))}
-                            </ul>
-                            <ul className="mt-auto flex flex-wrap gap-1.5 pt-6 font-mono text-xs text-muted">
-                                {SERVICE_STACKS[index].map((name) => (
-                                    <li key={name} className="rounded-md border border-line px-2 py-1">
-                                        {name}
-                                    </li>
-                                ))}
-                            </ul>
-                        </article>
-                    );
-                })}
+
+            <div className="grid gap-3">
+                {t.services.items.map((service) => (
+                    <article
+                        key={service.title}
+                        className="flex flex-col justify-between gap-3 rounded-xl border border-line bg-bg-soft p-4 sm:flex-row sm:items-start sm:gap-4"
+                    >
+                        <div className="min-w-0">
+                            <h3 className="text-[15.5px] font-bold text-fg">{service.title}</h3>
+                            <p className="mt-1 text-[13.5px] leading-relaxed text-fg-2">{service.description}</p>
+                        </div>
+                        <ul className="flex shrink-0 flex-wrap gap-1.5 font-mono text-[11px] font-semibold text-fg-2 sm:max-w-[180px] sm:justify-end">
+                            {service.stack.map((tech) => (
+                                <li key={tech} className="rounded-md border border-line bg-surface px-2 py-1">
+                                    {tech}
+                                </li>
+                            ))}
+                        </ul>
+                    </article>
+                ))}
             </div>
-        </section>
+        </div>
     );
 }
