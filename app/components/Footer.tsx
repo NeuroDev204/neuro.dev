@@ -6,24 +6,27 @@ export function Footer() {
     const { t } = useLanguage();
 
     return (
-        <footer className="border-t border-line bg-surface py-10">
+        <footer className="border-t border-white/10 bg-[#040713] py-10 text-slate-300">
             <div className="wrap flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-fg">
-                        <span className="h-2 w-2 rounded-full bg-accent" />
-                        <span>neuro.dev · © {new Date().getFullYear()} Pham Van Sy (neuro)</span>
+                    <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                        <span className="h-2 w-2 rounded-full bg-teal-400" />
+                        <span>
+                            neuro.dev · © {new Date().getFullYear()} Pham Van Sy
+                            (neuro)
+                        </span>
                     </div>
-                    <p className="font-mono text-xs text-muted">
+                    <p className="font-mono text-xs text-slate-400">
                         Ho Chi Minh City · Next.js · Rust · Kafka · PhoBERT ONNX
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-fg-2">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-300">
                     <a
                         href="https://morphix.neuro.io.vn"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-colors hover:text-accent"
+                        className="transition-colors hover:text-teal-300"
                     >
                         Morphix
                     </a>
@@ -31,7 +34,7 @@ export function Footer() {
                         href="https://github.com/NeuroDev204"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-colors hover:text-accent"
+                        className="transition-colors hover:text-teal-300"
                     >
                         GitHub
                     </a>
@@ -39,13 +42,13 @@ export function Footer() {
                         href="https://www.linkedin.com/in/syvan2004/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-colors hover:text-accent"
+                        className="transition-colors hover:text-teal-300"
                     >
                         LinkedIn
                     </a>
                     <a
                         href="mailto:phamvansy204@gmail.com"
-                        className="transition-colors hover:text-accent"
+                        className="transition-colors hover:text-teal-300"
                     >
                         phamvansy204@gmail.com
                     </a>
@@ -54,7 +57,7 @@ export function Footer() {
                         onClick={() =>
                             window.scrollTo({ top: 0, behavior: "smooth" })
                         }
-                        className="rounded-full border border-line bg-bg px-3 py-1 font-mono text-[11px] text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
+                        className="rounded-xl border border-white/14 bg-white/6 px-3 py-1.5 font-mono text-[11px] text-white transition-colors hover:bg-white/14"
                     >
                         {t.footer.backToTop} ↑
                     </button>
