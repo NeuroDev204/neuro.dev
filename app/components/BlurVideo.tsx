@@ -14,18 +14,15 @@ interface BlurVideoProps {
     poster: string;
     pauseLabel: string;
     playLabel: string;
+    durationLabel?: string;
 }
 
 /**
  * Muted demo video that plays only while it is on screen, so the file is not
  * decoding in the background. A visible pause control satisfies WCAG 2.2.2 for
  * auto-playing motion; reduced-motion users get a paused video they can start themselves.
- *
- * WebM (VP9) is listed before MP4 (H.264) because some browsers — e.g. Microsoft Edge on
- * Linux — ship without an H.264 decoder. If no source is playable, the poster stays visible
- * and the play control is hidden instead of offering a button that does nothing.
  */
-export default function BlurVideo({ sources, poster, pauseLabel, playLabel }: BlurVideoProps) {
+export default function BlurVideo({ sources, poster, pauseLabel, playLabel, durationLabel }: BlurVideoProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const userPausedRef = useRef<boolean>(false);
     const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -40,14 +37,13 @@ export default function BlurVideo({ sources, poster, pauseLabel, playLabel }: Bl
             ([entry]) => {
                 if (entry.isIntersecting && !userPausedRef.current && !prefersReducedMotion) {
                     video.play().catch((error: unknown) => {
-                        // Autoplay can be blocked by the browser; the play button remains as a fallback.
                         console.warn("Blur demo autoplay blocked:", error);
                     });
                 } else {
                     video.pause();
                 }
             },
-            { threshold: 0.4 },
+            { threshold: 0.35 },
         );
         observer.observe(video);
         return () => observer.disconnect();
@@ -70,8 +66,10 @@ export default function BlurVideo({ sources, poster, pauseLabel, playLabel }: Bl
         setIsUnplayable(true);
     };
 
+    const actionText = isPlaying ? pauseLabel : playLabel;
+
     return (
-        <div className="relative aspect-video bg-surface-2">
+        <div className="relative aspect-video w-full flex-1 bg-slate-900">
             <video
                 ref={videoRef}
                 poster={poster}
@@ -88,7 +86,6 @@ export default function BlurVideo({ sources, poster, pauseLabel, playLabel }: Bl
                         key={source.src}
                         src={source.src}
                         type={source.type}
-                        // Only the last source's error means every option failed.
                         onError={index === sources.length - 1 ? handleLastSourceError : undefined}
                     />
                 ))}
@@ -97,10 +94,14 @@ export default function BlurVideo({ sources, poster, pauseLabel, playLabel }: Bl
                 <button
                     type="button"
                     onClick={togglePlayback}
-                    aria-label={isPlaying ? pauseLabel : playLabel}
-                    className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-full border border-line-strong bg-bg/70 text-fg backdrop-blur transition-colors hover:bg-white/20"
+                    aria-label={actionText}
+                    className="absolute right-3 bottom-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-900/12 bg-white/92 px-3 py-1.5 font-mono text-[11.5px] font-semibold text-fg shadow-md backdrop-blur-sm transition-colors hover:bg-white"
                 >
-                    {isPlaying ? <LuPause className="size-4" aria-hidden /> : <LuPlay className="size-4" aria-hidden />}
+                    {isPlaying ? <LuPause className="size-3.5" aria-hidden /> : <LuPlay className="size-3.5" aria-hidden />}
+                    <span>
+                        {actionText}
+                        {durationLabel ? ` · ${durationLabel}` : ""}
+                    </span>
                 </button>
             )}
         </div>

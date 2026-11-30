@@ -4,6 +4,7 @@ import { LuArrowUpRight, LuCheck, LuGithub } from "react-icons/lu";
 import { useLanguage } from "../i18n";
 import BlurVideo from "./BlurVideo";
 import type { VideoSource } from "./BlurVideo";
+import MorphixSimulator from "./MorphixSimulator";
 
 // VP9 first: browsers without an H.264 decoder (Edge on Linux) skip straight to it.
 const BLUR_DEMO_SOURCES: VideoSource[] = [
@@ -11,160 +12,292 @@ const BLUR_DEMO_SOURCES: VideoSource[] = [
     { src: "/Blur_Demo.mp4", type: "video/mp4" },
 ];
 
+const MORPHIX_SITE_URL = "https://morphix.neuro.io.vn";
+const MORPHIX_REPO_URL = "https://github.com/NeuroDev204/morphix";
 const BLUR_REPO_URL = "https://github.com/NeuroDev204/Blur";
 const ECOMMERCE_REPO_URL = "https://github.com/NeuroDev204/Neuro_Ecommerce_Backend";
 const CORAL_REPO_URL = "https://github.com/NeuroDev204/coral";
 
-// Decorative endpoint list; the highlighted route is the concurrency-safe flash-sale checkout.
-const ECOMMERCE_ENDPOINTS: { method: string; path: string; note?: string }[] = [
-    { method: "GET", path: "/api/products" },
-    { method: "POST", path: "/api/cart/items" },
-    { method: "POST", path: "/api/flash-sale/orders", note: "locked" },
-    { method: "POST", path: "/api/payments/vnpay" },
+const ECOMMERCE_ENDPOINTS: { method: string; path: string; status: string; highlight?: boolean }[] = [
+    { method: "GET", path: "/products", status: "200" },
+    { method: "POST", path: "/cart/items", status: "201" },
+    { method: "POST", path: "/flash-sale", status: "LOCKED", highlight: true },
+    { method: "POST", path: "/vnpay/ipn", status: "200" },
 ];
 
-// Bar heights (Tailwind h-* classes) and animation offsets for the Coral equalizer; two accent bars mark the boosted band.
-const EQ_BARS: { height: string; delayMs: number; isAccent?: boolean }[] = [
-    { height: "h-16", delayMs: 0 },
-    { height: "h-20", delayMs: 120 },
-    { height: "h-24", delayMs: 240 },
-    { height: "h-14", delayMs: 360 },
-    { height: "h-24", delayMs: 80, isAccent: true },
-    { height: "h-20", delayMs: 200, isAccent: true },
-    { height: "h-16", delayMs: 320 },
-    { height: "h-24", delayMs: 40 },
-    { height: "h-12", delayMs: 160 },
-    { height: "h-20", delayMs: 280 },
+const EQ_BARS: { heightPercent: number; delayMs: number; isAccent?: boolean }[] = [
+    { heightPercent: 40, delayMs: 0 },
+    { heightPercent: 68, delayMs: 140 },
+    { heightPercent: 82, delayMs: 260 },
+    { heightPercent: 48, delayMs: 380 },
+    { heightPercent: 95, delayMs: 90, isAccent: true },
+    { heightPercent: 78, delayMs: 210, isAccent: true },
+    { heightPercent: 56, delayMs: 320 },
+    { heightPercent: 74, delayMs: 60 },
+    { heightPercent: 42, delayMs: 190 },
 ];
 
-const sourceLinkClass =
-    "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-fg-2 transition-colors hover:bg-white/5 hover:text-fg";
-const chipClass = "rounded-md border border-line px-2 py-1";
+const pillClass = "rounded-md border border-line bg-bg-soft px-2 py-1 font-mono text-[11px] font-semibold text-fg-2";
 
 export default function Work() {
     const { t } = useLanguage();
-    const { blur, ecommerce, coral } = t.work;
+    const { morphix, blur, ecommerce, coral } = t.work;
 
     return (
-        <section id="work" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-32">
-            <div data-reveal className="max-w-2xl">
-                <p className="font-mono text-[13px] text-accent">{t.work.eyebrow}</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">{t.work.title}</h2>
+        <section id="work" className="py-7">
+            <div className="mb-4.5 flex flex-col justify-between gap-2 md:flex-row md:items-end">
+                <div>
+                    <p className="font-mono text-[11.5px] font-semibold tracking-[0.08em] text-accent uppercase">
+                        {t.work.eyebrow}
+                    </p>
+                    <h2 className="mt-1 text-2xl font-bold tracking-[-0.025em] text-fg sm:text-[30px]">{t.work.title}</h2>
+                </div>
+                <p className="max-w-[46ch] text-sm text-muted">{t.work.subtitle}</p>
             </div>
 
-            <article data-reveal className="mt-12 grid overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-[0.85fr_1.15fr]">
-                <div className="flex flex-col p-6 sm:p-8">
-                    <p className="font-mono text-xs text-muted">{blur.meta}</p>
-                    <h3 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{blur.title}</h3>
-                    <p className="mt-4 text-[15px] leading-relaxed text-fg-2">{blur.problem}</p>
-                    <ul className="mt-5 grid gap-2.5 text-sm text-fg-2">
-                        {blur.built.map((item) => (
-                            <li key={item} className="flex gap-2.5">
-                                <LuCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                                {item}
-                            </li>
-                        ))}
-                    </ul>
-                    <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
-                        {blur.stats.map((stat) => (
-                            <div key={stat.value} className="flex flex-col-reverse justify-end">
-                                <dt className="mt-1 text-xs text-muted">{stat.label}</dt>
-                                <dd className="font-mono text-xl font-medium">{stat.value}</dd>
+            {/* Flagships: Morphix + Blur side by side */}
+            <div className="grid grid-cols-1 gap-4.5 xl:grid-cols-2">
+                {/* Morphix Flagship */}
+                <article className="studio-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong">
+                    <div className="flex flex-col border-b border-line bg-[linear-gradient(145deg,#f0fdfa_0%,#f8fafc_52%,#ecfeff_100%)] p-4 sm:p-4.5">
+                        <MorphixSimulator />
+                    </div>
+
+                    <div className="flex flex-1 flex-col gap-3 p-6">
+                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold">
+                            {morphix.badges.map((badge, index) => (
+                                <span
+                                    key={badge}
+                                    className={
+                                        index === 0
+                                            ? "inline-flex items-center gap-1.5 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 text-accent"
+                                            : pillClass
+                                    }
+                                >
+                                    {index === 0 && <span className="size-1.5 rounded-full bg-accent" aria-hidden />}
+                                    {badge}
+                                </span>
+                            ))}
+                        </div>
+
+                        <h3 className="text-xl font-bold tracking-tight text-fg">{morphix.title}</h3>
+                        <p className="text-[14.5px] leading-relaxed text-fg-2">{morphix.description}</p>
+
+                        <ul className="grid gap-1.5 text-[13.5px] text-fg-2">
+                            {morphix.highlights.map((item) => (
+                                <li key={item} className="flex gap-2">
+                                    <LuCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
+                            <dl className="flex flex-wrap gap-4 font-mono text-[12.5px] text-muted">
+                                {morphix.stats.map((stat) => (
+                                    <div key={stat.label} className="flex items-baseline gap-1.5">
+                                        <dd className="font-bold text-fg">{stat.value}</dd>
+                                        <dt>{stat.label}</dt>
+                                    </div>
+                                ))}
+                            </dl>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <a
+                                    href={MORPHIX_SITE_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-[13px] font-semibold text-accent-fg shadow-[0_4px_14px_-4px_rgb(15_118_110/0.45)] transition-colors hover:bg-accent-hover"
+                                >
+                                    {t.work.visitSite}
+                                    <LuArrowUpRight className="size-3.5" aria-hidden />
+                                </a>
+                                <a
+                                    href={MORPHIX_REPO_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3.5 text-[13px] font-semibold text-fg transition-colors hover:bg-bg-soft"
+                                >
+                                    <LuGithub className="size-3.5" aria-hidden />
+                                    {t.work.source}
+                                </a>
                             </div>
-                        ))}
-                    </dl>
-                    <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+                        </div>
+                    </div>
+                </article>
+
+                {/* Blur Flagship */}
+                <article className="studio-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong">
+                    <div className="flex flex-1 flex-col border-b border-line bg-[linear-gradient(145deg,#eff6ff_0%,#f8fafc_52%,#f0f9ff_100%)] p-4 sm:p-4.5">
+                        <div className="studio-win flex flex-1 flex-col overflow-hidden">
+                            <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-bg-soft px-3.5 text-[11.5px] text-muted">
+                                <span className="flex items-center gap-1.5" aria-hidden>
+                                    <i className="block size-2.5 rounded-full bg-rose-500" />
+                                    <i className="block size-2.5 rounded-full bg-amber-500" />
+                                    <i className="block size-2.5 rounded-full bg-emerald-500" />
+                                </span>
+                                <span className="truncate font-mono font-medium text-fg-2">{blur.windowTitle}</span>
+                                <span className="shrink-0 rounded-md border border-accent-border bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
+                                    {blur.latencyBadge}
+                                </span>
+                            </div>
+                            <BlurVideo
+                                sources={BLUR_DEMO_SOURCES}
+                                poster="/blur-demo-poster.webp"
+                                pauseLabel={blur.pauseVideo}
+                                playLabel={blur.playVideo}
+                                durationLabel={blur.durationLabel}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-3 p-6">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            {blur.badges.map((badge) => (
+                                <span key={badge} className={pillClass}>
+                                    {badge}
+                                </span>
+                            ))}
+                        </div>
+
+                        <h3 className="text-xl font-bold tracking-tight text-fg">{blur.title}</h3>
+                        <p className="text-[14.5px] leading-relaxed text-fg-2">{blur.description}</p>
+
+                        <ul className="grid gap-1.5 text-[13.5px] text-fg-2">
+                            {blur.highlights.map((item) => (
+                                <li key={item} className="flex gap-2">
+                                    <LuCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
+                            <dl className="flex flex-wrap gap-4 font-mono text-[12.5px] text-muted">
+                                {blur.stats.map((stat) => (
+                                    <div key={stat.label} className="flex items-baseline gap-1.5">
+                                        <dd className="font-bold text-fg">{stat.value}</dd>
+                                        <dt>{stat.label}</dt>
+                                    </div>
+                                ))}
+                            </dl>
+                            <a
+                                href={BLUR_REPO_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3.5 text-[13px] font-semibold text-fg transition-colors hover:bg-bg-soft"
+                            >
+                                <LuGithub className="size-3.5" aria-hidden />
+                                {t.work.source}
+                                <LuArrowUpRight className="size-3.5" aria-hidden />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            {/* Secondary Projects: Neuro Ecommerce API + Coral */}
+            <div className="mt-4.5 grid grid-cols-1 gap-4.5 xl:grid-cols-2">
+                <article className="studio-card grid grid-cols-1 items-center gap-5 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong sm:grid-cols-[260px_1fr] sm:p-5.5">
+                    <div className="overflow-hidden rounded-xl border border-line bg-bg-soft font-mono" aria-hidden>
+                        <div className="flex items-center justify-between border-b border-line bg-surface px-3 py-1.5 text-[10.5px] font-semibold text-muted">
+                            <span>{ecommerce.windowTitle}</span>
+                            <span className="text-accent">{ecommerce.statusBadge}</span>
+                        </div>
+                        <div className="grid gap-1 p-2.5 text-[10.5px] text-fg-2">
+                            {ECOMMERCE_ENDPOINTS.map((endpoint) => (
+                                <div
+                                    key={endpoint.path}
+                                    className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 ${
+                                        endpoint.highlight
+                                            ? "border border-accent-border bg-accent-soft font-semibold text-accent"
+                                            : ""
+                                    }`}
+                                >
+                                    <span className="truncate">
+                                        <span className={endpoint.method === "GET" ? "font-bold text-sky-600" : "font-bold text-accent"}>
+                                            {endpoint.method}
+                                        </span>{" "}
+                                        {endpoint.path}
+                                    </span>
+                                    <span className={endpoint.highlight ? "text-accent" : "text-muted"}>{endpoint.status}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="min-w-0">
+                        <div className="mb-1.5 flex flex-wrap gap-1.5">
+                            {ecommerce.badges.map((badge) => (
+                                <span key={badge} className={pillClass}>
+                                    {badge}
+                                </span>
+                            ))}
+                        </div>
+                        <h3 className="text-[17px] font-bold text-fg">{ecommerce.title}</h3>
+                        <p className="mt-1 text-[13.5px] leading-relaxed text-fg-2">{ecommerce.description}</p>
                         <a
-                            href={BLUR_REPO_URL}
+                            href={ECOMMERCE_REPO_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white/10 px-4 text-sm font-medium transition-colors hover:bg-white/15"
+                            className="mt-2.5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-accent hover:text-accent-hover"
                         >
-                            <LuGithub className="size-4" aria-hidden />
                             {t.work.source}
-                            <LuArrowUpRight className="size-4" aria-hidden />
-                        </a>
-                    </div>
-                </div>
-                <div className="flex flex-col justify-center border-t border-line bg-surface-2 p-4 sm:p-6 lg:border-l lg:border-t-0">
-                    <div className="overflow-hidden rounded-xl border border-line-strong bg-bg">
-                        <div className="flex h-9 items-center gap-3 border-b border-line px-3" aria-hidden>
-                            <span className="flex gap-1.5">
-                                <i className="size-2.5 rounded-full bg-white/15" />
-                                <i className="size-2.5 rounded-full bg-white/15" />
-                                <i className="size-2.5 rounded-full bg-white/15" />
-                            </span>
-                            <span className="mx-auto rounded-md bg-white/5 px-3 py-0.5 font-mono text-xs text-muted">blur</span>
-                            <span className="w-[42px]" />
-                        </div>
-                        <BlurVideo
-                            sources={BLUR_DEMO_SOURCES}
-                            poster="/blur-demo-poster.webp"
-                            pauseLabel={blur.pauseVideo}
-                            playLabel={blur.playVideo}
-                        />
-                    </div>
-                    <p className="mt-3 font-mono text-xs text-muted">{blur.demo}</p>
-                </div>
-            </article>
-
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-                <article
-                    data-reveal
-                    className="spotlight flex flex-col rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:p-8"
-                >
-                    <div className="rounded-xl border border-line bg-bg p-4 font-mono text-[13px] leading-7" aria-hidden>
-                        {ECOMMERCE_ENDPOINTS.map((endpoint) => (
-                            <p key={endpoint.path}>
-                                <span className={`inline-block w-11 ${endpoint.note ? "text-accent" : "text-muted"}`}>{endpoint.method}</span>
-                                <span className="whitespace-nowrap">{endpoint.path}</span>
-                                {/* The note does not fit beside the longest route on phones, so it only shows from sm up. */}
-                                {endpoint.note && <span className="hidden text-muted sm:inline">{" · "}{endpoint.note}</span>}
-                            </p>
-                        ))}
-                    </div>
-                    <p className="mt-6 font-mono text-xs text-muted">{ecommerce.meta}</p>
-                    <h3 className="mt-2 text-xl font-semibold">{ecommerce.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{ecommerce.description}</p>
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-6">
-                        <ul className="flex shrink-0 gap-1.5 font-mono text-xs text-muted">
-                            <li className={chipClass}>Spring Boot</li>
-                            <li className={chipClass}>MySQL</li>
-                            <li className={chipClass}>JWT</li>
-                        </ul>
-                        <a href={ECOMMERCE_REPO_URL} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>
-                            <LuGithub className="size-4" aria-hidden />
-                            {t.work.source}
+                            <LuArrowUpRight className="size-3.5" aria-hidden />
                         </a>
                     </div>
                 </article>
 
-                <article
-                    data-reveal
-                    style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
-                    className="spotlight flex flex-col rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:p-8"
-                >
-                    <div className="flex h-[136px] items-end justify-center gap-1.5 rounded-xl border border-line bg-bg px-4 pb-4" aria-hidden>
-                        {EQ_BARS.map((bar, index) => (
-                            <i
-                                key={index}
-                                className={`eq-bar block w-2.5 rounded-sm ${bar.height} ${bar.isAccent ? "bg-accent" : "bg-white/20"}`}
-                                style={{ "--delay": `${bar.delayMs}ms` } as React.CSSProperties}
-                            />
-                        ))}
+                <article className="studio-card grid grid-cols-1 items-center gap-5 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong sm:grid-cols-[260px_1fr] sm:p-5.5">
+                    <div className="overflow-hidden rounded-xl border border-line bg-bg-soft font-mono" aria-hidden>
+                        <div className="flex items-center justify-between border-b border-line bg-surface px-3 py-1.5 text-[10.5px] font-semibold text-muted">
+                            <span>{coral.windowTitle}</span>
+                            <span className="text-accent">{coral.statusBadge}</span>
+                        </div>
+                        <div className="bg-[linear-gradient(180deg,#ffffff_0%,#f0fdfa_100%)] px-3 pt-2.5 pb-2">
+                            <div className="flex h-16 items-end justify-between gap-1.5 pb-1.5">
+                                {EQ_BARS.map((bar, index) => (
+                                    <i
+                                        key={index}
+                                        className={`eq-bar block flex-1 rounded-t-sm ${
+                                            bar.isAccent ? "bg-[linear-gradient(to_top,#0f766e,#14b8a6)]" : "bg-slate-300"
+                                        }`}
+                                        style={
+                                            {
+                                                height: `${bar.heightPercent}%`,
+                                                "--delay": `${bar.delayMs}ms`,
+                                            } as React.CSSProperties
+                                        }
+                                    />
+                                ))}
+                            </div>
+                            <div className="flex justify-between border-t border-line pt-1 text-[9px] text-muted">
+                                <span>60Hz</span>
+                                <span>250Hz</span>
+                                <span>1kHz</span>
+                                <span>4kHz</span>
+                                <span>16kHz</span>
+                            </div>
+                        </div>
                     </div>
-                    <p className="mt-6 font-mono text-xs text-muted">{coral.meta}</p>
-                    <h3 className="mt-2 text-xl font-semibold">{coral.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{coral.description}</p>
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-6">
-                        <ul className="flex shrink-0 gap-1.5 font-mono text-xs text-muted">
-                            <li className={chipClass}>C++</li>
-                            <li className={chipClass}>JUCE</li>
-                            <li className={chipClass}>PulseAudio</li>
-                        </ul>
-                        <a href={CORAL_REPO_URL} target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>
-                            <LuGithub className="size-4" aria-hidden />
+
+                    <div className="min-w-0">
+                        <div className="mb-1.5 flex flex-wrap gap-1.5">
+                            {coral.badges.map((badge) => (
+                                <span key={badge} className={pillClass}>
+                                    {badge}
+                                </span>
+                            ))}
+                        </div>
+                        <h3 className="text-[17px] font-bold text-fg">{coral.title}</h3>
+                        <p className="mt-1 text-[13.5px] leading-relaxed text-fg-2">{coral.description}</p>
+                        <a
+                            href={CORAL_REPO_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2.5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-accent hover:text-accent-hover"
+                        >
                             {t.work.source}
+                            <LuArrowUpRight className="size-3.5" aria-hidden />
                         </a>
                     </div>
                 </article>
