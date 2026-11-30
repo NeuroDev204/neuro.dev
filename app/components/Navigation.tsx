@@ -35,31 +35,31 @@ export default function Navigation() {
                 <div className="wrap flex h-16 items-center justify-between gap-4">
                     <a
                         href="#top"
-                        className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                         <span className="grid size-8 place-items-center rounded-lg bg-accent font-mono text-[14px] font-bold text-accent-fg shadow-[0_4px_12px_-2px_rgb(15_118_110/0.35)]">
                             N
                         </span>
                         <span>neuro</span>
-                        <span className="hidden text-[13px] font-normal text-muted sm:inline">· Pham Van Sy</span>
+                        <span className="hidden text-[13px] font-normal text-muted lg:inline">· Pham Van Sy</span>
                     </a>
 
-                    <nav className="hidden items-center gap-1 md:flex" aria-label={t.nav.primary}>
+                    <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t.nav.primary}>
                         {links.map((link) => (
                             <a
                                 key={link.href}
                                 href={link.href}
-                                className="rounded-lg px-3.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                                className="whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:px-3.5"
                             >
                                 {link.label}
                             </a>
                         ))}
                     </nav>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
                         <a
                             href="/api/download-cv"
-                            className="hidden h-9 items-center gap-1.5 rounded-lg px-3 font-mono text-[13px] font-medium text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent sm:inline-flex"
+                            className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 font-mono text-[13px] font-medium text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent sm:inline-flex lg:px-3"
                         >
                             <LuArrowDownToLine className="size-3.5" aria-hidden />
                             {t.nav.cv}
@@ -89,7 +89,7 @@ export default function Navigation() {
 
                         <a
                             href="#contact"
-                            className="hidden h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-[13px] font-semibold text-accent-fg shadow-[0_4px_14px_-4px_rgb(15_118_110/0.45)] transition-all hover:bg-accent-hover active:translate-y-px sm:inline-flex"
+                            className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-3.5 text-[13px] font-semibold text-accent-fg shadow-[0_4px_14px_-4px_rgb(15_118_110/0.45)] transition-all hover:bg-accent-hover active:translate-y-px sm:inline-flex lg:px-4"
                         >
                             {t.nav.cta}
                         </a>

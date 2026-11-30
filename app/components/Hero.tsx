@@ -24,7 +24,7 @@ export default function Hero() {
 
     return (
         <section className="py-6 lg:py-7">
-            <div className="grid items-stretch gap-4.5 lg:grid-cols-[1.2fr_0.8fr] min-[1360px]:grid-cols-[1.35fr_0.85fr_0.8fr]">
+            <div className="grid items-stretch gap-4.5 lg:grid-cols-[1.2fr_0.8fr] xl:grid-cols-[1.35fr_0.85fr_0.8fr]">
                 {/* Left Card: Positioning, CTAs, and Verified Benchmarks */}
                 <div className="studio-card flex flex-col justify-between gap-6 bg-[linear-gradient(165deg,#ffffff_62%,#f0fdfa_100%)] p-6 sm:p-9 lg:p-10">
                     <div>
@@ -76,7 +76,7 @@ export default function Hero() {
                 </div>
 
                 {/* Center Card (Wide Desktop): Blur Live Pipeline + Core Stack */}
-                <div className="studio-card hidden flex-col justify-between gap-4 p-6 min-[1360px]:flex">
+                <div className="studio-card hidden flex-col justify-between gap-4 p-6 xl:flex">
                     <div>
                         <p className="font-mono text-[11.5px] font-semibold tracking-[0.08em] text-accent uppercase">
                             {architecture.eyebrow}
@@ -132,7 +132,7 @@ export default function Hero() {
                             width={500}
                             height={462}
                             priority
-                            sizes="(min-width: 1360px) 26vw, (min-width: 1024px) 38vw, 94vw"
+                            sizes="(min-width: 1280px) 26vw, (min-width: 1024px) 38vw, 94vw"
                             className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 group-hover:scale-[1.025]"
                         />
                     </div>

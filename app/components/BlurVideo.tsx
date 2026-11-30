@@ -69,7 +69,7 @@ export default function BlurVideo({ sources, poster, pauseLabel, playLabel, dura
     const actionText = isPlaying ? pauseLabel : playLabel;
 
     return (
-        <div className="relative aspect-video w-full flex-1 bg-slate-900">
+        <div className="relative aspect-video w-full flex-1 bg-slate-900 xl:aspect-auto xl:min-h-[340px]">
             <video
                 ref={videoRef}
                 poster={poster}
