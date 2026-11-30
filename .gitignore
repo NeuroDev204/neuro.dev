@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+.superpowers/
+.agents/
 
 # debug
 npm-debug.log*
