@@ -129,11 +129,11 @@ export default function Hero() {
                         <Image
                             src="/profile.webp"
                             alt={profile.photoAlt}
-                            width={580}
-                            height={517}
+                            width={1000}
+                            height={934}
                             priority
                             unoptimized
-                            className="h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.025]"
+                            className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 group-hover:scale-[1.025]"
                         />
                     </div>
 
