@@ -101,6 +101,7 @@ function BeatLayer({
     return (
         <motion.div
             style={{ opacity, y, scale }}
+            data-beat-index={index}
             aria-hidden={!isActive}
             onFocusCapture={() => {
                 if (!isActive) {
@@ -116,7 +117,7 @@ function BeatLayer({
                 className="pointer-events-none absolute inset-0 transition-opacity duration-500"
                 style={{ background: TONE_GLOWS[tone] }}
             />
-            <div className="wrap relative z-10 w-full py-6">{children}</div>
+            <div className="wrap relative z-10 w-full py-3 xl:py-6">{children}</div>
         </motion.div>
     );
 }
@@ -261,7 +262,9 @@ export function ScrollStage({
 
     const handleFocusJump = useCallback(
         (index: number) => {
-            jumpToBeat(index, true);
+            requestAnimationFrame(() => {
+                jumpToBeat(index, true);
+            });
         },
         [jumpToBeat],
     );

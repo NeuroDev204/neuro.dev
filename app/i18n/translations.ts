@@ -64,7 +64,7 @@ export const translations = {
             systems: {
                 eyebrow: "Additional Systems",
                 title: "Concurrency & Native DSP",
-                description: "Distributed Java microservices with pessimistic locking and zero-allocation Rust audio synthesis.",
+                description: "Distributed Java microservices with pessimistic locking and low-latency C++ / PulseAudio audio synthesis.",
             },
             morphix: {
                 badges: ["Live · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
@@ -323,7 +323,7 @@ export const translations = {
             systems: {
                 eyebrow: "Hệ thống bổ trợ",
                 title: "Xử lý đồng thời & DSP Native",
-                description: "Microservices Java phân tán với cơ chế khóa bi quan và bộ tổng hợp âm thanh Rust không cấp phát bộ nhớ.",
+                description: "Microservices Java phân tán với cơ chế khóa bi quan và bộ tổng hợp âm thanh C++ / PulseAudio độ trễ thấp.",
             },
             morphix: {
                 badges: ["Đang chạy · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],

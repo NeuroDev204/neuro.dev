@@ -147,21 +147,21 @@ export function HeroBeat({
                     </div>
 
                     <div className="float-surface floating-bob mt-3 rounded-2xl p-3.5 sm:p-4">
-                        <div className="flex items-center justify-between gap-2 border-b border-line pb-2">
-                            <div>
-                                <div className="text-sm font-semibold text-fg">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
+                            <div className="shrink-0">
+                                <div className="whitespace-nowrap text-sm font-semibold text-fg">
                                     {t.hero.profile.name}
                                 </div>
-                                <div className="font-mono text-[11px] text-accent">
+                                <div className="whitespace-nowrap font-mono text-[11px] text-accent">
                                     {t.hero.profile.role}
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2 font-mono text-[11px]">
+                            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                                 <a
                                     href="https://github.com/NeuroDev204"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="rounded-full border border-line bg-bg px-2 py-0.5 text-fg-2 transition-colors hover:border-accent hover:text-accent"
+                                    className="whitespace-nowrap rounded-full border border-line bg-bg px-2 py-0.5 text-fg-2 transition-colors hover:border-accent hover:text-accent"
                                 >
                                     {t.hero.profile.github} ↗
                                 </a>
@@ -169,7 +169,7 @@ export function HeroBeat({
                                     href="https://www.linkedin.com/in/syvan2004/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="rounded-full border border-line bg-bg px-2 py-0.5 text-fg-2 transition-colors hover:border-accent hover:text-accent"
+                                    className="whitespace-nowrap rounded-full border border-line bg-bg px-2 py-0.5 text-fg-2 transition-colors hover:border-accent hover:text-accent"
                                 >
                                     {t.hero.profile.linkedin} ↗
                                 </a>
@@ -177,7 +177,7 @@ export function HeroBeat({
                                     href="https://morphix.neuro.io.vn"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="hidden rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 text-accent sm:inline-flex"
+                                    className="hidden whitespace-nowrap rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 text-accent sm:inline-flex"
                                 >
                                     {t.hero.profile.morphix} ↗
                                 </a>
@@ -190,7 +190,7 @@ export function HeroBeat({
                                     <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
                                         {cred.label}
                                     </dt>
-                                    <dd className="truncate font-medium text-fg-2">
+                                    <dd className="line-clamp-2 leading-snug font-medium text-fg-2">
                                         {cred.value}
                                     </dd>
                                 </div>

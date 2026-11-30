@@ -20,7 +20,7 @@ export function BlurBeat({ isActive }: BlurBeatProps) {
     const pipeline = t.hero.architecture;
 
     return (
-        <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-9 xl:gap-12">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-7 xl:gap-11">
             <motion.div
                 initial={{ opacity: 0, x: -18 }}
                 animate={
@@ -31,7 +31,7 @@ export function BlurBeat({ isActive }: BlurBeatProps) {
                     delay: 0.05,
                     ease: [0.22, 1, 0.36, 1],
                 }}
-                className="order-2 space-y-3.5 lg:order-1 lg:col-span-7"
+                className="order-2 space-y-2.5 lg:order-1 lg:col-span-7 xl:space-y-3.5"
             >
                 <div className="studio-win overflow-hidden">
                     <div className="flex items-center justify-between border-b border-line bg-bg-soft/80 px-4 py-2.5">
@@ -48,7 +48,7 @@ export function BlurBeat({ isActive }: BlurBeatProps) {
                         </span>
                     </div>
 
-                    <div className="aspect-video w-full overflow-hidden bg-surface-2">
+                    <div className="aspect-video w-full max-h-[250px] overflow-hidden bg-surface-2 xl:max-h-[340px]">
                         <BlurVideo
                             sources={BLUR_DEMO_SOURCES}
                             poster="/blur-demo-poster.webp"
@@ -59,7 +59,7 @@ export function BlurBeat({ isActive }: BlurBeatProps) {
                     </div>
                 </div>
 
-                <div className="float-surface flex items-stretch gap-3 rounded-2xl p-3 sm:p-3.5">
+                <div className="float-surface flex items-stretch gap-3 rounded-2xl p-2.5 xl:p-3.5">
                     <div
                         aria-hidden="true"
                         className="relative my-1 w-px shrink-0 bg-line"
@@ -109,7 +109,7 @@ export function BlurBeat({ isActive }: BlurBeatProps) {
                     isActive ? { opacity: 1, x: 0 } : { opacity: 0.75, x: 0 }
                 }
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="order-1 space-y-4 lg:order-2 lg:col-span-5"
+                className="order-1 space-y-3 lg:order-2 lg:col-span-5 xl:space-y-4"
             >
                 <div className="flex flex-wrap items-center gap-2.5">
                     <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-xs">
