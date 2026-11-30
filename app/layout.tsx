@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
-import Effects from "./components/Effects";
 
 const geistSans = Geist({
   subsets: ["latin", "latin-ext"],
@@ -17,11 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Freelance AI engineer — fine-tuned NLP, LLM assistants and the event-driven backends around them. From prototype to production.";
+  "Pham Van Sy (neuro) — AI Engineer at AIDT HUTECH. Building production Vietnamese NLP, event-driven microservices, and 100% offline Rust desktop software.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://neuro.io.vn"),
-  title: "Pham Van Sy — Freelance AI Engineer",
+  title: "Pham Van Sy (neuro) — AI & Systems Engineer",
   description,
   icons: {
     icon: "/favicon.png",
@@ -29,11 +28,13 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   keywords: [
-    "Freelance AI Engineer",
     "AI Engineer",
+    "AIDT HUTECH",
+    "Morphix",
+    "Rust",
     "NLP",
     "PhoBERT",
-    "LLM",
+    "ONNX",
     "FastAPI",
     "Spring Boot",
     "Kafka",
@@ -43,15 +44,15 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Pham Van Sy", url: "https://github.com/NeuroDev204" }],
   openGraph: {
-    title: "Pham Van Sy — Freelance AI Engineer",
+    title: "Pham Van Sy (neuro) — AI & Systems Engineer",
     description,
     type: "website",
     locale: "en_US",
-    images: [{ url: "/profile.webp", width: 693, height: 923, alt: "Pham Van Sy" }],
+    images: [{ url: "/profile.webp", width: 500, height: 462, alt: "Pham Van Sy" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pham Van Sy — Freelance AI Engineer",
+    title: "Pham Van Sy (neuro) — AI & Systems Engineer",
     description,
     images: ["/profile.webp"],
   },
@@ -61,20 +62,14 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs before first paint so reveal animations never flash visible-then-hidden content.
-// Automated browsers (crawlers, test runners) skip it and always get fully visible content.
-const enableRevealScript = 'if (!navigator.webdriver) document.documentElement.classList.add("js")';
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    // The inline script mutates <html class> before hydration, which React would otherwise flag.
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: enableRevealScript }} />
         {/* AdSense site verification: must be in the server-rendered <head>, so no next/script. */}
         <script
           async
@@ -84,7 +79,6 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <Providers>{children}</Providers>
-        <Effects />
       </body>
     </html>
   );

@@ -1,30 +1,38 @@
 @import "tailwindcss";
 
-/* Dark-first by design: the portfolio has a single theme, so tokens live on :root.
-   Brand accent is the only line to change for a different colour (--accent, --accent-hover). */
+/* Light Studio theme: single luminous palette matching morphix.neuro.io.vn clarity.
+   Tokens avoid Tailwind v4 reserved namespaces (--text-*, --shadow-*, --container-*). */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg: #09090b;
-  --surface: #111113;
-  --surface-2: #18181b;
-  --line: rgb(255 255 255 / 0.08);
-  --line-strong: rgb(255 255 255 / 0.16);
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
 
-  --fg: #f4f4f5;
-  --fg-2: #a1a1aa;
-  --muted: #8a8a93;
+  --fg: #0f172a;
+  --fg-2: #475569;
+  --muted: #64748b;
 
-  --accent: #67e8f9;
-  --accent-hover: #a5f3fc;
-  --accent-fg: #09090b;
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-  --danger: #f87171;
-  --success: #4ade80;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-fg: #ffffff;
+  --accent-soft: #f0fdfa;
+  --accent-mid: #ccfbf1;
+  --accent-border: #99f6e4;
+
+  --danger: #dc2626;
+  --success: #059669;
+
+  --card-elevation: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -18px rgb(15 23 42 / 0.14);
+  --win-elevation: 0 12px 32px -12px rgb(15 23 42 / 0.12), 0 1px 3px rgb(15 23 42 / 0.06);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
@@ -36,6 +44,8 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-mid: var(--accent-mid);
+  --color-accent-border: var(--accent-border);
   --color-danger: var(--danger);
   --color-success: var(--success);
 
@@ -45,23 +55,19 @@
 
 html {
   scroll-behavior: smooth;
-  /* Sticky nav is 64px; keep section headings visible after anchor jumps. */
   scroll-padding-top: 5rem;
 }
 
 body {
-  background-color: var(--bg);
+  background-color: var(--bg-soft);
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
   color: var(--fg);
   font-family: var(--font-sans);
 }
 
-/* Buttons, links and chips draw no focus ring (design decision: rings stack on top of
-   selected/underline states). Inputs keep their own border + ring focus style. */
-:where(a, button, summary):focus-visible {
-  outline: none;
-}
-
-/* Avoid a single orphan word on the last line of body copy. */
 p {
   text-wrap: pretty;
 }
@@ -71,131 +77,41 @@ p {
   color: var(--accent-fg);
 }
 
-/* ---------- Effects ---------- */
-
-/* Faint engineering grid, faded toward the edges so it never competes with text. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+/* Fluid wide container that fills 1440px-2560px viewports cleanly with equal side edges. */
+.wrap {
+  width: 100%;
+  max-width: 2240px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 2.5vw, 48px);
 }
 
-.aurora {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
-  filter: blur(40px);
-  animation: aurora-drift 18s ease-in-out infinite alternate;
+.studio-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--card-elevation);
 }
 
-@keyframes aurora-drift {
-  from { transform: translate3d(-8%, -4%, 0) scale(1); }
-  to   { transform: translate3d(8%, 6%, 0) scale(1.15); }
-}
-
-/* Pointer spotlight: Effects.tsx writes --mx/--my on the hovered .spotlight element. */
-.spotlight {
-  position: relative;
-  isolation: isolate;
-}
-
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%);
-}
-
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Content is hidden for reveal only once html.js is set (inline script in layout),
-   so a failed bundle never leaves the page blank. */
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-html.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.fade-up {
-  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
-}
-
-.marquee {
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-}
-
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-.ping-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: inherit;
-  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes ping {
-  75%, 100% { transform: scale(2.4); opacity: 0; }
-}
-
-/* Packet travelling down the hero pipeline. */
-.pipeline-packet {
-  animation: packet 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes packet {
-  0%   { top: 0%; opacity: 0; }
-  8%   { opacity: 1; }
-  92%  { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+.studio-win {
+  background-color: var(--surface);
+  border: 1px solid #dbe4ee;
+  border-radius: 0.75rem;
+  box-shadow: var(--win-elevation);
 }
 
 .eq-bar {
   transform-origin: bottom;
-  animation: eq 1.2s ease-in-out infinite alternate;
+  animation: eq 1.4s ease-in-out infinite alternate;
   animation-delay: var(--delay, 0ms);
 }
 
 @keyframes eq {
-  from { transform: scaleY(0.25); }
-  to   { transform: scaleY(1); }
-}
-
-.text-gradient {
-  background: linear-gradient(100deg, var(--fg) 30%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  from {
+    transform: scaleY(0.42);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -203,18 +119,7 @@ html.js [data-reveal].is-visible {
     scroll-behavior: auto;
   }
 
-  .aurora,
-  .marquee-track,
-  .ping-dot::after,
-  .pipeline-packet,
-  .eq-bar,
-  .fade-up {
+  .eq-bar {
     animation: none;
-  }
-
-  html.js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
