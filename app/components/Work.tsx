@@ -56,10 +56,10 @@ export default function Work() {
                 <p className="max-w-[46ch] text-sm text-muted">{t.work.subtitle}</p>
             </div>
 
-            {/* Flagships: Morphix + Blur side by side */}
-            <div className="grid grid-cols-1 gap-4.5 xl:grid-cols-2">
+            {/* Flagships: Morphix + Blur side by side; subgrid locks stage dividers and footers pixel-aligned */}
+            <div className="grid grid-cols-1 gap-4.5 xl:grid-cols-2 xl:grid-rows-[auto_1fr]">
                 {/* Morphix Flagship */}
-                <article className="studio-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong">
+                <article className="studio-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:grid xl:grid-rows-subgrid xl:gap-0">
                     <div className="flex flex-col border-b border-line bg-[linear-gradient(145deg,#f0fdfa_0%,#f8fafc_52%,#ecfeff_100%)] p-4 sm:p-4.5">
                         <MorphixSimulator />
                     </div>
@@ -138,8 +138,8 @@ export default function Work() {
                 </article>
 
                 {/* Blur Flagship */}
-                <article className="studio-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong">
-                    <div className="flex flex-1 flex-col border-b border-line bg-[linear-gradient(145deg,#eff6ff_0%,#f8fafc_52%,#f0f9ff_100%)] p-4 sm:p-4.5">
+                <article className="studio-card flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:grid xl:grid-rows-subgrid xl:gap-0">
+                    <div className="flex flex-col border-b border-line bg-[linear-gradient(145deg,#eff6ff_0%,#f8fafc_52%,#f0f9ff_100%)] p-4 sm:p-4.5">
                         <div className="studio-win flex flex-1 flex-col overflow-hidden">
                             <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-bg-soft px-3.5 text-[11.5px] text-muted">
                                 <span className="flex items-center gap-1.5" aria-hidden>
@@ -248,7 +248,7 @@ export default function Work() {
                         </div>
                     </div>
 
-                    <div className="min-w-0">
+                    <div className="flex h-full min-w-0 flex-col">
                         <div className="flex items-start gap-3">
                             <Image
                                 src="/ecommerce.jpg"
@@ -273,7 +273,7 @@ export default function Work() {
                             href={ECOMMERCE_REPO_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-2.5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-accent hover:text-accent-hover"
+                            className="mt-auto inline-flex items-center gap-1 pt-2.5 font-mono text-xs font-semibold text-accent hover:text-accent-hover"
                         >
                             {t.work.source}
                             <LuArrowUpRight className="size-3.5" aria-hidden />
@@ -314,7 +314,7 @@ export default function Work() {
                         </div>
                     </div>
 
-                    <div className="min-w-0">
+                    <div className="flex h-full min-w-0 flex-col">
                         <div className="flex items-start gap-3">
                             <Image
                                 src="/logos/coral.svg"
@@ -339,7 +339,7 @@ export default function Work() {
                             href={CORAL_REPO_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-2.5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-accent hover:text-accent-hover"
+                            className="mt-auto inline-flex items-center gap-1 pt-2.5 font-mono text-xs font-semibold text-accent hover:text-accent-hover"
                         >
                             {t.work.source}
                             <LuArrowUpRight className="size-3.5" aria-hidden />
