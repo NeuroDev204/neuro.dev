@@ -43,7 +43,7 @@ export const translations = {
                 photoAlt: "Pham Van Sy at HUTECH",
                 credentials: [
                     { label: "Current Role", value: "AI Engineer · AIDT, HUTECH" },
-                    { label: "Education", value: "B.S. Software Engineering · HUTECH" },
+                    { label: "Education", value: "B.S. Software Engineering · HUTECH (Outstanding Student 24–25)" },
                     { label: "Previous", value: "Backend Intern · Amethyst Medical" },
                     { label: "Base & Languages", value: "Ho Chi Minh City · EN & VI" },
                 ],
@@ -295,7 +295,7 @@ export const translations = {
                 photoAlt: "Phạm Văn Sỹ tại HUTECH",
                 credentials: [
                     { label: "Hiện tại", value: "AI Engineer · Viện AIDT, HUTECH" },
-                    { label: "Học vấn", value: "Đã tốt nghiệp KTPM · HUTECH" },
+                    { label: "Học vấn", value: "Đã tốt nghiệp KTPM · HUTECH (SV Tiêu biểu 24–25)" },
                     { label: "Trước đây", value: "Thực tập Backend · Amethyst Medical" },
                     { label: "Địa điểm & Ngôn ngữ", value: "TP. HCM · Tiếng Anh & Việt" },
                 ],
@@ -505,146 +505,28 @@ export const translations = {
 } as const;
 
 export type Language = "vi" | "en";
-export type Translations = {
-    nav: {
-        work: string;
-        capabilities: string;
-        process: string;
-        contact: string;
-        cv: string;
-        cta: string;
-        menu: string;
-        openMenu: string;
-        closeMenu: string;
-        language: string;
-        primary: string;
-    };
-    hero: {
-        badge: string;
-        title: string;
-        description: string;
-        primaryCta: string;
-        secondaryCta: string;
-        cvCta: string;
-        metrics: readonly { value: string; label: string }[];
-        architecture: {
-            eyebrow: string;
-            steps: readonly { title: string; detail: string; tag: string; highlight: boolean }[];
-        };
-        stackLabel: string;
-        profile: {
-            name: string;
-            role: string;
-            photoAlt: string;
-            credentials: readonly { label: string; value: string }[];
-            github: string;
-            linkedin: string;
-            morphix: string;
-        };
-    };
-    work: {
-        eyebrow: string;
-        title: string;
-        subtitle: string;
-        visitSite: string;
-        source: string;
-        morphix: {
-            badges: readonly string[];
-            title: string;
-            description: string;
-            highlights: readonly string[];
-            stats: readonly { value: string; label: string }[];
-            simulator: {
-                windowTitle: string;
-                selectLabel: string;
-                selectHint: string;
-                rightClickBadge: string;
-                menuTitle: string;
-                menuHint: string;
-                doneTitle: string;
-                savedPrefix: string;
-                savedSuffix: string;
-                files: readonly {
-                    key: "image" | "video" | "doc";
-                    tabLabel: string;
-                    ico: string;
-                    base: string;
-                    name: string;
-                    meta: string;
-                    dotColor: string;
-                    actions: readonly { label: string; ext: string; size: string; saving: string; ms: string }[];
-                }[];
-            };
-        };
-        blur: {
-            windowTitle: string;
-            latencyBadge: string;
-            badges: readonly string[];
-            title: string;
-            description: string;
-            highlights: readonly string[];
-            stats: readonly { value: string; label: string }[];
-            pauseVideo: string;
-            playVideo: string;
-            durationLabel: string;
-        };
-        ecommerce: {
-            windowTitle: string;
-            statusBadge: string;
-            badges: readonly string[];
-            title: string;
-            description: string;
-        };
-        coral: {
-            windowTitle: string;
-            statusBadge: string;
-            badges: readonly string[];
-            title: string;
-            description: string;
-        };
-    };
-    services: {
-        eyebrow: string;
-        title: string;
-        items: readonly { title: string; description: string; stack: readonly string[] }[];
-    };
-    process: {
-        eyebrow: string;
-        title: string;
-        steps: readonly { tag: string; title: string; description: string }[];
-    };
-    contact: {
-        eyebrow: string;
-        title: string;
-        description: string;
-        emailLabel: string;
-        cvCta: string;
-        form: {
-            name: string;
-            namePlaceholder: string;
-            email: string;
-            emailPlaceholder: string;
-            projectType: string;
-            projectTypes: readonly string[];
-            budgetAndTimeline: string;
-            optionalLabel: string;
-            budgets: readonly string[];
-            timelines: readonly string[];
-            message: string;
-            messagePlaceholder: string;
-            submit: string;
-            sending: string;
-            sent: string;
-            errorLead: string;
-        };
-    };
-    footer: {
-        backToTop: string;
-    };
-};
 
-// Enforce strict compile-time shape symmetry between EN and VI
-const _checkEn: Translations = translations.en;
-const _checkVi: Translations = translations.vi;
-void _checkEn;
-void _checkVi;
+// Widen literal strings/booleans while preserving exact object keys and fixed tuple lengths.
+type DeepWiden<T> = T extends string
+    ? string
+    : T extends boolean
+      ? boolean
+      : T extends readonly [infer Head, ...infer Tail]
+        ? readonly [DeepWiden<Head>, ...DeepWiden<Tail>]
+        : T extends readonly (infer Item)[]
+          ? readonly DeepWiden<Item>[]
+          : T extends object
+            ? { readonly [K in keyof T]: DeepWiden<T[K]> }
+            : T;
+
+export type Translations = DeepWiden<typeof translations.en>;
+
+// Enforce strict bidirectional key and tuple-length symmetry between EN and VI at compile time.
+type AssertExact<A, B> = [DeepWiden<A>] extends [DeepWiden<B>]
+    ? [DeepWiden<B>] extends [DeepWiden<A>]
+        ? true
+        : never
+    : never;
+
+const _symmetryEnVi: AssertExact<typeof translations.en, typeof translations.vi> = true;
+void _symmetryEnVi;

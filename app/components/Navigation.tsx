@@ -32,7 +32,7 @@ export default function Navigation() {
     return (
         <>
             <header className="sticky top-0 z-40 border-b border-line bg-surface/88 backdrop-blur-md">
-                <div className="wrap flex h-16 items-center justify-between gap-4">
+                <div className="wrap flex h-16 items-center justify-between gap-2 lg:gap-4">
                     <a
                         href="#top"
                         className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -59,7 +59,7 @@ export default function Navigation() {
                     <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
                         <a
                             href="/api/download-cv"
-                            className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 font-mono text-[13px] font-medium text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent sm:inline-flex lg:px-3"
+                            className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 font-mono text-[13px] font-medium text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent sm:inline-flex lg:px-3"
                         >
                             <LuArrowDownToLine className="size-3.5" aria-hidden />
                             {t.nav.cv}
