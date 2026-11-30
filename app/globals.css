@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
-/* Light Studio theme: single luminous palette matching morphix.neuro.io.vn clarity.
+/* Warm editorial light palette inspired by tasteskill.dev & morphix.neuro.io.vn.
    Tokens avoid Tailwind v4 reserved namespaces (--text-*, --shadow-*, --container-*). */
 :root {
   color-scheme: light;
 
-  --bg: #ffffff;
-  --bg-soft: #f8fafc;
+  --bg: #faf8f5;
+  --bg-soft: #f3efe9;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --surface-2: #f3efe9;
+  --line: rgb(20 15 12 / 0.09);
+  --line-strong: rgb(20 15 12 / 0.16);
 
-  --fg: #0f172a;
-  --fg-2: #475569;
-  --muted: #64748b;
+  --fg: #140f0c;
+  --fg-2: #4a423d;
+  --muted: #786e67;
 
   --accent: #0f766e;
+  --accent-hot: #14b8a6;
   --accent-hover: #115e59;
   --accent-fg: #ffffff;
   --accent-soft: #f0fdfa;
@@ -26,8 +27,8 @@
   --danger: #dc2626;
   --success: #059669;
 
-  --card-elevation: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -18px rgb(15 23 42 / 0.14);
-  --win-elevation: 0 12px 32px -12px rgb(15 23 42 / 0.12), 0 1px 3px rgb(15 23 42 / 0.06);
+  --card-elevation: 0 1px 2px rgb(20 15 12 / 0.04), 0 14px 36px -20px rgb(20 15 12 / 0.16);
+  --win-elevation: 0 4px 12px rgb(20 15 12 / 0.06), 0 28px 56px -22px rgb(15 118 110 / 0.22);
 }
 
 @theme inline {
@@ -41,6 +42,7 @@
   --color-fg-2: var(--fg-2);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hot: var(--accent-hot);
   --color-accent-hover: var(--accent-hover);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
@@ -55,17 +57,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  background-color: var(--bg-soft);
-  background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.12) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 p {
@@ -77,40 +76,104 @@ p {
   color: var(--accent-fg);
 }
 
-/* Fluid wide container that fills 1440px-2560px viewports cleanly with equal side edges. */
+/* Edge-to-edge wide canvas padding (no single central bounding box). */
 .wrap {
   width: 100%;
-  max-width: 2240px;
+  max-width: 1920px;
   margin-inline: auto;
-  padding-inline: clamp(18px, 2.5vw, 48px);
-}
-
-.studio-card {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  box-shadow: var(--card-elevation);
+  padding-inline: clamp(20px, 4vw, 72px);
 }
 
 .studio-win {
   background-color: var(--surface);
-  border: 1px solid #dbe4ee;
-  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
   box-shadow: var(--win-elevation);
+}
+
+.float-surface {
+  background-color: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  box-shadow: var(--card-elevation);
+}
+
+/* Full-bleed architectural grid and concentric focal rings (tasteskill.dev ambient craft). */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgb(20 15 12 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 15 12 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.ambient-rings {
+  background-image:
+    radial-gradient(circle at 68% 50%, transparent 0 180px, rgb(15 118 110 / 0.08) 180.5px 181.5px, transparent 182px 320px, rgb(15 118 110 / 0.055) 320.5px 321.5px, transparent 322px 470px, rgb(20 15 12 / 0.035) 470.5px 471.5px, transparent 472px);
+}
+
+.ping-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.pipeline-packet {
+  animation: packet 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes packet {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
 
 .eq-bar {
   transform-origin: bottom;
-  animation: eq 1.4s ease-in-out infinite alternate;
+  animation: eq 1.25s ease-in-out infinite alternate;
   animation-delay: var(--delay, 0ms);
 }
 
 @keyframes eq {
   from {
-    transform: scaleY(0.42);
+    transform: scaleY(0.35);
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+.floating-bob {
+  animation: bob 5.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
   }
 }
 
@@ -119,7 +182,11 @@ p {
     scroll-behavior: auto;
   }
 
-  .eq-bar {
+  .ping-dot::after,
+  .pipeline-packet,
+  .eq-bar,
+  .floating-bob,
+  .animate-spin {
     animation: none;
   }
 }

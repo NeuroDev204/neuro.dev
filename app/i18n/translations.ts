@@ -12,6 +12,7 @@ export const translations = {
             closeMenu: "Close menu",
             language: "Language",
             primary: "Primary",
+            beats: ["Intro", "Morphix", "Blur", "Systems", "Capabilities", "Contact"],
         },
 
         hero: {
@@ -22,6 +23,7 @@ export const translations = {
             primaryCta: "Start a project",
             secondaryCta: "See shipped work",
             cvCta: "Download CV",
+            scrollHint: "Scroll to explore",
             metrics: [
                 { value: "< 15 ms", label: "Morphix Rust cold start · ~28 MB RAM · 0 byte cloud" },
                 { value: "24 ms", label: "PhoBERT toxicity inference avg. · 1.48× faster with ONNX" },
@@ -59,6 +61,11 @@ export const translations = {
             subtitle: "Live open-source software, full microservices architecture, and low-level desktop tooling.",
             visitSite: "Visit site",
             source: "Source",
+            systems: {
+                eyebrow: "Additional Systems",
+                title: "Concurrency & Native DSP",
+                description: "Distributed Java microservices with pessimistic locking and zero-allocation Rust audio synthesis.",
+            },
             morphix: {
                 badges: ["Live · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
                 title: "Morphix — 100% offline right-click file utility",
@@ -264,6 +271,7 @@ export const translations = {
             closeMenu: "Đóng menu",
             language: "Ngôn ngữ",
             primary: "Điều hướng chính",
+            beats: ["Giới thiệu", "Morphix", "Blur", "Hệ thống", "Năng lực", "Liên hệ"],
         },
 
         hero: {
@@ -274,6 +282,7 @@ export const translations = {
             primaryCta: "Bắt đầu dự án",
             secondaryCta: "Xem dự án",
             cvCta: "Tải CV",
+            scrollHint: "Cuộn xuống để khám phá",
             metrics: [
                 { value: "< 15 ms", label: "khởi động Rust Morphix · ~28 MB RAM · 0 byte cloud" },
                 { value: "24 ms", label: "suy luận PhoBERT trung bình · nhanh hơn 1.48× với ONNX" },
@@ -311,6 +320,11 @@ export const translations = {
             subtitle: "Phần mềm mã nguồn mở đang chạy live, kiến trúc microservices hoàn chỉnh và công cụ desktop tối ưu cấp hệ thống.",
             visitSite: "Mở trang",
             source: "Mã nguồn",
+            systems: {
+                eyebrow: "Hệ thống bổ trợ",
+                title: "Xử lý đồng thời & DSP Native",
+                description: "Microservices Java phân tán với cơ chế khóa bi quan và bộ tổng hợp âm thanh Rust không cấp phát bộ nhớ.",
+            },
             morphix: {
                 badges: ["Đang chạy · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
                 title: "Morphix — tiện ích xử lý file 100% offline từ menu chuột phải",
