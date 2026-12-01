@@ -74,38 +74,38 @@ function DrumFace({
             ];
 
     const opacityRange = isFirst
-        ? [1, 0.9, 0.42, 0, 0]
+        ? [1, 0.92, 0.45, 0, 0]
         : isLast
-          ? [0, 0, 0.42, 0.9, 1]
-          : [0, 0, 0.42, 0.9, 1, 0.9, 0.42, 0, 0];
+          ? [0, 0, 0.45, 0.92, 1]
+          : [0, 0, 0.45, 0.92, 1, 0.92, 0.45, 0, 0];
 
     const yRange = isFirst
-        ? ["0vh", "-5vh", "-15vh", "-26vh", "-26vh"]
+        ? ["0vh", "-1.5vh", "-5vh", "-9vh", "-9vh"]
         : isLast
-          ? ["26vh", "26vh", "15vh", "5vh", "0vh"]
+          ? ["9vh", "9vh", "5vh", "1.5vh", "0vh"]
           : [
-                "26vh",
-                "26vh",
-                "15vh",
+                "9vh",
+                "9vh",
                 "5vh",
+                "1.5vh",
                 "0vh",
+                "-1.5vh",
                 "-5vh",
-                "-15vh",
-                "-26vh",
-                "-26vh",
+                "-9vh",
+                "-9vh",
             ];
 
     const rotateXRange = isFirst
-        ? [0, 5, 15, 25, 25]
+        ? [0, 1.5, 4.5, 7, 7]
         : isLast
-          ? [-25, -25, -15, -5, 0]
-          : [-25, -25, -15, -5, 0, 5, 15, 25, 25];
+          ? [-7, -7, -4.5, -1.5, 0]
+          : [-7, -7, -4.5, -1.5, 0, 1.5, 4.5, 7, 7];
 
     const scaleRange = isFirst
-        ? [1, 0.985, 0.94, 0.89, 0.89]
+        ? [1, 0.992, 0.97, 0.945, 0.945]
         : isLast
-          ? [0.89, 0.89, 0.94, 0.985, 1]
-          : [0.89, 0.89, 0.94, 0.985, 1, 0.985, 0.94, 0.89, 0.89];
+          ? [0.945, 0.945, 0.97, 0.992, 1]
+          : [0.945, 0.945, 0.97, 0.992, 1, 0.992, 0.97, 0.945, 0.945];
 
     const opacity = useTransform(smoothProgress, inputRange, opacityRange);
     const y = useTransform(smoothProgress, inputRange, yRange);
@@ -132,7 +132,7 @@ function DrumFace({
                 isActive ? "pointer-events-auto z-20" : "pointer-events-none z-10"
             }`}
         >
-            <div className="wrap w-full pt-14 pb-12">{children}</div>
+            <div className="galaxy-levitate wrap w-full pt-14 pb-12">{children}</div>
         </motion.div>
     );
 }
@@ -175,15 +175,15 @@ export function ScrollDrumStage({
     });
     const { scrollYProgress: pageProgress } = useScroll();
 
-    // Silky lightly-damped spring smooths discrete mouse wheel steps into fluid motion
+    // Weightless drift spring: calm suspended glide without aggressive snapping
     const smoothDrumProgress = useSpring(runwayProgress, {
-        stiffness: 90,
-        damping: 22,
-        mass: 0.65,
+        stiffness: 65,
+        damping: 24,
+        mass: 0.8,
         restDelta: 0.0004,
     });
 
-    const dialAngle = useTransform(smoothDrumProgress, [0, 1], [0, -300]);
+    const dialAngle = useTransform(smoothDrumProgress, [0, 1], [0, -180]);
 
     useMotionValueEvent(runwayProgress, "change", (latest) => {
         if (!isDrumActive) return;

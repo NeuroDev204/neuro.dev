@@ -5,7 +5,6 @@ import { Providers } from "./providers";
 
 const sansSoft = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
   variable: "--font-sans-soft",
   display: "swap",
 });

@@ -224,11 +224,39 @@ p {
   }
 }
 
+.galaxy-float-slow {
+  animation: float-slow 26s ease-in-out infinite alternate;
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translate3d(-1%, -0.8%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1%, 0.8%, 0) scale(1.03);
+  }
+}
+
+.galaxy-levitate {
+  animation: levitate 9s ease-in-out infinite;
+}
+
+@keyframes levitate {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .galaxy-aurora,
+  .galaxy-float-slow,
+  .galaxy-levitate,
   .galaxy-stars,
   .ping-dot::after,
   .pipeline-packet,
