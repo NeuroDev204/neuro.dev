@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useMotionValue } from "motion/react";
 import { useLanguage } from "./i18n";
+import { Footer } from "./components/Footer";
 import { GalaxyBackdrop } from "./components/GalaxyBackdrop";
 import { Navigation } from "./components/Navigation";
 import {
@@ -48,11 +49,6 @@ const CapabilitiesBeat = dynamic(
 const ContactBeat = dynamic(
     () => import("./components/beats/ContactBeat").then((m) => m.ContactBeat),
     { loading: () => <BeatLoader /> },
-);
-
-const Footer = dynamic(
-    () => import("./components/Footer").then((m) => m.Footer),
-    { loading: () => <div className="h-24 border-t border-line" /> },
 );
 
 export default function Home() {

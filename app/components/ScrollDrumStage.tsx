@@ -122,7 +122,7 @@ function PlanetaryBeat({
                 isActive ? "pointer-events-auto z-20" : "pointer-events-none z-10"
             }`}
         >
-            <div className="wrap w-full pt-12 pb-24 xl:pb-28">{children}</div>
+            <div className="wrap w-full pt-8 pb-44 xl:pb-48">{children}</div>
         </motion.div>
     );
 }
@@ -277,7 +277,7 @@ export function ScrollDrumStage({
 
     if (!isOrbitActive) {
         return (
-            <div ref={runwayRef} className="relative">
+            <div ref={runwayRef} className="relative lg:pb-24">
                 {beats.map((beat, idx) => (
                     <section
                         key={beat.id}
@@ -337,7 +337,7 @@ export function ScrollDrumStage({
 
                 <div
                     aria-label="Orbital progress"
-                    className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center"
+                    className="pointer-events-none absolute inset-x-0 bottom-[78px] z-30 flex justify-center"
                 >
                     <div className="pointer-events-auto inline-flex items-center gap-3 rounded-lg border border-line bg-[#060a1c]/90 px-3.5 py-1.5">
                         <motion.svg

@@ -29,7 +29,7 @@ export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
         [0.14, 0.65, 0.22, 0.18],
     );
     const starsY = useTransform(smoothProgress, [0, 1], [0, -56]);
-    const earthLiftY = useTransform(smoothProgress, [0.85, 1], [0, -96]);
+    const earthBreathY = useTransform(smoothProgress, [0, 1], [0, -12]);
 
     return (
         <div
@@ -67,10 +67,10 @@ export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
                 className="galaxy-stars absolute -inset-24 opacity-80 will-change-transform"
             />
 
-            {/* Illuminated night-Earth horizon curve anchored by vh and lifted cleanly above Footer */}
+            {/* Illuminated night-Earth horizon curve anchored cleanly above the pinned Footer */}
             <motion.div
-                style={{ y: earthLiftY }}
-                className="absolute -bottom-[174vh] left-1/2 h-[210vh] w-[210vh] -translate-x-1/2 will-change-transform"
+                style={{ y: earthBreathY }}
+                className="absolute -bottom-[174vh] left-1/2 h-[210vh] w-[210vh] -translate-x-1/2 will-change-transform lg:-bottom-[171vh]"
             >
                 <EarthGlobe scrollProgress={smoothProgress} />
             </motion.div>
