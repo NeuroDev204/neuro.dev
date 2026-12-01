@@ -75,13 +75,13 @@ void main() {
     float diffuse = max(dot(n, sunDir), 0.0);
     float fresnel = pow(1.0 - max(n.z, 0.0), 2.6);
 
-    vec3 subtleEarth = dayTex * (0.18 + 0.32 * diffuse);
-    vec3 cityLights = pow(max(nightTex, vec3(0.0)), vec3(0.92)) * 2.35;
-    vec3 warmGoldBoost = vec3(1.15, 0.96, 0.72) * cityLights;
-    vec3 rimAtmo = vec3(0.22, 0.72, 1.0) * fresnel * 0.95;
+    vec3 subtleEarth = dayTex * (0.16 + 0.28 * diffuse);
+    vec3 cityLights = pow(max(nightTex, vec3(0.0)), vec3(1.05)) * 2.25;
+    vec3 warmGoldBoost = vec3(1.12, 0.94, 0.72) * cityLights;
+    vec3 rimAtmo = vec3(0.22, 0.74, 1.0) * fresnel * 1.05;
 
     vec3 color = subtleEarth + warmGoldBoost + rimAtmo;
-    float edgeFade = smoothstep(1.0, 0.985, sqrt(r2));
+    float edgeFade = smoothstep(1.0, 0.955, sqrt(r2));
 
     gl_FragColor = vec4(color, edgeFade);
 }
@@ -142,6 +142,12 @@ function loadTexture(
             gl.UNSIGNED_BYTE,
             img,
         );
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(
+            gl.TEXTURE_2D,
+            gl.TEXTURE_MIN_FILTER,
+            gl.LINEAR_MIPMAP_LINEAR,
+        );
     };
     return tex;
 }
@@ -196,7 +202,7 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             const rect = canvas.getBoundingClientRect();
-            const size = Math.max(256, Math.min(1440, Math.round(rect.width * dpr)));
+            const size = Math.max(256, Math.min(2048, Math.round(rect.width * dpr)));
             if (canvas.width !== size || canvas.height !== size) {
                 canvas.width = size;
                 canvas.height = size;
