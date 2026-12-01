@@ -41,10 +41,9 @@ interface PlanetaryBeatProps {
 }
 
 /**
- * Orbital beat orbiting a distant planetary pivot 220vh below the viewport:
- * incoming beats sweep smoothly up from the right horizon (+11deg -> 0deg),
- * hold crisp upright at center, and sweep gently down over the left horizon (-11deg)
- * like continents turning beneath an observer in orbit.
+ * Orbital beat orbiting Earth's horizon curvature with strict non-overlapping
+ * fade windows (outgoing hits 0 opacity at c + 0.095 before incoming rises at c - 0.095)
+ * so text from adjacent beats NEVER collides or overlaps on screen.
  */
 function PlanetaryBeat({
     index,
@@ -60,38 +59,36 @@ function PlanetaryBeat({
     const isLast = index === total - 1;
 
     const inputRange = isFirst
-        ? [0, 0.055, 0.13, 0.21, 1]
+        ? [0, 0.03, 0.095, 1]
         : isLast
-          ? [0, c - 0.21, c - 0.13, c - 0.055, 1]
+          ? [0, c - 0.095, c - 0.03, 1]
           : [
                 0,
-                Math.max(0, c - 0.21),
-                Math.max(0, c - 0.13),
-                Math.max(0, c - 0.055),
+                Math.max(0, c - 0.095),
+                Math.max(0, c - 0.03),
                 c,
-                Math.min(1, c + 0.055),
-                Math.min(1, c + 0.13),
-                Math.min(1, c + 0.21),
+                Math.min(1, c + 0.03),
+                Math.min(1, c + 0.095),
                 1,
             ];
 
     const opacityRange = isFirst
-        ? [1, 0.92, 0.44, 0, 0]
+        ? [1, 1, 0, 0]
         : isLast
-          ? [0, 0, 0.44, 0.92, 1]
-          : [0, 0, 0.44, 0.92, 1, 0.92, 0.44, 0, 0];
+          ? [0, 0, 1, 1]
+          : [0, 0, 1, 1, 1, 0, 0];
 
     const rotateRange = isFirst
-        ? [0, -2, -6.5, -11, -11]
+        ? [0, 0, -14, -14]
         : isLast
-          ? [11, 11, 6.5, 2, 0]
-          : [11, 11, 6.5, 2, 0, -2, -6.5, -11, -11];
+          ? [14, 14, 0, 0]
+          : [14, 14, 0, 0, 0, -14, -14];
 
     const scaleRange = isFirst
-        ? [1, 0.992, 0.96, 0.92, 0.92]
+        ? [1, 1, 0.94, 0.94]
         : isLast
-          ? [0.92, 0.92, 0.96, 0.992, 1]
-          : [0.92, 0.92, 0.96, 0.992, 1, 0.992, 0.96, 0.92, 0.92];
+          ? [0.94, 0.94, 1, 1]
+          : [0.94, 0.94, 1, 1, 1, 0.94, 0.94];
 
     const opacity = useTransform(smoothProgress, inputRange, opacityRange);
     const rotate = useTransform(smoothProgress, inputRange, rotateRange);

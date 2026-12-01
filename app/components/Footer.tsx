@@ -17,7 +17,15 @@ export function Footer() {
                         </span>
                     </div>
                     <p className="font-mono text-xs text-slate-400">
-                        Ho Chi Minh City · Next.js · Rust · Kafka · PhoBERT ONNX
+                        Ho Chi Minh City · Next.js · Rust · Kafka · PhoBERT ONNX ·{" "}
+                        <a
+                            href="https://www.solarsystemscope.com/textures/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-white/20 hover:text-teal-300"
+                        >
+                            Earth: NASA / Solar System Scope (CC BY 4.0)
+                        </a>
                     </p>
                 </div>
 
