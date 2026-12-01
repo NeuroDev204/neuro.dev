@@ -67,10 +67,10 @@ export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
                 className="galaxy-stars absolute -inset-24 opacity-80 will-change-transform"
             />
 
-            {/* Illuminated night-Earth horizon curve anchored cleanly above the pinned Footer */}
+            {/* Native-DPR 8K night-Earth horizon strip anchored along bottom edge */}
             <motion.div
                 style={{ y: earthBreathY }}
-                className="absolute -bottom-[174vh] left-1/2 h-[210vh] w-[210vh] -translate-x-1/2 will-change-transform lg:-bottom-[171vh]"
+                className="absolute inset-x-0 -bottom-4 h-[44vh] will-change-transform"
             >
                 <EarthGlobe scrollProgress={smoothProgress} />
             </motion.div>
