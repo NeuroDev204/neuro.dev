@@ -1,39 +1,40 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import { useMotionValueEvent, useScroll } from "motion/react";
-import { Navigation } from "./components/Navigation";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { useMotionValue } from "motion/react";
+import { useLanguage } from "./i18n";
 import { GalaxyBackdrop } from "./components/GalaxyBackdrop";
+import { Navigation } from "./components/Navigation";
+import {
+    ScrollDrumStage,
+    type DrumBeatItem,
+} from "./components/ScrollDrumStage";
 import { HeroBeat } from "./components/beats/HeroBeat";
 
-function SectionPlaceholder({ id }: { id: string }) {
+function BeatLoader() {
     return (
-        <section
-            id={id}
-            aria-hidden="true"
-            className="wrap my-16 min-h-[380px] border-t border-line pt-16"
-        >
-            <div className="h-6 w-48 animate-pulse rounded-md bg-white/[0.04]" />
-            <div className="mt-4 h-10 w-2/3 animate-pulse rounded-md bg-white/[0.03]" />
-            <div className="mt-8 h-56 w-full animate-pulse rounded-lg border border-line bg-white/[0.02]" />
-        </section>
+        <div className="space-y-4">
+            <div className="h-6 w-40 animate-pulse rounded-md bg-white/[0.06]" />
+            <div className="h-10 w-2/3 animate-pulse rounded-md bg-white/[0.05]" />
+            <div className="h-64 w-full animate-pulse rounded-lg border border-line bg-white/[0.03]" />
+        </div>
     );
 }
 
 const MorphixBeat = dynamic(
     () => import("./components/beats/MorphixBeat").then((m) => m.MorphixBeat),
-    { loading: () => <SectionPlaceholder id="morphix" /> },
+    { loading: () => <BeatLoader /> },
 );
 
 const BlurBeat = dynamic(
     () => import("./components/beats/BlurBeat").then((m) => m.BlurBeat),
-    { loading: () => <SectionPlaceholder id="blur" /> },
+    { loading: () => <BeatLoader /> },
 );
 
 const SystemsBeat = dynamic(
     () => import("./components/beats/SystemsBeat").then((m) => m.SystemsBeat),
-    { loading: () => <SectionPlaceholder id="systems" /> },
+    { loading: () => <BeatLoader /> },
 );
 
 const CapabilitiesBeat = dynamic(
@@ -41,12 +42,12 @@ const CapabilitiesBeat = dynamic(
         import("./components/beats/CapabilitiesBeat").then(
             (m) => m.CapabilitiesBeat,
         ),
-    { loading: () => <SectionPlaceholder id="capabilities" /> },
+    { loading: () => <BeatLoader /> },
 );
 
 const ContactBeat = dynamic(
     () => import("./components/beats/ContactBeat").then((m) => m.ContactBeat),
-    { loading: () => <SectionPlaceholder id="contact" /> },
+    { loading: () => <BeatLoader /> },
 );
 
 const Footer = dynamic(
@@ -54,78 +55,72 @@ const Footer = dynamic(
     { loading: () => <div className="h-24 border-t border-line" /> },
 );
 
-const SECTION_IDS = [
-    "intro",
-    "morphix",
-    "blur",
-    "systems",
-    "capabilities",
-    "contact",
-] as const;
-
 export default function Home() {
-    const [activeSection, setActiveSection] = useState<string>("intro");
-    const { scrollYProgress } = useScroll();
+    const { t } = useLanguage();
+    const [activeBeat, setActiveBeat] = useState(0);
+    const scrollProgress = useMotionValue(0);
+    const jumpFnRef = useRef<(index: number) => void>(() => {});
 
-    useMotionValueEvent(scrollYProgress, "change", () => {
-        if (
-            window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 48
-        ) {
-            setActiveSection("contact");
-        }
-    });
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((e) => e.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-                if (visible.length > 0) {
-                    setActiveSection(visible[0].target.id);
-                }
-            },
-            { threshold: [0.15, 0.4, 0.7], rootMargin: "-12% 0px -35% 0px" },
-        );
-
-        const observeAll = () => {
-            observer.disconnect();
-            SECTION_IDS.forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) observer.observe(el);
-            });
-        };
-
-        observeAll();
-        const mainEl = document.querySelector("main");
-        const mut = mainEl
-            ? new MutationObserver(() => observeAll())
-            : null;
-        if (mainEl && mut) {
-            mut.observe(mainEl, { childList: true });
-        }
-
-        return () => {
-            mut?.disconnect();
-            observer.disconnect();
-        };
+    const registerJump = useCallback((fn: (index: number) => void) => {
+        jumpFnRef.current = fn;
     }, []);
+
+    const handleSelectBeat = useCallback((index: number) => {
+        jumpFnRef.current(index);
+    }, []);
+
+    const beats: DrumBeatItem[] = useMemo(
+        () => [
+            {
+                id: "intro",
+                render: () => (
+                    <HeroBeat
+                        onExploreWork={() => jumpFnRef.current(1)}
+                        onStartProject={() => jumpFnRef.current(5)}
+                    />
+                ),
+            },
+            {
+                id: "morphix",
+                render: () => <MorphixBeat />,
+            },
+            {
+                id: "blur",
+                render: (isActive: boolean) => <BlurBeat isActive={isActive} />,
+            },
+            {
+                id: "systems",
+                render: () => <SystemsBeat />,
+            },
+            {
+                id: "capabilities",
+                render: () => <CapabilitiesBeat />,
+            },
+            {
+                id: "contact",
+                render: () => <ContactBeat />,
+            },
+        ],
+        [],
+    );
 
     return (
         <>
-            <GalaxyBackdrop scrollProgress={scrollYProgress} />
+            <GalaxyBackdrop scrollProgress={scrollProgress} />
             <Navigation
-                activeSection={activeSection}
-                scrollProgress={scrollYProgress}
+                activeBeat={activeBeat}
+                scrollProgress={scrollProgress}
+                onSelectBeat={handleSelectBeat}
             />
             <main className="relative z-10">
-                <HeroBeat />
-                <MorphixBeat />
-                <BlurBeat />
-                <SystemsBeat />
-                <CapabilitiesBeat />
-                <ContactBeat />
+                <ScrollDrumStage
+                    beats={beats}
+                    labels={t.nav.beats}
+                    activeBeat={activeBeat}
+                    onActiveBeatChange={setActiveBeat}
+                    scrollProgress={scrollProgress}
+                    onRegisterJump={registerJump}
+                />
             </main>
             <Footer />
         </>

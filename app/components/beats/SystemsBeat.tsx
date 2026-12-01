@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
 import { useLanguage } from "../../i18n";
 
 const ROUTES = [
@@ -28,206 +27,191 @@ export function SystemsBeat() {
     const { systems, ecommerce, coral } = t.work;
 
     return (
-        <section
-            id="systems"
-            className="scroll-mt-24 border-t border-line py-16 sm:py-24"
-        >
-            <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="wrap space-y-10"
-            >
-                <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                    <div className="space-y-1">
-                        <span className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
-                            {systems.eyebrow}
-                        </span>
-                        <h2 className="text-2xl font-medium tracking-tight text-fg sm:text-3xl xl:text-4xl">
-                            {systems.title}
-                        </h2>
-                    </div>
-                    <p className="max-w-xl text-sm leading-relaxed text-fg-2 sm:text-base">
-                        {systems.description}
-                    </p>
+        <div className="space-y-8">
+            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+                <div className="space-y-1">
+                    <span className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
+                        {systems.eyebrow}
+                    </span>
+                    <h2 className="text-2xl font-medium tracking-tight text-fg sm:text-3xl xl:text-4xl">
+                        {systems.title}
+                    </h2>
                 </div>
+                <p className="max-w-xl text-sm leading-relaxed text-fg-2 sm:text-base">
+                    {systems.description}
+                </p>
+            </div>
 
-                <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:divide-x lg:divide-line lg:gap-0">
-                    <article className="flex flex-col justify-between space-y-5 lg:pr-10">
-                        <div className="space-y-4">
-                            <div className="flex items-center justify-between border-b border-line pb-3">
-                                <span className="font-mono text-xs text-muted">
-                                    {ecommerce.windowTitle}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-accent">
-                                    <span className="relative h-1.5 w-1.5 rounded-full bg-accent ping-dot" />
-                                    <span>{ecommerce.statusBadge}</span>
-                                </span>
-                            </div>
+            <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:divide-x lg:divide-line lg:gap-0">
+                <article className="flex flex-col justify-between space-y-5 lg:pr-10">
+                    <div className="space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
+                            <span className="font-mono text-xs text-muted">
+                                {ecommerce.windowTitle}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-accent">
+                                <span className="relative h-1.5 w-1.5 rounded-full bg-accent ping-dot" />
+                                <span>{ecommerce.statusBadge}</span>
+                            </span>
+                        </div>
 
-                            <div className="flex items-start gap-3.5">
-                                <Image
-                                    src="/ecommerce.jpg"
-                                    alt={ecommerce.title}
-                                    width={44}
-                                    height={44}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="h-11 w-11 shrink-0 rounded-md border border-line object-cover"
-                                />
-                                <div className="min-w-0 flex-1 space-y-1">
-                                    <div className="flex flex-wrap gap-2 font-mono text-[11px] text-muted">
-                                        {ecommerce.badges.map((badge) => (
-                                            <span key={badge}>{badge}</span>
-                                        ))}
-                                    </div>
-                                    <h3 className="text-xl font-medium text-fg">
-                                        {ecommerce.title}
-                                    </h3>
+                        <div className="flex items-start gap-3.5">
+                            <Image
+                                src="/ecommerce.jpg"
+                                alt={ecommerce.title}
+                                width={44}
+                                height={44}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-11 w-11 shrink-0 rounded-md border border-line object-cover"
+                            />
+                            <div className="min-w-0 flex-1 space-y-1">
+                                <div className="flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+                                    {ecommerce.badges.map((badge) => (
+                                        <span key={badge}>{badge}</span>
+                                    ))}
                                 </div>
+                                <h3 className="text-xl font-medium text-fg">
+                                    {ecommerce.title}
+                                </h3>
                             </div>
+                        </div>
 
-                            <p className="text-sm leading-relaxed text-fg-2">
-                                {ecommerce.description}
-                            </p>
+                        <p className="text-sm leading-relaxed text-fg-2">
+                            {ecommerce.description}
+                        </p>
 
-                            <div className="studio-win divide-y divide-line overflow-hidden font-mono text-xs">
-                                {ROUTES.map((route) => (
-                                    <div
-                                        key={route.path}
-                                        className={`flex items-center justify-between gap-2 px-3.5 py-2.5 ${
-                                            route.locked
-                                                ? "bg-accent-soft/75"
-                                                : ""
-                                        }`}
-                                    >
-                                        <div className="flex min-w-0 items-center gap-2.5">
-                                            <span
-                                                className={`shrink-0 rounded-xs px-1.5 py-0.5 text-[10px] font-medium ${
-                                                    route.method === "POST"
-                                                        ? "bg-accent text-accent-fg"
-                                                        : "bg-white/10 text-fg-2"
-                                                }`}
-                                            >
-                                                {route.method}
-                                            </span>
-                                            <span className="truncate text-fg">
-                                                {route.path}
-                                            </span>
-                                        </div>
+                        <div className="studio-win divide-y divide-line overflow-hidden font-mono text-xs">
+                            {ROUTES.map((route) => (
+                                <div
+                                    key={route.path}
+                                    className={`flex items-center justify-between gap-2 px-3.5 py-2.5 ${
+                                        route.locked ? "bg-accent-soft/75" : ""
+                                    }`}
+                                >
+                                    <div className="flex min-w-0 items-center gap-2.5">
                                         <span
-                                            className={`shrink-0 text-[11px] font-medium ${
-                                                route.locked
-                                                    ? "text-accent"
-                                                    : "text-muted"
+                                            className={`shrink-0 rounded-xs px-1.5 py-0.5 text-[10px] font-medium ${
+                                                route.method === "POST"
+                                                    ? "bg-accent text-accent-fg"
+                                                    : "bg-white/10 text-fg-2"
                                             }`}
                                         >
-                                            {route.badge}
+                                            {route.method}
+                                        </span>
+                                        <span className="truncate text-fg">
+                                            {route.path}
+                                        </span>
+                                    </div>
+                                    <span
+                                        className={`shrink-0 text-[11px] font-medium ${
+                                            route.locked
+                                                ? "text-accent"
+                                                : "text-muted"
+                                        }`}
+                                    >
+                                        {route.badge}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="pt-1">
+                        <a
+                            href="https://github.com/NeuroDev204/Neuro_Ecommerce_Backend"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-line px-4 py-2 text-xs font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg sm:text-sm"
+                        >
+                            <span>{t.work.source}</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article className="flex flex-col justify-between space-y-5 lg:pl-10">
+                    <div className="space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
+                            <span className="font-mono text-xs text-muted">
+                                {coral.windowTitle}
+                            </span>
+                            <span className="font-mono text-[11px] font-medium text-fg-2">
+                                {coral.statusBadge}
+                            </span>
+                        </div>
+
+                        <div className="flex items-start gap-3.5">
+                            <Image
+                                src="/logos/coral.svg"
+                                alt="Coral logo"
+                                width={44}
+                                height={44}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-11 w-11 shrink-0 rounded-md object-contain"
+                            />
+                            <div className="min-w-0 flex-1 space-y-1">
+                                <div className="flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+                                    {coral.badges.map((badge) => (
+                                        <span key={badge}>{badge}</span>
+                                    ))}
+                                </div>
+                                <h3 className="text-xl font-medium text-fg">
+                                    {coral.title}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <p className="text-sm leading-relaxed text-fg-2">
+                            {coral.description}
+                        </p>
+
+                        <div className="studio-win px-4 py-4">
+                            <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-muted">
+                                <span>9-Band Parametric Equalizer</span>
+                                <span className="text-accent">48 kHz · &lt; 6 ms</span>
+                            </div>
+                            <div
+                                aria-hidden="true"
+                                className="grid h-20 grid-cols-9 items-end gap-2.5 pt-2"
+                            >
+                                {EQ_BANDS.map((band, idx) => (
+                                    <div
+                                        key={band.label}
+                                        className="flex h-full flex-col items-center justify-end gap-1.5"
+                                    >
+                                        <div
+                                            className="eq-bar w-full max-w-[18px] rounded-t-xs bg-gradient-to-t from-accent to-accent-hot"
+                                            style={
+                                                {
+                                                    height: band.height,
+                                                    "--delay": `${idx * 110}ms`,
+                                                } as CSSProperties
+                                            }
+                                        />
+                                        <span className="font-mono text-[10px] text-muted">
+                                            {band.label}
                                         </span>
                                     </div>
                                 ))}
                             </div>
                         </div>
+                    </div>
 
-                        <div className="pt-1">
-                            <a
-                                href="https://github.com/NeuroDev204/Neuro_Ecommerce_Backend"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md border border-line px-4 py-2 text-xs font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg sm:text-sm"
-                            >
-                                <span>{t.work.source}</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article className="flex flex-col justify-between space-y-5 lg:pl-10">
-                        <div className="space-y-4">
-                            <div className="flex items-center justify-between border-b border-line pb-3">
-                                <span className="font-mono text-xs text-muted">
-                                    {coral.windowTitle}
-                                </span>
-                                <span className="font-mono text-[11px] font-medium text-fg-2">
-                                    {coral.statusBadge}
-                                </span>
-                            </div>
-
-                            <div className="flex items-start gap-3.5">
-                                <Image
-                                    src="/logos/coral.svg"
-                                    alt="Coral logo"
-                                    width={44}
-                                    height={44}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="h-11 w-11 shrink-0 rounded-md object-contain"
-                                />
-                                <div className="min-w-0 flex-1 space-y-1">
-                                    <div className="flex flex-wrap gap-2 font-mono text-[11px] text-muted">
-                                        {coral.badges.map((badge) => (
-                                            <span key={badge}>{badge}</span>
-                                        ))}
-                                    </div>
-                                    <h3 className="text-xl font-medium text-fg">
-                                        {coral.title}
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <p className="text-sm leading-relaxed text-fg-2">
-                                {coral.description}
-                            </p>
-
-                            <div className="studio-win px-4 py-4">
-                                <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-muted">
-                                    <span>9-Band Parametric Equalizer</span>
-                                    <span className="text-accent">
-                                        48 kHz · &lt; 6 ms
-                                    </span>
-                                </div>
-                                <div
-                                    aria-hidden="true"
-                                    className="grid h-20 grid-cols-9 items-end gap-2.5 pt-2"
-                                >
-                                    {EQ_BANDS.map((band, idx) => (
-                                        <div
-                                            key={band.label}
-                                            className="flex h-full flex-col items-center justify-end gap-1.5"
-                                        >
-                                            <div
-                                                className="eq-bar w-full max-w-[18px] rounded-t-xs bg-gradient-to-t from-accent to-accent-hot"
-                                                style={
-                                                    {
-                                                        height: band.height,
-                                                        "--delay": `${idx * 110}ms`,
-                                                    } as CSSProperties
-                                                }
-                                            />
-                                            <span className="font-mono text-[10px] text-muted">
-                                                {band.label}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="pt-1">
-                            <a
-                                href="https://github.com/NeuroDev204/coral"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md border border-line px-4 py-2 text-xs font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg sm:text-sm"
-                            >
-                                <span>{t.work.source}</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </motion.div>
-        </section>
+                    <div className="pt-1">
+                        <a
+                            href="https://github.com/NeuroDev204/coral"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-line px-4 py-2 text-xs font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg sm:text-sm"
+                        >
+                            <span>{t.work.source}</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
     );
 }
