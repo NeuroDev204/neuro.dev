@@ -35,11 +35,11 @@ export function Navigation({
                 >
                     <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/20 bg-[#0b1830]">
                         <Image
-                            src="/favicon.png"
+                            src="/neuro-icon.webp"
                             alt=""
                             width={24}
                             height={24}
-                            className="h-full w-full scale-[1.45] object-cover"
+                            className="h-full w-full object-cover"
                         />
                     </span>
                     <span>neuro.dev</span>

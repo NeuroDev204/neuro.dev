@@ -65,22 +65,32 @@ void main() {
 
         float lon = atan(spun.x, spun.z);
         float lat = asin(clamp(spun.y, -1.0, 1.0));
-        vec2 texUv = vec2(0.5 + lon / (2.0 * PI), 0.5 - lat / PI);
 
-        // Negative mip bias + anisotropic filtering keeps coastlines & cities tack-sharp
+        // Regional 8K-density map covers 20E..200E horizontally and -30S..+60N vertically
+        float lonDeg = mod(lon * (180.0 / PI) + 360.0, 360.0);
+        float latDeg = lat * (180.0 / PI);
+        vec2 texUv = vec2(
+            clamp((lonDeg - 20.0) / 180.0, 0.001, 0.999),
+            clamp((60.0 - latDeg) / 90.0, 0.001, 0.999)
+        );
+
         vec3 dayTex = texture2D(u_day, texUv, -0.75).rgb;
         vec3 nightTex = texture2D(u_night, texUv, -0.75).rgb;
 
-        vec2 cloudUv = vec2(texUv.x - u_time * 0.0011, texUv.y);
+        float cloudShift = sin(u_time * 0.04) * 0.012;
+        vec2 cloudUv = vec2(clamp(texUv.x - cloudShift, 0.002, 0.998), texUv.y);
         float cloudRaw = texture2D(u_clouds, cloudUv, -0.45).r;
-        float cloudShadowRaw = texture2D(u_clouds, cloudUv - vec2(0.0018, -0.0012), -0.35).r;
+        float cloudShadowRaw = texture2D(
+            u_clouds,
+            vec2(clamp(cloudUv.x - 0.0036, 0.002, 0.998), clamp(cloudUv.y + 0.0024, 0.002, 0.998)),
+            -0.35
+        ).r;
 
-        // Clear dry air under 0.34 so continents stay crisp instead of hazy-blurred
         float cloud = smoothstep(0.34, 0.88, cloudRaw);
         float cloudShadow = smoothstep(0.38, 0.90, cloudShadowRaw);
 
-        // Fine 8K terrain relief normal sculpting coastlines & mountain chains
-        vec2 eps = vec2(1.0 / 8192.0, 1.0 / 4096.0);
+        // Fine 8K-density terrain relief normal sculpting coastlines & mountain chains
+        vec2 eps = vec2(1.0 / 4096.0, 1.0 / 2048.0);
         float hC = dot(dayTex, vec3(0.3, 0.59, 0.11));
         float hR = dot(texture2D(u_day, texUv + vec2(eps.x, 0.0), -0.75).rgb, vec3(0.3, 0.59, 0.11));
         float hU = dot(texture2D(u_day, texUv + vec2(0.0, eps.y), -0.75).rgb, vec3(0.3, 0.59, 0.11));
@@ -90,7 +100,6 @@ void main() {
         float diffuse = max(dot(reliefNormal, sunDir), 0.0);
         float cloudDiffuse = max(dot(n, sunDir), 0.0);
 
-        // Realistic deep-midnight orbital ocean & sculpted twilight continents + crisp sunglint
         float waterMask = smoothstep(0.02, 0.14, dayTex.b - dayTex.r);
         vec3 halfVec = normalize(sunDir + vec3(0.0, 0.0, 1.0));
         float glint = pow(max(dot(n, halfVec), 0.0), 64.0) * 0.16 * waterMask * (1.0 - cloud);
@@ -99,17 +108,14 @@ void main() {
         vec3 baseAlbedo = mix(dayTex, dayTex * vec3(0.72, 0.78, 0.92), waterMask);
         vec3 oceanLand = baseAlbedo * (0.09 + 0.24 * diffuse * shadowAtten) + vec3(glint);
 
-        // Subtle moonlight-lit crisp cloud wisps without washing terrain blue
         vec3 cloudLit = vec3(0.78, 0.85, 0.94) * cloud * (0.10 + 0.30 * cloudDiffuse);
 
-        // Pinpoint HDR golden-amber night cities peeking crisply between clouds
         float nightLuma = dot(nightTex, vec3(0.3, 0.59, 0.11));
         float cityMask = smoothstep(0.045, 0.22, nightLuma);
         vec3 cityEnergy = pow(max(nightTex, vec3(0.0)), vec3(1.18)) * 3.15 * cityMask;
         vec3 cityColor = mix(vec3(1.0, 0.56, 0.16), vec3(1.0, 0.90, 0.70), clamp(nightLuma * 1.45, 0.0, 1.0));
         vec3 cities = cityEnergy * cityColor * (1.0 - cloud * 0.78);
 
-        // Delicate Rayleigh airglow hugging only the curved grazing horizon
         float viewGrazing = 1.0 - max(n.z, 0.0);
         fresnelRim = pow(viewGrazing, 4.2);
         vec3 horizonAir = vec3(0.12, 0.46, 0.96) * fresnelRim * 0.52;
@@ -117,7 +123,6 @@ void main() {
         surfaceRgb = oceanLand + cloudLit + cities + horizonAir;
     }
 
-    // Continuous Rayleigh horizon line & exosphere spanning seamlessly across r = 1.0
     float limbBand = exp(-abs(r - 1.0) / max(0.0038, 4.2 * px)) * 0.56;
     float outerDist = max(0.0, r - 1.0);
     float innerExosphere = exp(-outerDist * 34.0) * 0.42;
@@ -133,7 +138,6 @@ void main() {
     float topFeather = smoothstep(0.0, 26.0, u_res.y - gl_FragCoord.y);
     float atmoAlpha = clamp(atmoIntensity * topFeather, 0.0, 1.0);
 
-    // Premultiplied alpha compositing eliminates dark fringes & curved aliasing completely
     vec3 atmoPremul = atmoColor * atmoAlpha;
     vec3 surfPremul = surfaceRgb * surfaceMask;
     vec3 finalRgb = surfPremul * (1.0 - atmoAlpha * 0.35) + atmoPremul;
@@ -159,11 +163,11 @@ function compileShader(
     return shader;
 }
 
-function uploadImageToTexture(
+function uploadSourceToTexture(
     gl: WebGLRenderingContext,
     tex: WebGLTexture,
     unit: number,
-    img: HTMLImageElement,
+    source: ImageBitmap | HTMLImageElement,
     maxTexSize: number,
     maxAniso: number,
     anisoExt: EXT_texture_filter_anisotropic | null,
@@ -172,20 +176,27 @@ function uploadImageToTexture(
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
 
-    let source: TexImageSource = img;
-    if (maxTexSize > 0 && img.naturalWidth > maxTexSize) {
-        const scale = maxTexSize / img.naturalWidth;
+    const srcW =
+        source instanceof HTMLImageElement ? source.naturalWidth : source.width;
+    const srcH =
+        source instanceof HTMLImageElement
+            ? source.naturalHeight
+            : source.height;
+
+    let upload: TexImageSource = source;
+    if (maxTexSize > 0 && srcW > maxTexSize) {
+        const scale = maxTexSize / srcW;
         const off = document.createElement("canvas");
-        off.width = Math.round(img.naturalWidth * scale);
-        off.height = Math.round(img.naturalHeight * scale);
+        off.width = Math.round(srcW * scale);
+        off.height = Math.round(srcH * scale);
         const ctx = off.getContext("2d");
         if (ctx) {
-            ctx.drawImage(img, 0, 0, off.width, off.height);
-            source = off;
+            ctx.drawImage(source, 0, 0, off.width, off.height);
+            upload = off;
         }
     }
 
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, upload);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(
         gl.TEXTURE_2D,
@@ -200,15 +211,20 @@ function uploadImageToTexture(
             Math.min(16, maxAniso),
         );
     }
+    if (typeof ImageBitmap !== "undefined" && source instanceof ImageBitmap) {
+        source.close();
+    }
 }
 
-function loadTexture(
+function loadTextureAsync(
     gl: WebGLRenderingContext,
     url: string,
     unit: number,
     maxTexSize: number,
     maxAniso: number,
     anisoExt: EXT_texture_filter_anisotropic | null,
+    signal: AbortSignal,
+    onUploaded: () => void,
 ): WebGLTexture | null {
     const tex = gl.createTexture();
     if (!tex) return null;
@@ -225,29 +241,61 @@ function loadTexture(
         gl.UNSIGNED_BYTE,
         new Uint8Array([4, 9, 24, 255]),
     );
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-    const img = new Image();
-    img.src = url;
-    img.onload = () =>
-        uploadImageToTexture(
-            gl,
-            tex,
-            unit,
-            img,
-            maxTexSize,
-            maxAniso,
-            anisoExt,
-        );
+    if (typeof createImageBitmap === "function") {
+        fetch(url, { signal })
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.blob();
+            })
+            .then((blob) => createImageBitmap(blob))
+            .then((bitmap) => {
+                if (signal.aborted) {
+                    bitmap.close();
+                    return;
+                }
+                uploadSourceToTexture(
+                    gl,
+                    tex,
+                    unit,
+                    bitmap,
+                    maxTexSize,
+                    maxAniso,
+                    anisoExt,
+                );
+                onUploaded();
+            })
+            .catch(() => {
+                /* ignore aborts on unmount */
+            });
+    } else {
+        const img = new Image();
+        img.src = url;
+        img.onload = () => {
+            if (signal.aborted) return;
+            uploadSourceToTexture(
+                gl,
+                tex,
+                unit,
+                img,
+                maxTexSize,
+                maxAniso,
+                anisoExt,
+            );
+            onUploaded();
+        };
+    }
+
     return tex;
 }
 
 /**
- * Native-DPR viewport-horizon WebGL Earth using 8K NASA / Solar System Scope textures,
- * subpixel analytic horizon anti-aliasing, negative-bias anisotropic filtering, and HDR city lights.
+ * Fast, worker-decoded WebGL Earth using 8K-density Asia-Pacific NASA / Solar System Scope maps,
+ * subpixel AA horizon limb, adaptive 30/60fps GPU throttling, and HDR city lights centered on Vietnam.
  */
 export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -305,39 +353,15 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
         const maxRb =
             (gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number) || 4096;
 
-        loadTexture(
-            gl,
-            "/textures/earth-day.webp",
-            0,
-            maxTexSize,
-            maxAniso,
-            anisoExt,
-        );
-        loadTexture(
-            gl,
-            "/textures/earth-night.webp",
-            1,
-            maxTexSize,
-            maxAniso,
-            anisoExt,
-        );
-        loadTexture(
-            gl,
-            "/textures/earth-clouds.webp",
-            2,
-            maxTexSize,
-            maxAniso,
-            anisoExt,
-        );
-
-        let effectiveDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        let effectiveDpr = Math.min(window.devicePixelRatio || 1, 1.75);
         let radiusPx = 900;
         let centerX = 720;
         let centerY = -600;
+        let forceRedraw = true;
 
         const resize = () => {
             const rect = canvas.getBoundingClientRect();
-            const targetDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+            const targetDpr = Math.min(window.devicePixelRatio || 1, 1.75);
             const rawW = Math.max(256, Math.round(rect.width * targetDpr));
             const rawH = Math.max(128, Math.round(rect.height * targetDpr));
             const scaleClamp = Math.min(1, maxRb / rawW, maxRb / rawH);
@@ -353,14 +377,61 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
 
             const vhPx = window.innerHeight * effectiveDpr;
             radiusPx = vhPx * 1.24;
-            // Canvas starts 16px (-bottom-4) below viewport bottom; apex stays ~29.5vh above bottom
             const bleedPx = 16 * effectiveDpr;
             const apexPx = vhPx * 0.295 + bleedPx;
             centerX = w * 0.5;
             centerY = apexPx - radiusPx;
+            forceRedraw = true;
         };
         resize();
         window.addEventListener("resize", resize);
+
+        const abortController = new AbortController();
+        const markDirty = () => {
+            forceRedraw = true;
+        };
+
+        // Load Earth textures right after initial page load completes so Hero & tab ready-state never block
+        const startTextures = () => {
+            if (abortController.signal.aborted) return;
+            loadTextureAsync(
+                gl,
+                "/textures/earth-day.webp?v=3",
+                0,
+                maxTexSize,
+                maxAniso,
+                anisoExt,
+                abortController.signal,
+                markDirty,
+            );
+            loadTextureAsync(
+                gl,
+                "/textures/earth-night.webp?v=3",
+                1,
+                maxTexSize,
+                maxAniso,
+                anisoExt,
+                abortController.signal,
+                markDirty,
+            );
+            loadTextureAsync(
+                gl,
+                "/textures/earth-clouds.webp?v=3",
+                2,
+                maxTexSize,
+                maxAniso,
+                anisoExt,
+                abortController.signal,
+                markDirty,
+            );
+        };
+
+        let loadTimer = 0;
+        if (document.readyState === "complete") {
+            loadTimer = window.setTimeout(startTextures, 0);
+        } else {
+            window.addEventListener("load", startTextures, { once: true });
+        }
 
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
@@ -371,10 +442,26 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
 
         let smoothScroll = scrollProgress.get();
         let rafId = 0;
+        let lastDraw = 0;
         const startTime = performance.now();
 
-        const render = (now: number) => {
+        const drawFrame = (now: number) => {
+            if (document.hidden) {
+                rafId = 0;
+                return;
+            }
+
             const targetScroll = scrollProgress.get();
+            const isScrolling = Math.abs(targetScroll - smoothScroll) > 0.0006;
+
+            // Run full 60fps during active scroll; throttle idle gentle sway to 30fps
+            if (!forceRedraw && !isScrolling && now - lastDraw < 32) {
+                rafId = requestAnimationFrame(drawFrame);
+                return;
+            }
+
+            forceRedraw = false;
+            lastDraw = now;
             smoothScroll += (targetScroll - smoothScroll) * 0.08;
             const elapsed = reducedMotion ? 0 : (now - startTime) * 0.001;
 
@@ -395,18 +482,30 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             gl.uniform2f(resLoc, canvas.width, canvas.height);
             gl.uniform2f(centerLoc, centerX, centerY);
             gl.uniform1f(radiusLoc, radiusPx);
-            gl.uniform1f(yawLoc, BASE_LON_RAD + smoothScroll * 0.30);
+            gl.uniform1f(yawLoc, BASE_LON_RAD + smoothScroll * 0.3);
             gl.uniform1f(pitchLoc, PITCH_HORIZON_RAD);
             gl.uniform1f(timeLoc, elapsed);
 
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-            rafId = requestAnimationFrame(render);
+            rafId = requestAnimationFrame(drawFrame);
         };
 
-        rafId = requestAnimationFrame(render);
+        const handleVisibility = () => {
+            if (!document.hidden && rafId === 0) {
+                forceRedraw = true;
+                rafId = requestAnimationFrame(drawFrame);
+            }
+        };
+        document.addEventListener("visibilitychange", handleVisibility);
+
+        rafId = requestAnimationFrame(drawFrame);
 
         return () => {
+            clearTimeout(loadTimer);
+            window.removeEventListener("load", startTextures);
+            abortController.abort();
             cancelAnimationFrame(rafId);
+            document.removeEventListener("visibilitychange", handleVisibility);
             window.removeEventListener("resize", resize);
             gl.deleteProgram(program);
             gl.deleteShader(vs);
