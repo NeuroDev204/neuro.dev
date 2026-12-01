@@ -66,8 +66,8 @@ export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
                 className="galaxy-stars absolute -inset-24 opacity-80 will-change-transform"
             />
 
-            {/* Illuminated night-Earth horizon curve tucked cleanly along the bottom edge */}
-            <div className="absolute left-1/2 top-[73%] h-[165vmax] w-[165vmax] -translate-x-1/2">
+            {/* Illuminated night-Earth horizon curve anchored by viewport height (always ~25vh visible) */}
+            <div className="absolute -bottom-[174vh] left-1/2 h-[210vh] w-[210vh] -translate-x-1/2">
                 <EarthGlobe scrollProgress={smoothProgress} />
             </div>
         </div>

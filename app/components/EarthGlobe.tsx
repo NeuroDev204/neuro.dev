@@ -29,15 +29,15 @@ uniform float u_time;
 const float PI = 3.14159265359;
 
 void main() {
-    // Radius 0.88 keeps outer atmospheric halo strictly inside canvas bounds (zero square seam)
-    vec2 p = v_uv / 0.88;
+    // Radius 0.90 keeps outer atmospheric halo strictly inside canvas bounds (zero square seam)
+    vec2 p = v_uv / 0.90;
     float r2 = dot(p, p);
 
     if (r2 > 1.0) {
         float dist = sqrt(r2) - 1.0;
-        float edgeAtten = smoothstep(0.99, 0.88, max(abs(v_uv.x), abs(v_uv.y)));
-        float halo = exp(-dist * 15.0) * 0.65 * edgeAtten;
-        vec3 haloCol = mix(vec3(0.10, 0.52, 0.96), vec3(0.20, 0.88, 0.84), 0.35);
+        float edgeAtten = smoothstep(0.995, 0.90, max(abs(v_uv.x), abs(v_uv.y)));
+        float halo = exp(-dist * 14.0) * 0.72 * edgeAtten;
+        vec3 haloCol = mix(vec3(0.12, 0.56, 0.98), vec3(0.22, 0.90, 0.85), 0.35);
         gl_FragColor = vec4(haloCol * halo, halo);
         return;
     }
@@ -75,10 +75,10 @@ void main() {
     float diffuse = max(dot(n, sunDir), 0.0);
     float fresnel = pow(1.0 - max(n.z, 0.0), 2.6);
 
-    vec3 subtleEarth = dayTex * (0.16 + 0.28 * diffuse);
-    vec3 cityLights = pow(max(nightTex, vec3(0.0)), vec3(1.05)) * 2.25;
-    vec3 warmGoldBoost = vec3(1.12, 0.94, 0.72) * cityLights;
-    vec3 rimAtmo = vec3(0.22, 0.74, 1.0) * fresnel * 1.05;
+    vec3 subtleEarth = dayTex * (0.24 + 0.34 * diffuse);
+    vec3 cityLights = pow(max(nightTex, vec3(0.0)), vec3(0.95)) * 2.85;
+    vec3 warmGoldBoost = vec3(1.16, 0.96, 0.72) * cityLights;
+    vec3 rimAtmo = vec3(0.24, 0.76, 1.0) * fresnel * 1.1;
 
     vec3 color = subtleEarth + warmGoldBoost + rimAtmo;
     float edgeFade = smoothstep(1.0, 0.955, sqrt(r2));
@@ -215,9 +215,9 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        // 106.5E centered; 0.646 rad (~37 deg) elevates +16N right into the visible horizon dome
+        // 106.5E centered; 0.68 rad (~39 deg) elevates +16N right into the visible ~25vh horizon crown
         const VIETNAM_LON_RAD = (106.5 * Math.PI) / 180;
-        const PITCH_HORIZON_RAD = 0.646;
+        const PITCH_HORIZON_RAD = 0.68;
 
         let smoothScroll = scrollProgress.get();
         let rafId = 0;
