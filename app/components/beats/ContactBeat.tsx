@@ -84,7 +84,7 @@ export function ContactBeat() {
                         <span className="font-mono text-xs font-semibold uppercase tracking-widest text-teal-300">
                             {contact.eyebrow}
                         </span>
-                        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl xl:text-[2.65rem] xl:leading-[1.08]">
+                        <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl xl:text-[2.65rem] xl:leading-[1.1]">
                             {contact.title}
                         </h2>
                         <p className="text-base leading-relaxed text-slate-300">

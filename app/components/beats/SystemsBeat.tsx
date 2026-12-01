@@ -34,7 +34,7 @@ export function SystemsBeat() {
                     <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
                         {systems.eyebrow}
                     </span>
-                    <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1]">
+                    <h2 className="mt-2 text-balance text-3xl font-medium tracking-tight text-fg sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
                         {systems.title}
                     </h2>
                     <p className="mx-auto mt-3 max-w-2xl text-base text-fg-2 sm:text-lg">
@@ -67,6 +67,8 @@ export function SystemsBeat() {
                                     alt={ecommerce.title}
                                     width={44}
                                     height={44}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-11 w-11 shrink-0 rounded-md border border-line object-cover"
                                 />
                                 <div className="min-w-0 flex-1 space-y-1">
@@ -157,6 +159,8 @@ export function SystemsBeat() {
                                     alt="Coral logo"
                                     width={44}
                                     height={44}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-11 w-11 shrink-0 rounded-md object-contain"
                                 />
                                 <div className="min-w-0 flex-1 space-y-1">

@@ -57,7 +57,7 @@ export function HeroBeat() {
                         <span aria-hidden="true">↗</span>
                     </a>
 
-                    <h1 className="max-w-[16ch] text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-[4.25rem] xl:leading-[1.03]">
+                    <h1 className="max-w-[16ch] text-balance text-4xl font-medium tracking-tight text-fg sm:text-5xl lg:text-6xl xl:text-[4.25rem] xl:leading-[1.06]">
                         {words.map((word, idx) => (
                             <motion.span
                                 key={`${word}-${idx}`}

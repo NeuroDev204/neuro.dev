@@ -92,7 +92,7 @@ export default function BlurVideo({
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 className="absolute inset-0 size-full object-cover"

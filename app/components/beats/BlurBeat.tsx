@@ -1,9 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "motion/react";
-import BlurVideo, { type VideoSource } from "../BlurVideo";
+import type { VideoSource } from "../BlurVideo";
 import { useLanguage } from "../../i18n";
+
+const BlurVideo = dynamic(() => import("../BlurVideo"), {
+    loading: () => (
+        <div className="aspect-video w-full animate-pulse bg-white/[0.04]" />
+    ),
+});
 
 const BLUR_DEMO_SOURCES: VideoSource[] = [
     { src: "/Blur_Demo.webm", type: "video/webm" },
@@ -106,6 +113,8 @@ export function BlurBeat() {
                                 alt="Blur logo"
                                 width={36}
                                 height={36}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-9 w-9 shrink-0 rounded-md border border-line object-cover"
                             />
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
@@ -124,7 +133,7 @@ export function BlurBeat() {
                             </div>
                         </div>
 
-                        <h3 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+                        <h3 className="text-2xl font-medium tracking-tight text-fg sm:text-3xl">
                             {blur.title}
                         </h3>
 

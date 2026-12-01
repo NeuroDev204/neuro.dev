@@ -15,7 +15,7 @@ export function CapabilitiesBeat() {
                         <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
                             {services.eyebrow}
                         </span>
-                        <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl lg:text-[2.6rem]">
+                        <h2 className="mt-2 text-balance text-3xl font-medium tracking-tight text-fg sm:text-4xl lg:text-[2.6rem]">
                             {services.title}
                         </h2>
                     </div>
@@ -57,7 +57,7 @@ export function CapabilitiesBeat() {
                         <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
                             {process.eyebrow}
                         </span>
-                        <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+                        <h2 className="mt-2 text-balance text-3xl font-medium tracking-tight text-fg sm:text-4xl">
                             {process.title}
                         </h2>
                     </div>

@@ -1,9 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { MorphixSimulator } from "../MorphixSimulator";
 import { useLanguage } from "../../i18n";
+
+const MorphixSimulator = dynamic(
+    () => import("../MorphixSimulator").then((m) => m.MorphixSimulator),
+    {
+        loading: () => (
+            <div className="studio-win h-[340px] w-full animate-pulse bg-white/[0.03]" />
+        ),
+    },
+);
 
 export function MorphixBeat() {
     const { t } = useLanguage();
@@ -16,7 +25,7 @@ export function MorphixBeat() {
                     <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
                         {t.work.eyebrow}
                     </span>
-                    <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+                    <h2 className="mt-2 text-balance text-3xl font-medium tracking-tight text-fg sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1]">
                         {t.work.title}
                     </h2>
                     <p className="mx-auto mt-3 max-w-2xl text-base text-fg-2 sm:text-lg">
@@ -38,6 +47,8 @@ export function MorphixBeat() {
                                 alt="Morphix logo"
                                 width={36}
                                 height={36}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-9 w-9 shrink-0 rounded-md object-contain"
                             />
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-2">
@@ -56,7 +67,7 @@ export function MorphixBeat() {
                             </div>
                         </div>
 
-                        <h3 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+                        <h3 className="text-2xl font-medium tracking-tight text-fg sm:text-3xl">
                             {morphix.title}
                         </h3>
 

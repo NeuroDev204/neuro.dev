@@ -1,16 +1,58 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { Navigation } from "./components/Navigation";
 import { GalaxyBackdrop } from "./components/GalaxyBackdrop";
-import { Footer } from "./components/Footer";
 import { HeroBeat } from "./components/beats/HeroBeat";
-import { MorphixBeat } from "./components/beats/MorphixBeat";
-import { BlurBeat } from "./components/beats/BlurBeat";
-import { SystemsBeat } from "./components/beats/SystemsBeat";
-import { CapabilitiesBeat } from "./components/beats/CapabilitiesBeat";
-import { ContactBeat } from "./components/beats/ContactBeat";
+
+function SectionPlaceholder({ id }: { id: string }) {
+    return (
+        <section
+            id={id}
+            aria-hidden="true"
+            className="wrap my-16 min-h-[380px] border-t border-line pt-16"
+        >
+            <div className="h-6 w-48 animate-pulse rounded-md bg-white/[0.05]" />
+            <div className="mt-4 h-10 w-2/3 animate-pulse rounded-md bg-white/[0.04]" />
+            <div className="mt-8 h-56 w-full animate-pulse rounded-lg border border-line bg-white/[0.02]" />
+        </section>
+    );
+}
+
+const MorphixBeat = dynamic(
+    () => import("./components/beats/MorphixBeat").then((m) => m.MorphixBeat),
+    { loading: () => <SectionPlaceholder id="morphix" /> },
+);
+
+const BlurBeat = dynamic(
+    () => import("./components/beats/BlurBeat").then((m) => m.BlurBeat),
+    { loading: () => <SectionPlaceholder id="blur" /> },
+);
+
+const SystemsBeat = dynamic(
+    () => import("./components/beats/SystemsBeat").then((m) => m.SystemsBeat),
+    { loading: () => <SectionPlaceholder id="systems" /> },
+);
+
+const CapabilitiesBeat = dynamic(
+    () =>
+        import("./components/beats/CapabilitiesBeat").then(
+            (m) => m.CapabilitiesBeat,
+        ),
+    { loading: () => <SectionPlaceholder id="capabilities" /> },
+);
+
+const ContactBeat = dynamic(
+    () => import("./components/beats/ContactBeat").then((m) => m.ContactBeat),
+    { loading: () => <SectionPlaceholder id="contact" /> },
+);
+
+const Footer = dynamic(
+    () => import("./components/Footer").then((m) => m.Footer),
+    { loading: () => <div className="h-28 border-t border-line" /> },
+);
 
 const SECTION_IDS = [
     "intro",
@@ -35,16 +77,6 @@ export default function Home() {
     });
 
     useEffect(() => {
-        const targets = SECTION_IDS.map((id) => ({
-            id,
-            el: document.getElementById(id),
-        })).filter(
-            (entry): entry is { id: (typeof SECTION_IDS)[number]; el: HTMLElement } =>
-                entry.el !== null,
-        );
-
-        if (targets.length === 0) return;
-
         const observer = new IntersectionObserver(
             (entries) => {
                 const visible = entries
@@ -57,8 +89,27 @@ export default function Home() {
             { threshold: [0.15, 0.4, 0.7], rootMargin: "-12% 0px -35% 0px" },
         );
 
-        targets.forEach(({ el }) => observer.observe(el));
-        return () => observer.disconnect();
+        const observeAll = () => {
+            observer.disconnect();
+            SECTION_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) observer.observe(el);
+            });
+        };
+
+        observeAll();
+        const mainEl = document.querySelector("main");
+        const mut = mainEl
+            ? new MutationObserver(() => observeAll())
+            : null;
+        if (mainEl && mut) {
+            mut.observe(mainEl, { childList: true });
+        }
+
+        return () => {
+            mut?.disconnect();
+            observer.disconnect();
+        };
     }, []);
 
     return (
