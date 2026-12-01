@@ -31,13 +31,13 @@ export function MorphixSimulator() {
                         {sim.windowTitle}
                     </span>
                 </div>
-                <span className="rounded-full border border-accent-border bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-medium text-accent">
+                <span className="font-mono text-[10px] font-medium text-accent">
                     {sim.rightClickBadge}
                 </span>
             </div>
 
-            <div className="space-y-3.5 p-4 sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="divide-y divide-line">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                     <span className="font-mono text-[11px] font-medium text-muted">
                         {sim.selectLabel}
                     </span>
@@ -50,10 +50,10 @@ export function MorphixSimulator() {
                                     type="button"
                                     aria-pressed={selected}
                                     onClick={() => handleSelectFile(idx)}
-                                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
+                                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
                                         selected
                                             ? "border-accent bg-accent-soft font-semibold text-accent"
-                                            : "border-line bg-surface text-fg-2 hover:border-line-strong hover:text-fg"
+                                            : "border-line bg-transparent text-fg-2 hover:border-line-strong hover:text-fg"
                                     }`}
                                 >
                                     <span
@@ -69,9 +69,9 @@ export function MorphixSimulator() {
                     </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-bg/70 px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="flex min-w-0 items-center gap-3">
-                        <span className="inline-flex h-8 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[11px] font-semibold text-fg">
+                        <span className="inline-flex h-8 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-bg-soft font-mono text-[11px] font-semibold text-fg">
                             {activeFile.ico}
                         </span>
                         <div className="min-w-0">
@@ -88,8 +88,8 @@ export function MorphixSimulator() {
                     </span>
                 </div>
 
-                <div className="rounded-xl border border-line bg-surface p-2">
-                    <div className="mb-1.5 flex items-center justify-between px-2 pt-0.5">
+                <div className="p-2.5">
+                    <div className="mb-1.5 flex items-center justify-between px-2">
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">
                             {sim.menuTitle}
                         </span>
@@ -97,7 +97,7 @@ export function MorphixSimulator() {
                             {sim.menuHint}
                         </span>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-0.5">
                         {activeFile.actions.map((action, idx) => {
                             const selected = idx === activeActionIndex;
                             return (
@@ -106,7 +106,7 @@ export function MorphixSimulator() {
                                     type="button"
                                     aria-pressed={selected}
                                     onClick={() => setActiveActionIndex(idx)}
-                                    className={`relative flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
+                                    className={`relative flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-xs transition-colors ${
                                         selected
                                             ? "font-semibold text-fg"
                                             : "text-fg-2 hover:text-fg"
@@ -120,13 +120,13 @@ export function MorphixSimulator() {
                                                 stiffness: 420,
                                                 damping: 34,
                                             }}
-                                            className="absolute inset-0 rounded-lg border border-accent-border bg-accent-soft"
+                                            className="absolute inset-0 rounded-md border border-accent-border bg-accent-soft"
                                         />
                                     )}
                                     <span className="relative z-10 truncate">
                                         {action.label}
                                     </span>
-                                    <span className="relative z-10 shrink-0 rounded-md bg-bg px-1.5 py-0.5 font-mono text-[10px] text-accent">
+                                    <span className="relative z-10 shrink-0 font-mono text-[10px] text-accent">
                                         {action.ms}
                                     </span>
                                 </button>
@@ -138,21 +138,21 @@ export function MorphixSimulator() {
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={`${activeFileIndex}-${activeActionIndex}`}
-                        initial={{ opacity: 0, y: 6 }}
+                        initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="rounded-xl border border-accent-border bg-accent-soft/80 px-3.5 py-2.5"
+                        transition={{ duration: 0.18 }}
+                        className="bg-accent-soft/60 px-4 py-3"
                     >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-accent">
                                 {sim.doneTitle}
                             </span>
-                            <div className="flex items-center gap-1.5 font-mono text-[11px]">
-                                <span className="rounded bg-surface px-1.5 py-0.5 font-semibold text-fg">
+                            <div className="flex items-center gap-2 font-mono text-[11px]">
+                                <span className="font-semibold text-fg">
                                     {activeAction.size}
                                 </span>
-                                <span className="rounded bg-accent px-1.5 py-0.5 font-semibold text-accent-fg">
+                                <span className="rounded-xs bg-accent px-1.5 py-0.5 font-semibold text-accent-fg">
                                     {activeAction.saving}
                                 </span>
                             </div>

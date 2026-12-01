@@ -57,7 +57,7 @@ export function Footer() {
                         onClick={() =>
                             window.scrollTo({ top: 0, behavior: "smooth" })
                         }
-                        className="rounded-xl border border-white/14 bg-white/6 px-3 py-1.5 font-mono text-[11px] text-white transition-colors hover:bg-white/14"
+                        className="rounded-md border border-white/14 bg-white/6 px-3 py-1.5 font-mono text-[11px] text-white transition-colors hover:bg-white/14"
                     >
                         {t.footer.backToTop} ↑
                     </button>

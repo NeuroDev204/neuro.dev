@@ -70,12 +70,11 @@ export function ContactBeat() {
     return (
         <section
             id="contact"
-            className="scene-galaxy scroll-mt-20 py-20 text-white sm:py-28"
+            className="scene-galaxy scroll-mt-20 border-t border-line py-20 text-white sm:py-24"
         >
-
-            <div className="wrap relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <motion.div
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45 }}
@@ -85,15 +84,15 @@ export function ContactBeat() {
                         <span className="font-mono text-xs font-semibold uppercase tracking-widest text-teal-300">
                             {contact.eyebrow}
                         </span>
-                        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl xl:text-[2.75rem] xl:leading-[1.08]">
+                        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl xl:text-[2.65rem] xl:leading-[1.08]">
                             {contact.title}
                         </h2>
-                        <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+                        <p className="text-base leading-relaxed text-slate-300">
                             {contact.description}
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/12 bg-white/6 p-5 backdrop-blur-md">
+                    <div className="border-t border-white/14 pt-4">
                         <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
                             {contact.emailLabel}
                         </div>
@@ -108,7 +107,7 @@ export function ContactBeat() {
                     <div className="flex flex-wrap items-center gap-3">
                         <a
                             href="/api/download-cv"
-                            className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 font-mono text-xs font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 sm:text-sm"
+                            className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 font-mono text-xs font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 sm:text-sm"
                         >
                             <span>{contact.cvCta}</span>
                             <span aria-hidden="true">↓</span>
@@ -117,7 +116,7 @@ export function ContactBeat() {
                             href="https://github.com/NeuroDev204"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-white/16 sm:text-sm"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/18 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/35 sm:text-sm"
                         >
                             <span>GitHub</span>
                             <span aria-hidden="true">↗</span>
@@ -126,7 +125,7 @@ export function ContactBeat() {
                             href="https://www.linkedin.com/in/syvan2004/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-white/16 sm:text-sm"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/18 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/35 sm:text-sm"
                         >
                             <span>LinkedIn</span>
                             <span aria-hidden="true">↗</span>
@@ -135,13 +134,13 @@ export function ContactBeat() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 22 }}
+                    initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45, delay: 0.08 }}
-                    className="rounded-3xl border border-white/14 bg-[#0a1026]/82 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_64px_-24px_rgba(4,7,20,0.85)] backdrop-blur-xl sm:p-8 lg:col-span-7"
+                    className="studio-win p-6 sm:p-7 lg:col-span-7"
                 >
-                    <form onSubmit={handleSubmit} className="space-y-5">
+                    <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <label className="block space-y-1.5">
                                 <span className="font-mono text-xs font-medium text-slate-300">
@@ -155,7 +154,7 @@ export function ContactBeat() {
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder={form.namePlaceholder}
-                                    className="w-full rounded-xl border border-white/14 bg-white/6 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
+                                    className="w-full rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
                                 />
                             </label>
                             <label className="block space-y-1.5">
@@ -170,7 +169,7 @@ export function ContactBeat() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder={form.emailPlaceholder}
-                                    className="w-full rounded-xl border border-white/14 bg-white/6 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
+                                    className="w-full rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
                                 />
                             </label>
                         </div>
@@ -190,10 +189,10 @@ export function ContactBeat() {
                                                 setProjectTypeIndex(idx)
                                             }
                                             aria-pressed={selected}
-                                            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                                            className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                                                 selected
                                                     ? "border-teal-300 bg-teal-400/20 font-semibold text-teal-200"
-                                                    : "border-white/14 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white"
+                                                    : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28 hover:text-white"
                                             }`}
                                         >
                                             {label}
@@ -226,10 +225,10 @@ export function ContactBeat() {
                                                     )
                                                 }
                                                 aria-pressed={selected}
-                                                className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
+                                                className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
                                                     selected
                                                         ? "border-teal-300 bg-teal-400/20 font-semibold text-teal-200"
-                                                        : "border-white/14 bg-white/5 text-slate-300 hover:border-white/25"
+                                                        : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28"
                                                 }`}
                                             >
                                                 {label}
@@ -253,10 +252,10 @@ export function ContactBeat() {
                                                     )
                                                 }
                                                 aria-pressed={selected}
-                                                className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
+                                                className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
                                                     selected
                                                         ? "border-teal-300 bg-teal-400/20 font-semibold text-teal-200"
-                                                        : "border-white/14 bg-white/5 text-slate-300 hover:border-white/25"
+                                                        : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28"
                                                 }`}
                                             >
                                                 {label}
@@ -273,12 +272,12 @@ export function ContactBeat() {
                             </span>
                             <textarea
                                 name="message"
-                                rows={4}
+                                rows={3}
                                 required
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 placeholder={form.messagePlaceholder}
-                                className="w-full resize-none rounded-xl border border-white/14 bg-white/6 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
+                                className="w-full resize-none rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
                             />
                         </label>
 
@@ -286,7 +285,7 @@ export function ContactBeat() {
                             <button
                                 type="submit"
                                 disabled={status === "sending"}
-                                className="inline-flex items-center justify-center rounded-xl bg-teal-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-300 disabled:opacity-60"
+                                className="inline-flex items-center justify-center rounded-md bg-teal-400 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-300 disabled:opacity-60"
                             >
                                 {status === "sending" ? form.sending : form.submit}
                             </button>

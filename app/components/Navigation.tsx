@@ -37,10 +37,10 @@ export function Navigation({
         <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center px-3 sm:px-5">
             <nav
                 aria-label={t.nav.primary}
-                className={`pointer-events-auto relative flex h-12.5 w-full max-w-[920px] items-center justify-between gap-2 overflow-hidden rounded-2xl border px-2.5 backdrop-blur-xl transition-all duration-300 sm:px-3.5 ${
+                className={`pointer-events-auto relative flex h-12 w-full max-w-[960px] items-center justify-between gap-2 overflow-hidden rounded-lg border px-3 backdrop-blur-xl transition-all duration-300 sm:px-4 ${
                     tucked
-                        ? "border-white/18 bg-[#070b1e]/88 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_40px_-14px_rgba(2,6,23,0.8)]"
-                        : "border-white/14 bg-[#090d22]/66 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_34px_-12px_rgba(2,6,23,0.6)]"
+                        ? "border-white/18 bg-[#070b1e]/90 text-white shadow-[0_12px_32px_-14px_rgba(2,6,23,0.85)]"
+                        : "border-white/14 bg-[#090d22]/68 text-white shadow-[0_8px_28px_-12px_rgba(2,6,23,0.6)]"
                 }`}
             >
                 <a
@@ -83,7 +83,7 @@ export function Navigation({
                         href="/api/download-cv"
                         aria-label={t.nav.cv}
                         title={t.nav.cv}
-                        className="inline-flex h-8.5 items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2 font-mono text-[11px] font-medium whitespace-nowrap text-white/90 transition-colors hover:bg-white/18 lg:px-2.5"
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-white/15 bg-white/8 px-2 font-mono text-[11px] font-medium whitespace-nowrap text-white/90 transition-colors hover:bg-white/16 lg:px-2.5"
                     >
                         <svg
                             viewBox="0 0 16 16"
@@ -101,13 +101,13 @@ export function Navigation({
                     <div
                         role="group"
                         aria-label={t.nav.language}
-                        className="inline-flex h-8.5 items-center rounded-xl border border-white/15 bg-white/10 p-0.5 font-mono text-[10px] lg:text-[11px]"
+                        className="inline-flex h-8 items-center rounded-md border border-white/15 bg-white/8 p-0.5 font-mono text-[10px] lg:text-[11px]"
                     >
                         <button
                             type="button"
                             onClick={() => setLanguage("en")}
                             aria-pressed={language === "en"}
-                            className={`rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors lg:px-2 ${
+                            className={`rounded-xs px-1.5 py-0.5 whitespace-nowrap transition-colors lg:px-2 ${
                                 language === "en"
                                     ? "bg-white font-semibold text-slate-950"
                                     : "text-white/75 hover:text-white"
@@ -119,7 +119,7 @@ export function Navigation({
                             type="button"
                             onClick={() => setLanguage("vi")}
                             aria-pressed={language === "vi"}
-                            className={`rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors lg:px-2 ${
+                            className={`rounded-xs px-1.5 py-0.5 whitespace-nowrap transition-colors lg:px-2 ${
                                 language === "vi"
                                     ? "bg-white font-semibold text-slate-950"
                                     : "text-white/75 hover:text-white"
@@ -131,7 +131,7 @@ export function Navigation({
 
                     <a
                         href="#contact"
-                        className="inline-flex h-8.5 items-center rounded-xl bg-white px-3 text-xs font-semibold whitespace-nowrap text-slate-950 shadow-[inset_0_0_8px_1px_rgba(167,139,250,0.45),0_4px_12px_-4px_rgba(4,7,20,0.5)] transition-all hover:bg-teal-50"
+                        className="inline-flex h-8 items-center rounded-md bg-white px-3 text-xs font-semibold whitespace-nowrap text-slate-950 transition-colors hover:bg-teal-100"
                     >
                         {t.nav.cta}
                     </a>

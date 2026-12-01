@@ -11,7 +11,7 @@ export function MorphixBeat() {
 
     return (
         <section id="morphix" className="scroll-mt-24 pt-20 sm:pt-28">
-            <div className="wrap space-y-10">
+            <div className="wrap space-y-12">
                 <div className="mx-auto max-w-3xl text-center">
                     <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
                         {t.work.eyebrow}
@@ -25,32 +25,30 @@ export function MorphixBeat() {
                 </div>
 
                 <motion.article
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="feature-card items-stretch gap-2 lg:grid-cols-12"
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
                 >
-                    <div className="flex flex-col justify-center space-y-5 p-6 sm:p-8 lg:col-span-5 xl:p-10">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-bg p-1.5 shadow-xs">
-                                <Image
-                                    src="/logos/morphix.svg"
-                                    alt="Morphix logo"
-                                    width={32}
-                                    height={32}
-                                    className="h-full w-full object-contain"
-                                />
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
+                    <div className="space-y-5 lg:col-span-5">
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Image
+                                src="/logos/morphix.svg"
+                                alt="Morphix logo"
+                                width={36}
+                                height={36}
+                                className="h-9 w-9 shrink-0 rounded-md object-contain"
+                            />
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-2">
                                 {morphix.badges.map((badge, idx) => (
                                     <span
                                         key={badge}
-                                        className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                                        className={
                                             idx === 0
-                                                ? "border border-accent-border bg-accent-soft text-accent"
-                                                : "border border-line bg-bg text-fg-2"
-                                        }`}
+                                                ? "font-semibold text-accent"
+                                                : "text-muted"
+                                        }
                                     >
                                         {badge}
                                     </span>
@@ -66,7 +64,7 @@ export function MorphixBeat() {
                             {morphix.description}
                         </p>
 
-                        <ul className="space-y-2 text-sm text-fg-2">
+                        <ul className="space-y-1.5 text-sm text-fg-2">
                             {morphix.highlights.map((item) => (
                                 <li
                                     key={item}
@@ -74,20 +72,20 @@ export function MorphixBeat() {
                                 >
                                     <span
                                         aria-hidden="true"
-                                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"
                                     />
                                     <span>{item}</span>
                                 </li>
                             ))}
                         </ul>
 
-                        <div className="grid grid-cols-3 gap-2.5">
-                            {morphix.stats.map((stat) => (
+                        <div className="grid grid-cols-3 divide-x divide-line border-y border-line py-3">
+                            {morphix.stats.map((stat, idx) => (
                                 <div
                                     key={stat.label}
-                                    className="rounded-xl border border-line bg-bg-soft/75 px-3 py-2.5"
+                                    className={idx === 0 ? "pr-3" : idx === 1 ? "px-3" : "pl-3"}
                                 >
-                                    <div className="font-mono text-base font-semibold text-fg">
+                                    <div className="font-mono text-base font-semibold text-fg sm:text-lg">
                                         {stat.value}
                                     </div>
                                     <div className="font-mono text-[11px] text-muted">
@@ -102,7 +100,7 @@ export function MorphixBeat() {
                                 href="https://morphix.neuro.io.vn"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-fg px-5 py-2.5 text-sm font-medium text-surface transition-transform hover:-translate-y-0.5"
+                                className="inline-flex items-center gap-1.5 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5"
                             >
                                 <span>{t.work.visitSite}</span>
                                 <span aria-hidden="true">↗</span>
@@ -111,7 +109,7 @@ export function MorphixBeat() {
                                 href="https://github.com/NeuroDev204/morphix"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
+                                className="inline-flex items-center gap-1.5 rounded-md border border-line px-5 py-2.5 text-sm font-medium text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
                             >
                                 <span>{t.work.source}</span>
                                 <span aria-hidden="true">↗</span>
@@ -119,10 +117,8 @@ export function MorphixBeat() {
                         </div>
                     </div>
 
-                    <div className="feature-art flex items-center lg:col-span-7">
-                        <div className="w-full">
-                            <MorphixSimulator />
-                        </div>
+                    <div className="lg:col-span-7">
+                        <MorphixSimulator />
                     </div>
                 </motion.article>
             </div>
