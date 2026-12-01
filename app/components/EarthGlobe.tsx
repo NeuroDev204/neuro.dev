@@ -194,9 +194,9 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
         loadTexture(gl, "/textures/earth-night.jpg", 1);
 
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             const rect = canvas.getBoundingClientRect();
-            const size = Math.max(256, Math.round(rect.width * dpr));
+            const size = Math.max(256, Math.min(1440, Math.round(rect.width * dpr)));
             if (canvas.width !== size || canvas.height !== size) {
                 canvas.width = size;
                 canvas.height = size;
