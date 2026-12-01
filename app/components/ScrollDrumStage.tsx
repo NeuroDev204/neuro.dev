@@ -335,6 +335,42 @@ export function ScrollDrumStage({
                     </PlanetaryBeat>
                 ))}
 
+                {activeBeat < beats.length - 1 && (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-[14vh] z-30 flex justify-center">
+                        <button
+                            type="button"
+                            onClick={() => jumpToBeat(activeBeat + 1, false)}
+                            aria-label="Scroll down"
+                            className="pointer-events-auto group flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(4,7,20,0.78)_0%,rgba(4,7,20,0.35)_52%,transparent_75%)] text-white/90 transition-colors hover:text-teal-300"
+                        >
+                            <motion.svg
+                                animate={
+                                    prefersReducedMotion
+                                        ? undefined
+                                        : { y: [0, 8, 0] }
+                                }
+                                transition={{
+                                    duration: 1.6,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                }}
+                                viewBox="0 0 40 40"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.6"
+                                className="h-10 w-10 drop-shadow-[0_2px_10px_rgba(4,7,20,0.95)]"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M20 7v24m0 0-9-9m9 9 9-9"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </motion.svg>
+                        </button>
+                    </div>
+                )}
+
                 <div
                     aria-label="Orbital progress"
                     className="pointer-events-none absolute inset-x-0 bottom-[78px] z-30 flex justify-center"
@@ -398,71 +434,6 @@ export function ScrollDrumStage({
                         <span className="font-mono text-[11px] font-medium text-fg-2">
                             {labels[activeBeat]}
                         </span>
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                jumpToBeat(
-                                    activeBeat < beats.length - 1
-                                        ? activeBeat + 1
-                                        : 0,
-                                    false,
-                                )
-                            }
-                            aria-label={
-                                activeBeat < beats.length - 1
-                                    ? "Scroll down to next section"
-                                    : "Back to top"
-                            }
-                            title={
-                                activeBeat < beats.length - 1
-                                    ? "Scroll"
-                                    : labels[0]
-                            }
-                            className="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-xs border border-white/12 bg-white/6 text-accent transition-colors hover:bg-white/14"
-                        >
-                            {activeBeat < beats.length - 1 ? (
-                                <motion.svg
-                                    animate={
-                                        prefersReducedMotion
-                                            ? undefined
-                                            : { y: [-1, 1.5, -1] }
-                                    }
-                                    transition={{
-                                        duration: 1.5,
-                                        repeat: Infinity,
-                                        ease: "easeInOut",
-                                    }}
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    className="h-3 w-3"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </motion.svg>
-                            ) : (
-                                <svg
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    className="h-3 w-3"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M8 13V3m0 0L4.5 6.5M8 3l3.5 3.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            )}
-                        </button>
                     </div>
                 </div>
             </div>
