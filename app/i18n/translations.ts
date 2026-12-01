@@ -25,7 +25,7 @@ export const translations = {
             cvCta: "Download CV",
             scrollHint: "Scroll to explore",
             metrics: [
-                { value: "< 15 ms", label: "Morphix Rust start · ~28 MB RAM" },
+                { value: "120+ downloads", label: "Morphix Rust · < 15 ms · 28 MB" },
                 { value: "24 ms", label: "PhoBERT ONNX · 1.48× faster" },
                 { value: "5 services", label: "Kafka · CQRS · Outbox/Saga" },
             ],
@@ -73,11 +73,11 @@ export const translations = {
                     "Native Rust replacement for heavy converters. Works directly inside Windows & Linux file managers.",
                 highlights: [
                     "30+ formats via FFmpeg & PDFium",
-                    "Non-destructive · ~24.1 MB installer",
+                    "Non-destructive · ~28 MB RAM · ~24.1 MB installer",
                 ],
                 stats: [
+                    { value: "120+", label: "downloads" },
                     { value: "< 15 ms", label: "start" },
-                    { value: "~28 MB", label: "RAM" },
                     { value: "30+", label: "formats" },
                 ],
                 simulator: {
@@ -284,7 +284,7 @@ export const translations = {
             cvCta: "Tải CV",
             scrollHint: "Cuộn xuống để khám phá",
             metrics: [
-                { value: "< 15 ms", label: "Khởi động Rust Morphix · ~28 MB RAM" },
+                { value: "120+ lượt tải", label: "Morphix Rust · < 15 ms · 28 MB" },
                 { value: "24 ms", label: "PhoBERT ONNX · nhanh hơn 1.48×" },
                 { value: "5 services", label: "Kafka · CQRS · Outbox/Saga" },
             ],
@@ -332,11 +332,11 @@ export const translations = {
                     "Công cụ Rust gọn nhẹ tích hợp thẳng vào Explorer, Nautilus, Dolphin và Thunar.",
                 highlights: [
                     "30+ định dạng qua FFmpeg & PDFium",
-                    "Giữ nguyên file gốc · Bộ cài ~24.1 MB",
+                    "Giữ nguyên file gốc · ~28 MB RAM · Bộ cài ~24.1 MB",
                 ],
                 stats: [
+                    { value: "120+", label: "lượt tải" },
                     { value: "< 15 ms", label: "khởi động" },
-                    { value: "~28 MB", label: "RAM" },
                     { value: "30+", label: "định dạng" },
                 ],
                 simulator: {
