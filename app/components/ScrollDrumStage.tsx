@@ -1,6 +1,7 @@
 "use client";
 
 import {
+    startTransition,
     useCallback,
     useEffect,
     useRef,
@@ -40,9 +41,8 @@ interface DrumFaceProps {
 }
 
 /**
- * Single cylindrical drum face curving gracefully around the 3D horizontal axis:
- * enters rolling up from the bottom arc (-32deg), rests flat facing the reader (0deg),
- * and exits rolling back over the upper arc (+32deg).
+ * Fluid 3D barrel/drum face with smooth continuous S-curve keyframes
+ * (no abrupt stop-start corners) so scrolling feels like spinning a weighted cylinder.
  */
 function DrumFace({
     index,
@@ -53,39 +53,59 @@ function DrumFace({
     children,
 }: DrumFaceProps) {
     const step = 1 / (total - 1);
-    const center = index * step;
+    const c = index * step;
     const isFirst = index === 0;
     const isLast = index === total - 1;
 
     const inputRange = isFirst
-        ? [0, 0.04, 0.17, 1]
+        ? [0, 0.055, 0.13, 0.21, 1]
         : isLast
-          ? [0, center - 0.17, center - 0.04, 1]
-          : [0, center - 0.17, center - 0.04, center + 0.04, center + 0.17, 1];
+          ? [0, c - 0.21, c - 0.13, c - 0.055, 1]
+          : [
+                0,
+                Math.max(0, c - 0.21),
+                Math.max(0, c - 0.13),
+                Math.max(0, c - 0.055),
+                c,
+                Math.min(1, c + 0.055),
+                Math.min(1, c + 0.13),
+                Math.min(1, c + 0.21),
+                1,
+            ];
 
     const opacityRange = isFirst
-        ? [1, 1, 0, 0]
+        ? [1, 0.9, 0.42, 0, 0]
         : isLast
-          ? [0, 0, 1, 1]
-          : [0, 0, 1, 1, 0, 0];
+          ? [0, 0, 0.42, 0.9, 1]
+          : [0, 0, 0.42, 0.9, 1, 0.9, 0.42, 0, 0];
 
     const yRange = isFirst
-        ? ["0%", "0%", "-42%", "-42%"]
+        ? ["0vh", "-5vh", "-15vh", "-26vh", "-26vh"]
         : isLast
-          ? ["42%", "42%", "0%", "0%"]
-          : ["42%", "42%", "0%", "0%", "-42%", "-42%"];
+          ? ["26vh", "26vh", "15vh", "5vh", "0vh"]
+          : [
+                "26vh",
+                "26vh",
+                "15vh",
+                "5vh",
+                "0vh",
+                "-5vh",
+                "-15vh",
+                "-26vh",
+                "-26vh",
+            ];
 
     const rotateXRange = isFirst
-        ? [0, 0, 32, 32]
+        ? [0, 5, 15, 25, 25]
         : isLast
-          ? [-32, -32, 0, 0]
-          : [-32, -32, 0, 0, 32, 32];
+          ? [-25, -25, -15, -5, 0]
+          : [-25, -25, -15, -5, 0, 5, 15, 25, 25];
 
     const scaleRange = isFirst
-        ? [1, 1, 0.86, 0.86]
+        ? [1, 0.985, 0.94, 0.89, 0.89]
         : isLast
-          ? [0.86, 0.86, 1, 1]
-          : [0.86, 0.86, 1, 1, 0.86, 0.86];
+          ? [0.89, 0.89, 0.94, 0.985, 1]
+          : [0.89, 0.89, 0.94, 0.985, 1, 0.985, 0.94, 0.89, 0.89];
 
     const opacity = useTransform(smoothProgress, inputRange, opacityRange);
     const y = useTransform(smoothProgress, inputRange, yRange);
@@ -102,7 +122,6 @@ function DrumFace({
                 y,
                 rotateX,
                 scale,
-                transformStyle: "preserve-3d",
             }}
             onFocusCapture={() => {
                 if (!isActive) {
@@ -156,19 +175,15 @@ export function ScrollDrumStage({
     });
     const { scrollYProgress: pageProgress } = useScroll();
 
-    // Weighted spring makes scrolling feel like turning a smooth precision wheel
+    // Silky lightly-damped spring smooths discrete mouse wheel steps into fluid motion
     const smoothDrumProgress = useSpring(runwayProgress, {
-        stiffness: 125,
-        damping: 24,
-        mass: 0.9,
-        restDelta: 0.0005,
+        stiffness: 90,
+        damping: 22,
+        mass: 0.65,
+        restDelta: 0.0004,
     });
 
-    const dialAngle = useTransform(
-        smoothDrumProgress,
-        [0, 1],
-        [0, -300],
-    );
+    const dialAngle = useTransform(smoothDrumProgress, [0, 1], [0, -300]);
 
     useMotionValueEvent(runwayProgress, "change", (latest) => {
         if (!isDrumActive) return;
@@ -178,7 +193,9 @@ export function ScrollDrumStage({
             Math.max(0, Math.round(latest * (beats.length - 1))),
         );
         if (nextBeat !== activeBeat) {
-            onActiveBeatChange(nextBeat);
+            startTransition(() => {
+                onActiveBeatChange(nextBeat);
+            });
         }
     });
 
@@ -200,7 +217,9 @@ export function ScrollDrumStage({
                     (b) => b.id === visible[0].target.id,
                 );
                 if (matchedIdx !== -1) {
-                    onActiveBeatChange(matchedIdx);
+                    startTransition(() => {
+                        onActiveBeatChange(matchedIdx);
+                    });
                 }
             },
             { threshold: [0.2, 0.5], rootMargin: "-12% 0px -35% 0px" },
@@ -282,12 +301,12 @@ export function ScrollDrumStage({
                             initial={
                                 prefersReducedMotion
                                     ? undefined
-                                    : { opacity: 0, y: 20 }
+                                    : { opacity: 0, y: 18 }
                             }
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.12 }}
                             transition={{
-                                duration: 0.5,
+                                duration: 0.45,
                                 ease: [0.16, 1, 0.3, 1],
                             }}
                             className="wrap"
@@ -305,7 +324,7 @@ export function ScrollDrumStage({
             id="runway"
             ref={runwayRef}
             className="relative"
-            style={{ height: "520vh" }}
+            style={{ height: "440vh" }}
         >
             <div
                 className="sticky top-0 h-dvh w-full overflow-hidden"
@@ -331,11 +350,11 @@ export function ScrollDrumStage({
                     aria-label="Rotary progress"
                     className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center"
                 >
-                    <div className="pointer-events-auto inline-flex items-center gap-3 rounded-lg border border-line bg-[#060a1c]/80 px-3.5 py-1.5 backdrop-blur-md">
+                    <div className="pointer-events-auto inline-flex items-center gap-3 rounded-lg border border-line bg-[#060a1c]/90 px-3.5 py-1.5">
                         <motion.svg
                             style={{ rotate: dialAngle }}
                             viewBox="0 0 24 24"
-                            className="h-4 w-4 text-accent"
+                            className="h-4 w-4 text-accent will-change-transform"
                             fill="none"
                             aria-hidden="true"
                         >

@@ -68,7 +68,7 @@ export function HeroBeat({ onExploreWork, onStartProject }: HeroBeatProps) {
                     <button
                         type="button"
                         onClick={onStartProject}
-                        className="inline-flex h-10 items-center gap-2 rounded-md bg-white/10 px-5 text-xs font-medium text-white ring-1 ring-white/22 backdrop-blur-md transition-colors hover:bg-white/20 sm:text-sm"
+                        className="inline-flex h-10 items-center gap-2 rounded-md bg-white/10 px-5 text-xs font-medium text-white ring-1 ring-white/22 transition-colors hover:bg-white/20 sm:text-sm"
                     >
                         <span>{t.hero.primaryCta}</span>
                     </button>
