@@ -23,7 +23,6 @@ export function HeroBeat() {
     });
 
     const sunY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-    const auroraScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
     const copyY = useTransform(scrollYProgress, [0, 1], [0, 42]);
 
     const words = t.hero.title.split(" ");
@@ -33,19 +32,6 @@ export function HeroBeat() {
             <div className="hero-galaxy-top">
                 <motion.div
                     aria-hidden="true"
-                    style={{ scale: auroraScale }}
-                    className="pointer-events-none absolute -inset-24 -z-10"
-                >
-                    <div className="galaxy-aurora h-full w-full" />
-                </motion.div>
-
-                <div
-                    aria-hidden="true"
-                    className="galaxy-stars pointer-events-none absolute inset-0 -z-10"
-                />
-
-                <motion.div
-                    aria-hidden="true"
                     style={{ y: sunY }}
                     className="pointer-events-none absolute left-[-10%] top-[44%] -z-10 h-[72%] w-[120%]"
                 >
@@ -53,7 +39,7 @@ export function HeroBeat() {
                         className="h-full w-full"
                         style={{
                             background:
-                                "radial-gradient(closest-side, rgba(94, 234, 212, 0.42) 0%, rgba(167, 139, 250, 0.28) 32%, rgba(99, 102, 241, 0.1) 56%, transparent 78%)",
+                                "radial-gradient(closest-side, rgba(94, 234, 212, 0.36) 0%, rgba(167, 139, 250, 0.24) 34%, rgba(99, 102, 241, 0.08) 58%, transparent 80%)",
                         }}
                     />
                 </motion.div>

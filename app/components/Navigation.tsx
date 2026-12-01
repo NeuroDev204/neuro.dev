@@ -39,13 +39,13 @@ export function Navigation({
                 aria-label={t.nav.primary}
                 className={`pointer-events-auto relative flex h-12.5 w-full max-w-[920px] items-center justify-between gap-2 overflow-hidden rounded-2xl border px-2.5 backdrop-blur-xl transition-all duration-300 sm:px-3.5 ${
                     tucked
-                        ? "border-slate-900/12 bg-white/86 text-slate-900 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.28)]"
-                        : "border-white/15 bg-[#090d22]/68 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_34px_-12px_rgba(2,6,23,0.6)]"
+                        ? "border-white/18 bg-[#070b1e]/88 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_40px_-14px_rgba(2,6,23,0.8)]"
+                        : "border-white/14 bg-[#090d22]/66 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_34px_-12px_rgba(2,6,23,0.6)]"
                 }`}
             >
                 <a
                     href="#intro"
-                    className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight"
+                    className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-tight text-white"
                 >
                     <span className="relative h-2 w-2 rounded-full bg-teal-400 ping-dot" />
                     <span>neuro.dev</span>
@@ -61,21 +61,17 @@ export function Navigation({
                                 href={`#${targetId}`}
                                 aria-current={isActive ? "page" : undefined}
                                 className={`relative whitespace-nowrap py-1 text-xs font-medium transition-colors lg:text-[13.5px] ${
-                                    tucked
-                                        ? isActive
-                                            ? "text-slate-950"
-                                            : "text-slate-600 hover:text-slate-950"
-                                        : isActive
-                                          ? "text-white"
-                                          : "text-white/75 hover:text-white"
+                                    isActive
+                                        ? "text-white"
+                                        : "text-white/75 hover:text-white"
                                 }`}
                             >
                                 <span>{label}</span>
                                 <span
                                     aria-hidden="true"
-                                    className={`absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full transition-transform duration-200 ${
-                                        tucked ? "bg-teal-700" : "bg-teal-300"
-                                    } ${isActive ? "scale-x-100" : "scale-x-0"}`}
+                                    className={`absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-teal-300 transition-transform duration-200 ${
+                                        isActive ? "scale-x-100" : "scale-x-0"
+                                    }`}
                                 />
                             </a>
                         );
@@ -87,11 +83,7 @@ export function Navigation({
                         href="/api/download-cv"
                         aria-label={t.nav.cv}
                         title={t.nav.cv}
-                        className={`inline-flex h-8.5 items-center gap-1 rounded-xl border px-2 font-mono text-[11px] font-medium whitespace-nowrap transition-colors lg:px-2.5 ${
-                            tucked
-                                ? "border-slate-900/12 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10"
-                                : "border-white/15 bg-white/10 text-white/90 hover:bg-white/18"
-                        }`}
+                        className="inline-flex h-8.5 items-center gap-1 rounded-xl border border-white/15 bg-white/10 px-2 font-mono text-[11px] font-medium whitespace-nowrap text-white/90 transition-colors hover:bg-white/18 lg:px-2.5"
                     >
                         <svg
                             viewBox="0 0 16 16"
@@ -109,11 +101,7 @@ export function Navigation({
                     <div
                         role="group"
                         aria-label={t.nav.language}
-                        className={`inline-flex h-8.5 items-center rounded-xl border p-0.5 font-mono text-[10px] lg:text-[11px] ${
-                            tucked
-                                ? "border-slate-900/12 bg-slate-900/5"
-                                : "border-white/15 bg-white/10"
-                        }`}
+                        className="inline-flex h-8.5 items-center rounded-xl border border-white/15 bg-white/10 p-0.5 font-mono text-[10px] lg:text-[11px]"
                     >
                         <button
                             type="button"
@@ -121,12 +109,8 @@ export function Navigation({
                             aria-pressed={language === "en"}
                             className={`rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors lg:px-2 ${
                                 language === "en"
-                                    ? tucked
-                                        ? "bg-slate-900 font-semibold text-white"
-                                        : "bg-white font-semibold text-slate-950"
-                                    : tucked
-                                      ? "text-slate-600 hover:text-slate-950"
-                                      : "text-white/75 hover:text-white"
+                                    ? "bg-white font-semibold text-slate-950"
+                                    : "text-white/75 hover:text-white"
                             }`}
                         >
                             EN
@@ -137,12 +121,8 @@ export function Navigation({
                             aria-pressed={language === "vi"}
                             className={`rounded-lg px-1.5 py-1 whitespace-nowrap transition-colors lg:px-2 ${
                                 language === "vi"
-                                    ? tucked
-                                        ? "bg-slate-900 font-semibold text-white"
-                                        : "bg-white font-semibold text-slate-950"
-                                    : tucked
-                                      ? "text-slate-600 hover:text-slate-950"
-                                      : "text-white/75 hover:text-white"
+                                    ? "bg-white font-semibold text-slate-950"
+                                    : "text-white/75 hover:text-white"
                             }`}
                         >
                             VI
@@ -151,11 +131,7 @@ export function Navigation({
 
                     <a
                         href="#contact"
-                        className={`inline-flex h-8.5 items-center rounded-xl px-3 text-xs font-semibold whitespace-nowrap shadow-sm transition-all ${
-                            tucked
-                                ? "bg-slate-900 text-white hover:bg-slate-800"
-                                : "bg-white text-slate-950 shadow-[inset_0_0_8px_1px_rgba(167,139,250,0.45),0_4px_12px_-4px_rgba(4,7,20,0.5)] hover:bg-teal-50"
-                        }`}
+                        className="inline-flex h-8.5 items-center rounded-xl bg-white px-3 text-xs font-semibold whitespace-nowrap text-slate-950 shadow-[inset_0_0_8px_1px_rgba(167,139,250,0.45),0_4px_12px_-4px_rgba(4,7,20,0.5)] transition-all hover:bg-teal-50"
                     >
                         {t.nav.cta}
                     </a>
@@ -165,11 +141,7 @@ export function Navigation({
                     <div
                         role="group"
                         aria-label={t.nav.language}
-                        className={`inline-flex items-center rounded-xl border p-0.5 font-mono text-[11px] ${
-                            tucked
-                                ? "border-slate-900/12 bg-slate-900/5"
-                                : "border-white/15 bg-white/10"
-                        }`}
+                        className="inline-flex items-center rounded-xl border border-white/15 bg-white/10 p-0.5 font-mono text-[11px]"
                     >
                         <button
                             type="button"
@@ -177,10 +149,8 @@ export function Navigation({
                             aria-pressed={language === "en"}
                             className={`rounded-lg px-2 py-1 transition-colors ${
                                 language === "en"
-                                    ? tucked
-                                        ? "bg-slate-900 font-semibold text-white"
-                                        : "bg-white font-semibold text-slate-950"
-                                    : ""
+                                    ? "bg-white font-semibold text-slate-950"
+                                    : "text-white/75"
                             }`}
                         >
                             EN
@@ -191,10 +161,8 @@ export function Navigation({
                             aria-pressed={language === "vi"}
                             className={`rounded-lg px-2 py-1 transition-colors ${
                                 language === "vi"
-                                    ? tucked
-                                        ? "bg-slate-900 font-semibold text-white"
-                                        : "bg-white font-semibold text-slate-950"
-                                    : ""
+                                    ? "bg-white font-semibold text-slate-950"
+                                    : "text-white/75"
                             }`}
                         >
                             VI
@@ -206,9 +174,7 @@ export function Navigation({
                         onClick={() => setMobileOpen((prev) => !prev)}
                         aria-expanded={mobileOpen}
                         aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-                        className={`inline-flex h-8.5 w-8.5 items-center justify-center rounded-xl ${
-                            tucked ? "bg-slate-900/8 text-slate-900" : "bg-white/14 text-white"
-                        }`}
+                        className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-xl bg-white/14 text-white"
                     >
                         <svg
                             viewBox="0 0 16 16"
@@ -230,9 +196,7 @@ export function Navigation({
                 <motion.div
                     aria-hidden="true"
                     style={{ scaleX: scrollProgress }}
-                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left ${
-                        tucked ? "bg-teal-600" : "bg-teal-300"
-                    }`}
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-teal-300"
                 />
             </nav>
 
@@ -243,7 +207,7 @@ export function Navigation({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.18 }}
-                        className="pointer-events-auto mt-2 w-full max-w-[920px] rounded-2xl border border-slate-900/10 bg-white/95 p-4 text-slate-900 shadow-xl backdrop-blur-xl md:hidden"
+                        className="pointer-events-auto mt-2 w-full max-w-[920px] rounded-2xl border border-white/15 bg-[#080d22]/96 p-4 text-white shadow-2xl backdrop-blur-xl md:hidden"
                     >
                         <div className="flex flex-col gap-1">
                             {t.nav.beats.map((label, index) => {

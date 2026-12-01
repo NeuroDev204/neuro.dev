@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { Navigation } from "./components/Navigation";
+import { GalaxyBackdrop } from "./components/GalaxyBackdrop";
 import { Footer } from "./components/Footer";
 import { HeroBeat } from "./components/beats/HeroBeat";
 import { MorphixBeat } from "./components/beats/MorphixBeat";
@@ -25,7 +26,6 @@ export default function Home() {
     const { scrollYProgress } = useScroll();
 
     useMotionValueEvent(scrollYProgress, "change", () => {
-        // Keep active underline synced smoothly near the bottom Contact section
         if (
             window.innerHeight + window.scrollY >=
             document.documentElement.scrollHeight - 48
@@ -63,11 +63,12 @@ export default function Home() {
 
     return (
         <>
+            <GalaxyBackdrop scrollProgress={scrollYProgress} />
             <Navigation
                 activeSection={activeSection}
                 scrollProgress={scrollYProgress}
             />
-            <main>
+            <main className="relative z-10">
                 <HeroBeat />
                 <MorphixBeat />
                 <BlurBeat />

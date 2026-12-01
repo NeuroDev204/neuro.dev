@@ -72,14 +72,6 @@ export function ContactBeat() {
             id="contact"
             className="scene-galaxy scroll-mt-20 py-20 text-white sm:py-28"
         >
-            <div
-                aria-hidden="true"
-                className="galaxy-aurora pointer-events-none absolute -inset-24 -z-10 opacity-85"
-            />
-            <div
-                aria-hidden="true"
-                className="galaxy-stars pointer-events-none absolute inset-0 -z-10 opacity-80"
-            />
 
             <div className="wrap relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <motion.div
