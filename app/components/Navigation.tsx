@@ -5,48 +5,49 @@ import { AnimatePresence, motion, type MotionValue } from "motion/react";
 import { useLanguage } from "../i18n";
 
 interface NavigationProps {
-    activeBeat: number;
+    activeSection: string;
     scrollProgress: MotionValue<number>;
-    onSelectBeat: (index: number) => void;
 }
 
+const SECTION_IDS = [
+    "intro",
+    "morphix",
+    "blur",
+    "systems",
+    "capabilities",
+    "contact",
+] as const;
+
 export function Navigation({
-    activeBeat,
+    activeSection,
     scrollProgress,
-    onSelectBeat,
 }: NavigationProps) {
     const { t, language, setLanguage } = useLanguage();
     const [mobileOpen, setMobileOpen] = useState(false);
-
-    const handleBeatClick = (index: number) => {
-        setMobileOpen(false);
-        onSelectBeat(index);
-    };
 
     return (
         <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex flex-col items-center px-3 sm:px-5">
             <nav
                 aria-label={t.nav.primary}
-                className="pointer-events-auto relative flex h-12 w-full max-w-[960px] items-center justify-between gap-2 overflow-hidden rounded-lg border border-white/15 bg-[#070b1e]/82 px-3 text-white shadow-[0_12px_36px_-14px_rgba(2,6,23,0.85)] backdrop-blur-xl sm:px-4"
+                className="pointer-events-auto relative flex h-12 w-full max-w-[960px] items-center justify-between gap-2 overflow-hidden rounded-lg border border-white/12 bg-[#070b1e]/82 px-3 text-white shadow-[0_12px_36px_-14px_rgba(2,6,23,0.75)] backdrop-blur-md sm:px-4"
             >
-                <button
-                    type="button"
-                    onClick={() => handleBeatClick(0)}
+                <a
+                    href="#intro"
                     className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium tracking-tight text-white"
                 >
                     <span className="relative h-2 w-2 rounded-full bg-teal-400 ping-dot" />
                     <span>neuro.dev</span>
-                </button>
+                </a>
 
                 <div className="hidden items-center gap-2.5 md:flex lg:gap-4">
                     {t.nav.beats.map((label, index) => {
-                        const isActive = activeBeat === index;
+                        const targetId = SECTION_IDS[index] ?? "intro";
+                        const isActive = activeSection === targetId;
                         return (
-                            <button
-                                key={index}
-                                type="button"
-                                onClick={() => handleBeatClick(index)}
-                                aria-current={isActive ? "step" : undefined}
+                            <a
+                                key={targetId}
+                                href={`#${targetId}`}
+                                aria-current={isActive ? "page" : undefined}
                                 className={`relative whitespace-nowrap py-1 text-xs font-medium transition-colors lg:text-[13.5px] ${
                                     isActive
                                         ? "text-white"
@@ -60,7 +61,7 @@ export function Navigation({
                                         isActive ? "scale-x-100" : "scale-x-0"
                                     }`}
                                 />
-                            </button>
+                            </a>
                         );
                     })}
                 </div>
@@ -70,7 +71,7 @@ export function Navigation({
                         href="/api/download-cv"
                         aria-label={t.nav.cv}
                         title={t.nav.cv}
-                        className="inline-flex h-8 items-center gap-1 rounded-md border border-white/15 bg-white/8 px-2 font-mono text-[11px] font-medium whitespace-nowrap text-white/90 transition-colors hover:bg-white/16 lg:px-2.5"
+                        className="inline-flex h-8 items-center gap-1 rounded-md border border-white/14 bg-white/6 px-2 font-mono text-[11px] font-medium whitespace-nowrap text-white/90 transition-colors hover:bg-white/14 lg:px-2.5"
                     >
                         <svg
                             viewBox="0 0 16 16"
@@ -88,7 +89,7 @@ export function Navigation({
                     <div
                         role="group"
                         aria-label={t.nav.language}
-                        className="inline-flex h-8 items-center rounded-md border border-white/15 bg-white/8 p-0.5 font-mono text-[10px] lg:text-[11px]"
+                        className="inline-flex h-8 items-center rounded-md border border-white/14 bg-white/6 p-0.5 font-mono text-[10px] lg:text-[11px]"
                     >
                         <button
                             type="button"
@@ -116,20 +117,19 @@ export function Navigation({
                         </button>
                     </div>
 
-                    <button
-                        type="button"
-                        onClick={() => handleBeatClick(t.nav.beats.length - 1)}
+                    <a
+                        href="#contact"
                         className="inline-flex h-8 items-center rounded-md bg-white px-3 text-xs font-medium whitespace-nowrap text-slate-950 transition-colors hover:bg-teal-100"
                     >
                         {t.nav.cta}
-                    </button>
+                    </a>
                 </div>
 
                 <div className="flex items-center gap-1.5 md:hidden">
                     <div
                         role="group"
                         aria-label={t.nav.language}
-                        className="inline-flex items-center rounded-md border border-white/15 bg-white/10 p-0.5 font-mono text-[11px]"
+                        className="inline-flex items-center rounded-md border border-white/14 bg-white/8 p-0.5 font-mono text-[11px]"
                     >
                         <button
                             type="button"
@@ -162,7 +162,7 @@ export function Navigation({
                         onClick={() => setMobileOpen((prev) => !prev)}
                         aria-expanded={mobileOpen}
                         aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/12 text-white"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-white/10 text-white"
                     >
                         <svg
                             viewBox="0 0 16 16"
@@ -184,28 +184,29 @@ export function Navigation({
                 <motion.div
                     aria-hidden="true"
                     style={{ scaleX: scrollProgress }}
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-teal-300"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-teal-300/80"
                 />
             </nav>
 
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -8 }}
+                        initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
+                        exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.18 }}
-                        className="pointer-events-auto mt-2 w-full max-w-[960px] rounded-lg border border-white/15 bg-[#080d22]/96 p-4 text-white shadow-2xl backdrop-blur-xl md:hidden"
+                        className="pointer-events-auto mt-2 w-full max-w-[960px] rounded-lg border border-white/12 bg-[#080d22]/96 p-4 text-white shadow-2xl backdrop-blur-md md:hidden"
                     >
                         <div className="flex flex-col gap-1">
                             {t.nav.beats.map((label, index) => {
-                                const isActive = activeBeat === index;
+                                const targetId = SECTION_IDS[index] ?? "intro";
+                                const isActive = activeSection === targetId;
                                 return (
-                                    <button
-                                        key={index}
-                                        type="button"
-                                        onClick={() => handleBeatClick(index)}
-                                        className={`flex items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                                    <a
+                                        key={targetId}
+                                        href={`#${targetId}`}
+                                        onClick={() => setMobileOpen(false)}
+                                        className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                                             isActive
                                                 ? "bg-accent-soft text-accent"
                                                 : "text-fg-2 hover:bg-white/5 hover:text-fg"
@@ -215,7 +216,7 @@ export function Navigation({
                                         {isActive && (
                                             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                                         )}
-                                    </button>
+                                    </a>
                                 );
                             })}
                         </div>
@@ -227,15 +228,13 @@ export function Navigation({
                             >
                                 <span>{t.nav.cv}</span>
                             </a>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    handleBeatClick(t.nav.beats.length - 1)
-                                }
+                            <a
+                                href="#contact"
+                                onClick={() => setMobileOpen(false)}
                                 className="inline-flex flex-1 items-center justify-center rounded-md bg-accent px-4 py-2 text-xs font-medium text-accent-fg"
                             >
                                 {t.nav.cta}
-                            </button>
+                            </a>
                         </div>
                     </motion.div>
                 )}

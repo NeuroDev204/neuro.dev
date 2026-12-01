@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import { useLanguage } from "../../i18n";
 import { translations } from "../../i18n/translations";
 
@@ -67,231 +68,248 @@ export function ContactBeat() {
     };
 
     return (
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="space-y-6 lg:col-span-5">
-                <div className="space-y-3">
-                    <span className="font-mono text-xs font-medium uppercase tracking-widest text-teal-300">
-                        {contact.eyebrow}
-                    </span>
-                    <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl xl:text-[2.65rem] xl:leading-[1.1]">
-                        {contact.title}
-                    </h2>
-                    <p className="text-base leading-relaxed text-fg-2">
-                        {contact.description}
-                    </p>
-                </div>
-
-                <div className="border-t border-white/14 pt-4">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                        {contact.emailLabel}
-                    </div>
-                    <a
-                        href="mailto:phamvansy204@gmail.com"
-                        className="mt-1 inline-block font-mono text-base font-medium text-teal-300 hover:underline sm:text-lg"
-                    >
-                        phamvansy204@gmail.com
-                    </a>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                    <a
-                        href="/api/download-cv"
-                        className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 font-mono text-xs font-medium text-slate-950 transition-transform hover:-translate-y-0.5 sm:text-sm"
-                    >
-                        <span>{contact.cvCta}</span>
-                        <span aria-hidden="true">↓</span>
-                    </a>
-                    <a
-                        href="https://github.com/NeuroDev204"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md border border-white/18 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/35 sm:text-sm"
-                    >
-                        <span>GitHub</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                    <a
-                        href="https://www.linkedin.com/in/syvan2004/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md border border-white/18 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/35 sm:text-sm"
-                    >
-                        <span>LinkedIn</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
-            </div>
-
-            <div className="studio-win p-6 sm:p-7 lg:col-span-7">
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="block space-y-1.5">
-                            <span className="font-mono text-xs font-medium text-fg-2">
-                                {form.name}
-                            </span>
-                            <input
-                                type="text"
-                                name="name"
-                                autoComplete="name"
-                                required
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                placeholder={form.namePlaceholder}
-                                className="w-full rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
-                            />
-                        </label>
-                        <label className="block space-y-1.5">
-                            <span className="font-mono text-xs font-medium text-fg-2">
-                                {form.email}
-                            </span>
-                            <input
-                                type="email"
-                                name="email"
-                                autoComplete="email"
-                                required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder={form.emailPlaceholder}
-                                className="w-full rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
-                            />
-                        </label>
-                    </div>
-
-                    <div className="space-y-2">
-                        <span className="block font-mono text-xs font-medium text-fg-2">
-                            {form.projectType}
+        <section
+            id="contact"
+            className="scroll-mt-24 border-t border-line py-16 sm:py-24"
+        >
+            <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.14 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
+            >
+                <div className="space-y-6 lg:col-span-5">
+                    <div className="space-y-3">
+                        <span className="font-mono text-xs font-medium uppercase tracking-widest text-teal-300">
+                            {contact.eyebrow}
                         </span>
-                        <div className="flex flex-wrap gap-2">
-                            {form.projectTypes.map((label, idx) => {
-                                const selected = idx === projectTypeIndex;
-                                return (
-                                    <button
-                                        key={idx}
-                                        type="button"
-                                        onClick={() => setProjectTypeIndex(idx)}
-                                        aria-pressed={selected}
-                                        className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                                            selected
-                                                ? "border-teal-300 bg-teal-400/20 text-teal-200"
-                                                : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28 hover:text-white"
-                                        }`}
-                                    >
-                                        {label}
-                                    </button>
-                                );
-                            })}
+                        <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl xl:text-[2.65rem] xl:leading-[1.1]">
+                            {contact.title}
+                        </h2>
+                        <p className="text-base leading-relaxed text-fg-2">
+                            {contact.description}
+                        </p>
+                    </div>
+
+                    <div className="border-t border-white/14 pt-4">
+                        <div className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                            {contact.emailLabel}
                         </div>
-                    </div>
-
-                    <div className="space-y-2">
-                        <span className="block font-mono text-xs font-medium text-fg-2">
-                            {form.budgetAndTimeline}{" "}
-                            <span className="text-muted">
-                                {form.optionalLabel}
-                            </span>
-                        </span>
-                        <div className="flex flex-wrap items-center justify-between gap-2.5">
-                            <div className="flex flex-wrap gap-1.5">
-                                {form.budgets.map((label, idx) => {
-                                    const selected = idx === budgetIndex;
-                                    return (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            onClick={() =>
-                                                setBudgetIndex((prev) =>
-                                                    prev === idx ? null : idx,
-                                                )
-                                            }
-                                            aria-pressed={selected}
-                                            className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
-                                                selected
-                                                    ? "border-teal-300 bg-teal-400/20 text-teal-200"
-                                                    : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28"
-                                            }`}
-                                        >
-                                            {label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-
-                            <div className="flex flex-wrap gap-1.5">
-                                {form.timelines.map((label, idx) => {
-                                    const selected = idx === timelineIndex;
-                                    return (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            onClick={() =>
-                                                setTimelineIndex((prev) =>
-                                                    prev === idx ? null : idx,
-                                                )
-                                            }
-                                            aria-pressed={selected}
-                                            className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
-                                                selected
-                                                    ? "border-teal-300 bg-teal-400/20 text-teal-200"
-                                                    : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28"
-                                            }`}
-                                        >
-                                            {label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    </div>
-
-                    <label className="block space-y-1.5">
-                        <span className="font-mono text-xs font-medium text-fg-2">
-                            {form.message}
-                        </span>
-                        <textarea
-                            name="message"
-                            rows={3}
-                            required
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                            placeholder={form.messagePlaceholder}
-                            className="w-full resize-none rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
-                        />
-                    </label>
-
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <button
-                            type="submit"
-                            disabled={status === "sending"}
-                            className="inline-flex items-center justify-center rounded-md bg-teal-400 px-6 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-teal-300 disabled:opacity-60"
+                        <a
+                            href="mailto:phamvansy204@gmail.com"
+                            className="mt-1 inline-block font-mono text-base font-medium text-teal-300 hover:underline sm:text-lg"
                         >
-                            {status === "sending" ? form.sending : form.submit}
-                        </button>
-
-                        {status === "sent" && (
-                            <p
-                                role="status"
-                                className="text-xs font-medium text-emerald-300"
-                            >
-                                {form.sent}
-                            </p>
-                        )}
-                        {status === "error" && (
-                            <p
-                                role="alert"
-                                className="text-xs font-medium text-rose-300"
-                            >
-                                {form.errorLead}{" "}
-                                <a
-                                    href="mailto:phamvansy204@gmail.com"
-                                    className="underline"
-                                >
-                                    phamvansy204@gmail.com
-                                </a>
-                            </p>
-                        )}
+                            phamvansy204@gmail.com
+                        </a>
                     </div>
-                </form>
-            </div>
-        </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                        <a
+                            href="/api/download-cv"
+                            className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 font-mono text-xs font-medium text-slate-950 transition-transform hover:-translate-y-0.5 sm:text-sm"
+                        >
+                            <span>{contact.cvCta}</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                        <a
+                            href="https://github.com/NeuroDev204"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/18 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/35 sm:text-sm"
+                        >
+                            <span>GitHub</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/in/syvan2004/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/18 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-white/35 sm:text-sm"
+                        >
+                            <span>LinkedIn</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div className="studio-win p-6 sm:p-7 lg:col-span-7">
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <label className="block space-y-1.5">
+                                <span className="font-mono text-xs font-medium text-fg-2">
+                                    {form.name}
+                                </span>
+                                <input
+                                    type="text"
+                                    name="name"
+                                    autoComplete="name"
+                                    required
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    placeholder={form.namePlaceholder}
+                                    className="w-full rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
+                                />
+                            </label>
+                            <label className="block space-y-1.5">
+                                <span className="font-mono text-xs font-medium text-fg-2">
+                                    {form.email}
+                                </span>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    autoComplete="email"
+                                    required
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder={form.emailPlaceholder}
+                                    className="w-full rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
+                                />
+                            </label>
+                        </div>
+
+                        <div className="space-y-2">
+                            <span className="block font-mono text-xs font-medium text-fg-2">
+                                {form.projectType}
+                            </span>
+                            <div className="flex flex-wrap gap-2">
+                                {form.projectTypes.map((label, idx) => {
+                                    const selected = idx === projectTypeIndex;
+                                    return (
+                                        <button
+                                            key={idx}
+                                            type="button"
+                                            onClick={() =>
+                                                setProjectTypeIndex(idx)
+                                            }
+                                            aria-pressed={selected}
+                                            className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                                                selected
+                                                    ? "border-teal-300 bg-teal-400/20 text-teal-200"
+                                                    : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28 hover:text-white"
+                                            }`}
+                                        >
+                                            {label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="space-y-2">
+                            <span className="block font-mono text-xs font-medium text-fg-2">
+                                {form.budgetAndTimeline}{" "}
+                                <span className="text-muted">
+                                    {form.optionalLabel}
+                                </span>
+                            </span>
+                            <div className="flex flex-wrap items-center justify-between gap-2.5">
+                                <div className="flex flex-wrap gap-1.5">
+                                    {form.budgets.map((label, idx) => {
+                                        const selected = idx === budgetIndex;
+                                        return (
+                                            <button
+                                                key={idx}
+                                                type="button"
+                                                onClick={() =>
+                                                    setBudgetIndex((prev) =>
+                                                        prev === idx
+                                                            ? null
+                                                            : idx,
+                                                    )
+                                                }
+                                                aria-pressed={selected}
+                                                className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
+                                                    selected
+                                                        ? "border-teal-300 bg-teal-400/20 text-teal-200"
+                                                        : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28"
+                                                }`}
+                                            >
+                                                {label}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                <div className="flex flex-wrap gap-1.5">
+                                    {form.timelines.map((label, idx) => {
+                                        const selected = idx === timelineIndex;
+                                        return (
+                                            <button
+                                                key={idx}
+                                                type="button"
+                                                onClick={() =>
+                                                    setTimelineIndex((prev) =>
+                                                        prev === idx
+                                                            ? null
+                                                            : idx,
+                                                    )
+                                                }
+                                                aria-pressed={selected}
+                                                className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
+                                                    selected
+                                                        ? "border-teal-300 bg-teal-400/20 text-teal-200"
+                                                        : "border-white/14 bg-white/4 text-slate-300 hover:border-white/28"
+                                                }`}
+                                            >
+                                                {label}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+
+                        <label className="block space-y-1.5">
+                            <span className="font-mono text-xs font-medium text-fg-2">
+                                {form.message}
+                            </span>
+                            <textarea
+                                name="message"
+                                rows={3}
+                                required
+                                value={message}
+                                onChange={(e) => setMessage(e.target.value)}
+                                placeholder={form.messagePlaceholder}
+                                className="w-full resize-none rounded-md border border-white/14 bg-white/5 px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-slate-400 focus:border-teal-300"
+                            />
+                        </label>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <button
+                                type="submit"
+                                disabled={status === "sending"}
+                                className="inline-flex items-center justify-center rounded-md bg-teal-400 px-6 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-teal-300 disabled:opacity-60"
+                            >
+                                {status === "sending" ? form.sending : form.submit}
+                            </button>
+
+                            {status === "sent" && (
+                                <p
+                                    role="status"
+                                    className="text-xs font-medium text-emerald-300"
+                                >
+                                    {form.sent}
+                                </p>
+                            )}
+                            {status === "error" && (
+                                <p
+                                    role="alert"
+                                    className="text-xs font-medium text-rose-300"
+                                >
+                                    {form.errorLead}{" "}
+                                    <a
+                                        href="mailto:phamvansy204@gmail.com"
+                                        className="underline"
+                                    >
+                                        phamvansy204@gmail.com
+                                    </a>
+                                </p>
+                            )}
+                        </div>
+                    </form>
+                </div>
+            </motion.div>
+        </section>
     );
 }
