@@ -127,6 +127,62 @@ function PlanetaryBeat({
     );
 }
 
+interface ScrollCueProps {
+    nextLabel: string;
+    prefersReducedMotion: boolean;
+    onClick: () => void;
+    positioningClass: string;
+}
+
+/**
+ * Shared sunken scroll-down indicator rendered over Earth's horizon on both desktop and mobile.
+ */
+function ScrollCue({
+    nextLabel,
+    prefersReducedMotion,
+    onClick,
+    positioningClass,
+}: ScrollCueProps) {
+    return (
+        <div
+            className={`pointer-events-none inset-x-0 z-30 flex justify-center ${positioningClass}`}
+        >
+            <button
+                type="button"
+                onClick={onClick}
+                aria-label={`Scroll down to ${nextLabel}`}
+                className="pointer-events-auto group flex flex-col items-center gap-0.5 text-white/45 transition-colors duration-300 hover:text-white/80"
+            >
+                <motion.svg
+                    animate={
+                        prefersReducedMotion ? undefined : { y: [0, 5, 0] }
+                    }
+                    transition={{
+                        duration: 2.0,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    className="h-7 w-7 drop-shadow-[0_1px_4px_rgba(4,7,20,0.65)] sm:h-8 sm:w-8"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M16 5v20m0 0-7-7m7 7 7-7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                </motion.svg>
+                <span className="font-mono text-[10px] font-medium tracking-[0.14em] uppercase drop-shadow-[0_1px_4px_rgba(4,7,20,0.75)] sm:text-[11px]">
+                    {nextLabel}
+                </span>
+            </button>
+        </div>
+    );
+}
+
 export function ScrollDrumStage({
     beats,
     labels,
@@ -275,13 +331,17 @@ export function ScrollDrumStage({
 
     if (!isOrbitActive) {
         return (
-            <div ref={runwayRef} className="relative lg:pb-24">
+            <div ref={runwayRef} className="relative">
                 {beats.map((beat, idx) => (
                     <section
                         key={beat.id}
                         id={beat.id}
-                        className={`relative scroll-mt-20 py-14 sm:py-20 ${
-                            idx === 0 ? "pt-24 sm:pt-28" : "border-t border-line"
+                        className={`relative scroll-mt-16 ${
+                            idx === 0
+                                ? "flex min-h-[100svh] items-center pt-18 pb-44 sm:pt-20 sm:pb-48"
+                                : idx === beats.length - 1
+                                  ? "border-t border-line pt-12 pb-60 sm:pt-16 sm:pb-64"
+                                  : "border-t border-line py-12 sm:py-16"
                         }`}
                     >
                         <motion.div
@@ -302,6 +362,15 @@ export function ScrollDrumStage({
                         </motion.div>
                     </section>
                 ))}
+
+                {activeBeat === 0 && (
+                    <ScrollCue
+                        nextLabel={labels[1] ?? ""}
+                        prefersReducedMotion={prefersReducedMotion}
+                        onClick={() => jumpToBeat(1, false)}
+                        positioningClass="fixed bottom-[54px] sm:bottom-[64px]"
+                    />
+                )}
             </div>
         );
     }
@@ -334,42 +403,12 @@ export function ScrollDrumStage({
                 ))}
 
                 {activeBeat < beats.length - 1 && (
-                    <div className="pointer-events-none absolute inset-x-0 bottom-[10vh] z-30 flex justify-center">
-                        <button
-                            type="button"
-                            onClick={() => jumpToBeat(activeBeat + 1, false)}
-                            aria-label={`Scroll down to ${labels[activeBeat + 1] ?? "next section"}`}
-                            className="pointer-events-auto group flex flex-col items-center gap-1 text-white/45 transition-colors duration-300 hover:text-white/80"
-                        >
-                            <motion.svg
-                                animate={
-                                    prefersReducedMotion
-                                        ? undefined
-                                        : { y: [0, 5, 0] }
-                                }
-                                transition={{
-                                    duration: 2.0,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                }}
-                                viewBox="0 0 32 32"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
-                                className="h-8 w-8 drop-shadow-[0_1px_4px_rgba(4,7,20,0.65)]"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="M16 5v20m0 0-7-7m7 7 7-7"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </motion.svg>
-                            <span className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase drop-shadow-[0_1px_4px_rgba(4,7,20,0.75)]">
-                                {labels[activeBeat + 1]}
-                            </span>
-                        </button>
-                    </div>
+                    <ScrollCue
+                        nextLabel={labels[activeBeat + 1] ?? ""}
+                        prefersReducedMotion={prefersReducedMotion}
+                        onClick={() => jumpToBeat(activeBeat + 1, false)}
+                        positioningClass="absolute bottom-[10vh]"
+                    />
                 )}
             </div>
         </div>

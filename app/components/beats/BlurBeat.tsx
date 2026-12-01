@@ -30,15 +30,15 @@ export function BlurBeat({ isActive = true }: BlurBeatProps) {
             <div className="order-2 space-y-3.5 lg:order-1 lg:col-span-7">
                 <div className="studio-win overflow-hidden">
                     <div className="flex items-center justify-between border-b border-line bg-bg-soft/80 px-4 py-2.5">
-                        <div className="flex items-center gap-2">
-                            <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-amber-500/75" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-success/75" />
-                            <span className="ml-2 font-mono text-[11px] text-muted">
+                        <div className="flex min-w-0 items-center gap-2">
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-danger/70" />
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500/75" />
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-success/75" />
+                            <span className="ml-2 truncate font-mono text-[11px] text-muted">
                                 {blur.windowTitle}
                             </span>
                         </div>
-                        <span className="font-mono text-[10px] font-medium text-accent">
+                        <span className="shrink-0 font-mono text-[10px] font-medium text-accent">
                             {blur.latencyBadge}
                         </span>
                     </div>

@@ -30,7 +30,7 @@ export function MorphixBeat() {
                         decoding="async"
                         className="h-9 w-9 shrink-0 rounded-md object-contain"
                     />
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-2">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-fg-2 sm:gap-x-3 sm:text-xs">
                         {morphix.badges.map((badge, idx) => (
                             <span
                                 key={badge}

@@ -375,10 +375,13 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
                 canvas.height = h;
             }
 
+            const isPortrait = window.innerWidth < window.innerHeight * 0.92;
             const vhPx = window.innerHeight * effectiveDpr;
-            radiusPx = vhPx * 1.24;
+            radiusPx = isPortrait
+                ? Math.min(vhPx * 1.05, w * 1.08)
+                : vhPx * 1.24;
             const bleedPx = 16 * effectiveDpr;
-            const apexPx = vhPx * 0.295 + bleedPx;
+            const apexPx = (isPortrait ? vhPx * 0.185 : vhPx * 0.295) + bleedPx;
             centerX = w * 0.5;
             centerY = apexPx - radiusPx;
             forceRedraw = true;
