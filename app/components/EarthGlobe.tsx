@@ -352,10 +352,10 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             }
 
             const vhPx = window.innerHeight * effectiveDpr;
-            radiusPx = vhPx * 0.945;
-            // Canvas starts 16px (-bottom-4) below viewport bottom; apex stays ~28.5vh above bottom
+            radiusPx = vhPx * 1.24;
+            // Canvas starts 16px (-bottom-4) below viewport bottom; apex stays ~29.5vh above bottom
             const bleedPx = 16 * effectiveDpr;
-            const apexPx = vhPx * 0.285 + bleedPx;
+            const apexPx = vhPx * 0.295 + bleedPx;
             centerX = w * 0.5;
             centerY = apexPx - radiusPx;
         };
@@ -366,8 +366,8 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        const BASE_LON_RAD = (96.0 * Math.PI) / 180;
-        const PITCH_HORIZON_RAD = 0.68;
+        const BASE_LON_RAD = (105.0 * Math.PI) / 180;
+        const PITCH_HORIZON_RAD = 0.84;
 
         let smoothScroll = scrollProgress.get();
         let rafId = 0;
@@ -395,7 +395,7 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             gl.uniform2f(resLoc, canvas.width, canvas.height);
             gl.uniform2f(centerLoc, centerX, centerY);
             gl.uniform1f(radiusLoc, radiusPx);
-            gl.uniform1f(yawLoc, BASE_LON_RAD + smoothScroll * 0.48);
+            gl.uniform1f(yawLoc, BASE_LON_RAD + smoothScroll * 0.30);
             gl.uniform1f(pitchLoc, PITCH_HORIZON_RAD);
             gl.uniform1f(timeLoc, elapsed);
 
