@@ -16,18 +16,18 @@ export const translations = {
         },
 
         hero: {
-            badge: "Available for freelance projects & engineering roles",
+            badge: "Available for freelance & full-time",
             title: "AI systems & native software built for production.",
             description:
-                "I'm Pham Van Sy (neuro) — AI Engineer at AIDT, HUTECH. I ship fine-tuned Vietnamese NLP, event-driven microservices, and 100% offline Rust desktop tools from spec to deployment.",
+                "Pham Van Sy (neuro) — AI Engineer at AIDT, HUTECH. Shipping Vietnamese NLP, event-driven backends, and offline Rust tools.",
             primaryCta: "Start a project",
             secondaryCta: "See shipped work",
             cvCta: "Download CV",
             scrollHint: "Scroll to explore",
             metrics: [
-                { value: "< 15 ms", label: "Morphix Rust cold start · ~28 MB RAM · 0 byte cloud" },
-                { value: "24 ms", label: "PhoBERT toxicity inference avg. · 1.48× faster with ONNX" },
-                { value: "5 services", label: "Spring Boot + Kafka + CQRS + Outbox/Saga platform" },
+                { value: "< 15 ms", label: "Morphix Rust start · ~28 MB RAM" },
+                { value: "24 ms", label: "PhoBERT ONNX · 1.48× faster" },
+                { value: "5 services", label: "Kafka · CQRS · Outbox/Saga" },
             ],
             architecture: {
                 eyebrow: "Live Architecture · Blur",
@@ -57,23 +57,23 @@ export const translations = {
 
         work: {
             eyebrow: "Shipped Work",
-            title: "Measured in production, not just notebooks.",
-            subtitle: "Live open-source software, full microservices architecture, and low-level desktop tooling.",
+            title: "Measured in production.",
+            subtitle: "Open-source tools, microservices, and low-level native software.",
             visitSite: "Visit site",
             source: "Source",
             systems: {
                 eyebrow: "Additional Systems",
-                title: "Concurrency & Native DSP",
-                description: "Distributed Java microservices with pessimistic locking and low-latency C++ / PulseAudio audio synthesis.",
+                title: "Backend & Native DSP",
+                description: "Concurrency-safe Java APIs and low-latency C++ / PulseAudio audio.",
             },
             morphix: {
                 badges: ["Live · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
-                title: "Morphix — 100% offline right-click file utility",
+                title: "Morphix — offline right-click file utility",
                 description:
-                    "Native Rust alternative to cloud converters and 300 MB Electron apps. Integrates into Explorer, Nautilus, Dolphin, and Thunar with built-in CLI diagnostics (morphix doctor).",
+                    "Native Rust replacement for heavy converters. Works directly inside Windows & Linux file managers.",
                 highlights: [
-                    "30+ formats via FFmpeg & PDFium (WebP/AVIF, MP4/MP3, PDF→MD, 7Z LZMA2)",
-                    "Non-destructive output beside original · ~24.1 MB installer, no Admin needed",
+                    "30+ formats via FFmpeg & PDFium",
+                    "Non-destructive · ~24.1 MB installer",
                 ],
                 stats: [
                     { value: "< 15 ms", label: "start" },
@@ -140,12 +140,12 @@ export const translations = {
                 windowTitle: "blur · moderation-pipeline",
                 latencyBadge: "ONNX · 24 ms",
                 badges: ["Case Study · 2025", "PhoBERT · ONNX · Kafka · Spring Boot"],
-                title: "Blur — real-time Vietnamese comment moderation",
+                title: "Blur — real-time comment moderation",
                 description:
-                    "Fine-tuned PhoBERT on scraped YouTube & TikTok Vietnamese comments, exported to ONNX, and wired into a 5-service event-driven platform so moderation never blocks the feed.",
+                    "Fine-tuned PhoBERT in ONNX wired into a 5-service event-driven feed.",
                 highlights: [
-                    "Async loop: Spring Boot → Kafka → FastAPI ONNX → CQRS feed projection",
-                    "Transactional outbox, saga, Redis cache, Keycloak SSO, WebRTC & Gemini chat",
+                    "Spring Boot → Kafka → FastAPI ONNX → CQRS",
+                    "Outbox, Saga, Redis cache, Keycloak & WebRTC",
                 ],
                 stats: [
                     { value: "24 ms", label: "inference" },
@@ -162,7 +162,7 @@ export const translations = {
                 badges: ["Spring Boot", "MySQL", "JWT"],
                 title: "Neuro Ecommerce API",
                 description:
-                    "REST backend with catalog, cart, concurrency-safe flash sales (zero overselling), and VNPay payments.",
+                    "Spring Boot REST API with Redis flash-sale locks & VNPay.",
             },
             coral: {
                 windowTitle: "Coral DSP",
@@ -170,30 +170,30 @@ export const translations = {
                 badges: ["C++", "JUCE", "PulseAudio"],
                 title: "Coral — Linux audio enhancer",
                 description:
-                    "Linux port of open-source FxSound (AGPL-3): PulseAudio passthrough backend, low-latency tuning & .deb packaging.",
+                    "Linux FxSound (AGPL-3) port with PulseAudio DSP & .deb packaging.",
             },
         },
 
         services: {
             eyebrow: "Capabilities",
-            title: "Where I deliver leverage.",
+            title: "What I ship.",
             items: [
                 {
                     title: "Production AI & NLP",
                     description:
-                        "Fine-tuned classification, content moderation & LLM assistants served within strict latency budgets.",
+                        "Fine-tuned classifiers & LLM pipelines under tight latency.",
                     stack: ["PyTorch", "ONNX", "FastAPI"],
                 },
                 {
                     title: "Event-Driven Backends",
                     description:
-                        "High-consistency REST/WebSocket services with Kafka outbox/saga, Redis locks, SSO & circuit breakers.",
+                        "Resilient APIs with Kafka outbox/saga, Redis locks & SSO.",
                     stack: ["Spring Boot", "Kafka", "Redis"],
                 },
                 {
-                    title: "End-to-End Products & Native Tools",
+                    title: "Products & Native Tools",
                     description:
-                        "Full-stack Next.js MVPs and fast cross-platform Rust desktop utilities with Docker & CI/CD.",
+                        "Next.js MVPs and fast Rust utilities with Docker CI/CD.",
                     stack: ["Next.js", "Rust", "Docker"],
                 },
             ],
@@ -201,36 +201,36 @@ export const translations = {
 
         process: {
             eyebrow: "How I Work",
-            title: "Clear process, verifiable output.",
+            title: "Fast, verifiable delivery.",
             steps: [
                 {
                     tag: "Scope",
-                    title: "Written spec first",
-                    description: "Short discovery call → clear milestones, architecture tradeoffs, and timeline before writing code.",
+                    title: "Spec first",
+                    description: "Clear milestones and architecture before coding.",
                 },
                 {
                     tag: "Cadence",
-                    title: "Weekly working demos",
-                    description: "Shared repository and weekly runnable builds so you see real progress, never surprises.",
+                    title: "Weekly demos",
+                    description: "Runnable builds every week, no surprises.",
                 },
                 {
                     tag: "Quality",
-                    title: "Benchmarked & tested",
-                    description: "Latency profiling, baseline evaluation, and automated checks before anything ships.",
+                    title: "Benchmarked",
+                    description: "Latency profiled and tested before shipping.",
                 },
                 {
                     tag: "Handover",
                     title: "Production ready",
-                    description: "Docker deploy, CI/CD pipeline, and clean documentation so your team owns the system easily.",
+                    description: "Docker, CI/CD, and clean docs for your team.",
                 },
             ],
         },
 
         contact: {
             eyebrow: "Contact",
-            title: "Let's build something reliable.",
+            title: "Let's build something solid.",
             description:
-                "Hiring for an engineering team, scoping an AI/backend project, or collaborating on open-source software? Drop a short note — I usually reply within one business day.",
+                "Hiring or scoping an AI/backend project? Drop a quick note — I reply within one business day.",
             emailLabel: "Direct Email",
             cvCta: "Download CV",
             form: {
@@ -275,18 +275,18 @@ export const translations = {
         },
 
         hero: {
-            badge: "Sẵn sàng nhận dự án freelance & cơ hội kỹ sư",
+            badge: "Sẵn sàng cho freelance & full-time",
             title: "Hệ thống AI & phần mềm native xây để chạy thật.",
             description:
-                "Tôi là Phạm Văn Sỹ (neuro) — Kỹ sư AI tại Viện Trí tuệ Nhân tạo & Chuyển đổi số (AIDT) HUTECH. Tôi xây NLP tiếng Việt fine-tune, microservices hướng sự kiện và công cụ desktop Rust 100% offline.",
+                "Phạm Văn Sỹ (neuro) — Kỹ sư AI tại AIDT, HUTECH. Chuyên NLP tiếng Việt, backend microservices và công cụ Rust offline.",
             primaryCta: "Bắt đầu dự án",
             secondaryCta: "Xem dự án",
             cvCta: "Tải CV",
             scrollHint: "Cuộn xuống để khám phá",
             metrics: [
-                { value: "< 15 ms", label: "khởi động Rust Morphix · ~28 MB RAM · 0 byte cloud" },
-                { value: "24 ms", label: "suy luận PhoBERT trung bình · nhanh hơn 1.48× với ONNX" },
-                { value: "5 services", label: "nền tảng Spring Boot + Kafka + CQRS + Outbox/Saga" },
+                { value: "< 15 ms", label: "Khởi động Rust Morphix · ~28 MB RAM" },
+                { value: "24 ms", label: "PhoBERT ONNX · nhanh hơn 1.48×" },
+                { value: "5 services", label: "Kafka · CQRS · Outbox/Saga" },
             ],
             architecture: {
                 eyebrow: "Kiến trúc thật · Blur",
@@ -316,23 +316,23 @@ export const translations = {
 
         work: {
             eyebrow: "Dự án đã ship",
-            title: "Đo bằng sản phẩm chạy thật, không chỉ là notebook.",
-            subtitle: "Phần mềm mã nguồn mở đang chạy live, kiến trúc microservices hoàn chỉnh và công cụ desktop tối ưu cấp hệ thống.",
+            title: "Đo bằng sản phẩm chạy thật.",
+            subtitle: "Mã nguồn mở, microservices và phần mềm native tối ưu.",
             visitSite: "Mở trang",
             source: "Mã nguồn",
             systems: {
                 eyebrow: "Hệ thống bổ trợ",
-                title: "Xử lý đồng thời & DSP Native",
-                description: "Microservices Java phân tán với cơ chế khóa bi quan và bộ tổng hợp âm thanh C++ / PulseAudio độ trễ thấp.",
+                title: "Backend & DSP Native",
+                description: "API Java chống race condition và xử lý âm thanh C++ / PulseAudio.",
             },
             morphix: {
                 badges: ["Đang chạy · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
-                title: "Morphix — tiện ích xử lý file 100% offline từ menu chuột phải",
+                title: "Morphix — xử lý file offline từ chuột phải",
                 description:
-                    "Giải pháp Rust native thay thế các web chuyển đổi file và app Electron nặng 300 MB. Tích hợp thẳng vào Explorer, Nautilus, Dolphin, Thunar kèm công cụ CLI (morphix doctor).",
+                    "Công cụ Rust gọn nhẹ tích hợp thẳng vào Explorer, Nautilus, Dolphin và Thunar.",
                 highlights: [
-                    "Hơn 30 định dạng qua FFmpeg & PDFium (WebP/AVIF, MP4/MP3, PDF→MD, 7Z LZMA2)",
-                    "Không bao giờ ghi đè file gốc · Bộ cài ~24.1 MB, không cần quyền Admin",
+                    "30+ định dạng qua FFmpeg & PDFium",
+                    "Giữ nguyên file gốc · Bộ cài ~24.1 MB",
                 ],
                 stats: [
                     { value: "< 15 ms", label: "khởi động" },
@@ -399,12 +399,12 @@ export const translations = {
                 windowTitle: "blur · moderation-pipeline",
                 latencyBadge: "ONNX · 24 ms",
                 badges: ["Case Study · 2025", "PhoBERT · ONNX · Kafka · Spring Boot"],
-                title: "Blur — mạng xã hội kiểm duyệt bình luận tiếng Việt thời gian thực",
+                title: "Blur — kiểm duyệt bình luận thời gian thực",
                 description:
-                    "Fine-tune PhoBERT trên dữ liệu bình luận YouTube & TikTok tiếng Việt, export sang ONNX và nối vào nền tảng 5 microservice hướng sự kiện để kiểm duyệt không làm chậm feed.",
+                    "PhoBERT fine-tune chạy ONNX trong nền tảng 5 microservice hướng sự kiện.",
                 highlights: [
-                    "Luồng bất đồng bộ: Spring Boot → Kafka → FastAPI ONNX → CQRS feed projection",
-                    "Transactional outbox, saga, Redis cache, Keycloak SSO, WebRTC & trợ lý Gemini",
+                    "Spring Boot → Kafka → FastAPI ONNX → CQRS",
+                    "Outbox, Saga, Redis cache, Keycloak & WebRTC",
                 ],
                 stats: [
                     { value: "24 ms", label: "suy luận" },
@@ -421,38 +421,38 @@ export const translations = {
                 badges: ["Spring Boot", "MySQL", "JWT"],
                 title: "Neuro Ecommerce API",
                 description:
-                    "Backend REST cho thương mại điện tử: danh mục, giỏ hàng, flash sale chống bán vượt tồn kho và thanh toán VNPay.",
+                    "API Spring Boot với khóa Redis flash-sale & thanh toán VNPay.",
             },
             coral: {
                 windowTitle: "Coral DSP",
                 statusBadge: "PulseAudio",
                 badges: ["C++", "JUCE", "PulseAudio"],
-                title: "Coral — tăng cường âm thanh cho Linux",
+                title: "Coral — tăng cường âm thanh Linux",
                 description:
-                    "Bản port sang Linux của FxSound mã nguồn mở (AGPL-3): backend passthrough PulseAudio, tinh chỉnh độ trễ thấp và đóng gói .deb.",
+                    "Bản port Linux của FxSound (AGPL-3) với PulseAudio DSP & gói .deb.",
             },
         },
 
         services: {
             eyebrow: "Năng lực",
-            title: "Nơi tôi tạo ra giá trị rõ rệt.",
+            title: "Giá trị cốt lõi.",
             items: [
                 {
                     title: "AI & NLP thực chiến",
                     description:
-                        "Fine-tune phân loại văn bản, kiểm duyệt nội dung & trợ lý LLM vận hành đúng ngưỡng độ trễ cam kết.",
+                        "Fine-tune mô hình & LLM vận hành ở độ trễ thấp.",
                     stack: ["PyTorch", "ONNX", "FastAPI"],
                 },
                 {
                     title: "Backend hướng sự kiện",
                     description:
-                        "Dịch vụ REST/WebSocket nhất quán dưới tải cao với Kafka outbox/saga, khoá Redis, SSO & circuit breaker.",
+                        "API bền tải với Kafka outbox/saga, Redis lock & SSO.",
                     stack: ["Spring Boot", "Kafka", "Redis"],
                 },
                 {
-                    title: "Sản phẩm trọn gói & Công cụ Native",
+                    title: "Sản phẩm & Công cụ Native",
                     description:
-                        "Web MVP Next.js và ứng dụng desktop Rust đa nền tảng kèm Docker & CI/CD hoàn chỉnh.",
+                        "MVP Next.js và app Rust đa nền tảng kèm Docker CI/CD.",
                     stack: ["Next.js", "Rust", "Docker"],
                 },
             ],
@@ -460,36 +460,36 @@ export const translations = {
 
         process: {
             eyebrow: "Cách làm việc",
-            title: "Quy trình rõ ràng, đầu ra kiểm chứng được.",
+            title: "Nhanh, rõ ràng, kiểm chứng được.",
             steps: [
                 {
                     tag: "Phạm vi",
-                    title: "Chốt spec bằng văn bản",
-                    description: "Trao đổi ngắn → tài liệu phạm vi, phương án kỹ thuật, các mốc bàn giao và lịch trình rõ ràng.",
+                    title: "Chốt spec trước",
+                    description: "Chốt phạm vi, kiến trúc và mốc thời gian trước khi code.",
                 },
                 {
                     tag: "Nhịp độ",
-                    title: "Demo chạy được hằng tuần",
-                    description: "Repo dùng chung và bản build chạy thật mỗi tuần để bạn nắm tiến độ liên tục.",
+                    title: "Demo hằng tuần",
+                    description: "Bản build chạy thật mỗi tuần, bám sát tiến độ.",
                 },
                 {
                     tag: "Chất lượng",
-                    title: "Đo đạc & kiểm thử kỹ",
-                    description: "Đo độ trễ thực tế, so với baseline và chạy kiểm tra tự động trước khi bàn giao.",
+                    title: "Đo đạc kỹ",
+                    description: "Đo độ trễ và kiểm thử tự động trước khi ship.",
                 },
                 {
                     tag: "Bàn giao",
-                    title: "Sẵn sàng vận hành",
-                    description: "Deploy Docker, pipeline CI/CD và tài liệu đầy đủ để đội ngũ của bạn dễ tiếp quản.",
+                    title: "Sẵn sàng chạy thật",
+                    description: "Docker, CI/CD và tài liệu để đội ngũ tiếp quản ngay.",
                 },
             ],
         },
 
         contact: {
             eyebrow: "Liên hệ",
-            title: "Cùng xây hệ thống chạy ổn định.",
+            title: "Cùng xây hệ thống bền bỉ.",
             description:
-                "Bạn đang tuyển kỹ sư cho đội ngũ, cần dựng hệ thống AI/backend hay muốn hợp tác mã nguồn mở? Gửi vài dòng ngắn gọn — tôi thường phản hồi trong một ngày làm việc.",
+                "Đang tuyển kỹ sư hoặc dựng dự án AI/backend? Nhắn ngắn gọn — phản hồi trong 1 ngày.",
             emailLabel: "Email trực tiếp",
             cvCta: "Tải CV",
             form: {
