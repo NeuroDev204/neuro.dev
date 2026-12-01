@@ -22,6 +22,7 @@ varying vec2 v_uv;
 
 uniform sampler2D u_day;
 uniform sampler2D u_night;
+uniform sampler2D u_clouds;
 uniform float u_yaw;
 uniform float u_pitch;
 uniform float u_time;
@@ -29,23 +30,23 @@ uniform float u_time;
 const float PI = 3.14159265359;
 
 void main() {
-    // Radius 0.90 keeps outer atmospheric halo strictly inside canvas bounds (zero square seam)
     vec2 p = v_uv / 0.90;
     float r2 = dot(p, p);
 
     if (r2 > 1.0) {
         float dist = sqrt(r2) - 1.0;
         float edgeAtten = smoothstep(0.995, 0.90, max(abs(v_uv.x), abs(v_uv.y)));
-        float halo = exp(-dist * 14.0) * 0.72 * edgeAtten;
-        vec3 haloCol = mix(vec3(0.12, 0.56, 0.98), vec3(0.22, 0.90, 0.85), 0.35);
-        gl_FragColor = vec4(haloCol * halo, halo);
+        float innerGlow = exp(-dist * 28.0) * 0.72;
+        float outerGlow = exp(-dist * 10.0) * 0.34;
+        vec3 haloCol = mix(vec3(0.08, 0.44, 0.96), vec3(0.28, 0.88, 0.96), clamp(innerGlow, 0.0, 1.0));
+        float alpha = clamp((innerGlow + outerGlow) * edgeAtten, 0.0, 1.0);
+        gl_FragColor = vec4(haloCol * alpha, alpha);
         return;
     }
 
     float z = sqrt(max(0.0, 1.0 - r2));
     vec3 n = vec3(p.x, p.y, z);
 
-    // Tilt Earth forward +0.646 rad so Vietnam (+16N) crowns the visible upper horizon arc
     float cp = cos(u_pitch);
     float sp = sin(u_pitch);
     vec3 pitched = vec3(
@@ -54,7 +55,7 @@ void main() {
         n.y * sp + n.z * cp
     );
 
-    float yaw = u_yaw + u_time * 0.012;
+    float yaw = u_yaw + u_time * 0.01;
     float cy = cos(yaw);
     float sy = sin(yaw);
     vec3 spun = vec3(
@@ -70,18 +71,43 @@ void main() {
     vec3 dayTex = texture2D(u_day, texUv).rgb;
     vec3 nightTex = texture2D(u_night, texUv).rgb;
 
-    // Luminous night-Earth base so coastlines stay subtle while electric cities glow warmly
-    vec3 sunDir = normalize(vec3(0.25, 0.72, 0.65));
-    float diffuse = max(dot(n, sunDir), 0.0);
-    float fresnel = pow(1.0 - max(n.z, 0.0), 2.6);
+    // Slowly drifting wispy clouds
+    vec2 cloudUv = vec2(texUv.x - u_time * 0.0012, texUv.y);
+    float cloud = texture2D(u_clouds, cloudUv).r;
 
-    vec3 subtleEarth = dayTex * (0.24 + 0.34 * diffuse);
-    vec3 cityLights = pow(max(nightTex, vec3(0.0)), vec3(0.95)) * 2.85;
-    vec3 warmGoldBoost = vec3(1.16, 0.96, 0.72) * cityLights;
-    vec3 rimAtmo = vec3(0.24, 0.76, 1.0) * fresnel * 1.1;
+    // Subtle terrain relief gradient so mountain ranges and coastlines feel sculpted
+    vec2 eps = vec2(0.0005, 0.001);
+    float hR = dot(texture2D(u_day, texUv + vec2(eps.x, 0.0)).rgb, vec3(0.3, 0.59, 0.11));
+    float hU = dot(texture2D(u_day, texUv + vec2(0.0, eps.y)).rgb, vec3(0.3, 0.59, 0.11));
+    float hC = dot(dayTex, vec3(0.3, 0.59, 0.11));
+    vec3 reliefNormal = normalize(n + vec3(hC - hR, hC - hU, 0.0) * 1.4);
 
-    vec3 color = subtleEarth + warmGoldBoost + rimAtmo;
-    float edgeFade = smoothstep(1.0, 0.955, sqrt(r2));
+    vec3 sunDir = normalize(vec3(0.28, 0.68, 0.68));
+    float diffuse = max(dot(reliefNormal, sunDir), 0.0);
+
+    // Subtle specular glint over deep water
+    float waterMask = smoothstep(0.02, 0.16, dayTex.b - dayTex.r);
+    vec3 halfVec = normalize(sunDir + vec3(0.0, 0.0, 1.0));
+    float glint = pow(max(dot(n, halfVec), 0.0), 42.0) * 0.18 * waterMask;
+
+    // Base twilight earth + translucent starlit clouds
+    vec3 landSea = dayTex * (0.18 + 0.30 * diffuse) + vec3(glint);
+    vec3 cloudLayer = vec3(0.68, 0.80, 0.96) * cloud * (0.14 + 0.24 * diffuse);
+
+    // Crisp HDR tone-mapped city lights glowing through partial cloud breaks
+    float nightLuma = dot(nightTex, vec3(0.3, 0.59, 0.11));
+    float cleanMask = smoothstep(0.04, 0.22, nightLuma);
+    vec3 sharpCities = pow(max(nightTex, vec3(0.0)), vec3(1.12)) * 2.55 * cleanMask;
+    vec3 cityTint = mix(vec3(1.0, 0.62, 0.22), vec3(1.0, 0.95, 0.82), clamp(nightLuma * 1.3, 0.0, 1.0));
+    vec3 illuminatedCities = sharpCities * cityTint * (1.0 - cloud * 0.45);
+
+    // Twin Rayleigh limb scattering (cobalt upper edge + bright cyan orbital line)
+    float fresnel = 1.0 - max(n.z, 0.0);
+    vec3 atmoRim = vec3(0.14, 0.52, 0.98) * pow(fresnel, 2.2) * 0.72
+                 + vec3(0.45, 0.92, 1.0) * pow(fresnel, 4.6) * 0.95;
+
+    vec3 color = landSea + cloudLayer + illuminatedCities + atmoRim;
+    float edgeFade = smoothstep(1.0, 0.972, sqrt(r2));
 
     gl_FragColor = vec4(color, edgeFade);
 }
@@ -107,6 +133,8 @@ function loadTexture(
     gl: WebGLRenderingContext,
     url: string,
     unit: number,
+    maxAniso: number,
+    anisoExt: EXT_texture_filter_anisotropic | null,
 ): WebGLTexture | null {
     const tex = gl.createTexture();
     if (!tex) return null;
@@ -121,7 +149,7 @@ function loadTexture(
         0,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        new Uint8Array([6, 12, 30, 255]),
+        new Uint8Array([5, 10, 26, 255]),
     );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -148,13 +176,21 @@ function loadTexture(
             gl.TEXTURE_MIN_FILTER,
             gl.LINEAR_MIPMAP_LINEAR,
         );
+        if (anisoExt && maxAniso > 1) {
+            gl.texParameterf(
+                gl.TEXTURE_2D,
+                anisoExt.TEXTURE_MAX_ANISOTROPY_EXT,
+                Math.min(8, maxAniso),
+            );
+        }
     };
     return tex;
 }
 
 /**
- * Illuminated NASA Earth horizon showing night city lights glowing brightly
- * across Vietnam (106.5E, 16N) along the lower horizon curve.
+ * Supersampled 4K NASA Solar System Scope Earth sphere with wispy clouds,
+ * anisotropic horizon filtering, terrain relief, and sharp electric city lights
+ * centered over Vietnam (106.5E, 16N).
  */
 export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -192,17 +228,31 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
         const posLoc = gl.getAttribLocation(program, "a_pos");
         const dayLoc = gl.getUniformLocation(program, "u_day");
         const nightLoc = gl.getUniformLocation(program, "u_night");
+        const cloudsLoc = gl.getUniformLocation(program, "u_clouds");
         const yawLoc = gl.getUniformLocation(program, "u_yaw");
         const pitchLoc = gl.getUniformLocation(program, "u_pitch");
         const timeLoc = gl.getUniformLocation(program, "u_time");
 
-        loadTexture(gl, "/textures/earth-day.jpg", 0);
-        loadTexture(gl, "/textures/earth-night.jpg", 1);
+        const anisoExt =
+            gl.getExtension("EXT_texture_filter_anisotropic") ??
+            gl.getExtension("WEBKIT_EXT_TEXTURE_FILTER_ANISOTROPY");
+        const maxAniso = anisoExt
+            ? (gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number)
+            : 1;
+
+        loadTexture(gl, "/textures/earth-day.webp", 0, maxAniso, anisoExt);
+        loadTexture(gl, "/textures/earth-night.webp", 1, maxAniso, anisoExt);
+        loadTexture(gl, "/textures/earth-clouds.webp", 2, maxAniso, anisoExt);
+
+        const maxRb = Math.min(
+            2800,
+            (gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number) || 2048,
+        );
 
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             const rect = canvas.getBoundingClientRect();
-            const size = Math.max(256, Math.min(2048, Math.round(rect.width * dpr)));
+            const size = Math.max(256, Math.min(maxRb, Math.round(rect.width * dpr)));
             if (canvas.width !== size || canvas.height !== size) {
                 canvas.width = size;
                 canvas.height = size;
@@ -215,7 +265,6 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        // 106.5E centered; 0.68 rad (~39 deg) elevates +16N right into the visible ~25vh horizon crown
         const VIETNAM_LON_RAD = (106.5 * Math.PI) / 180;
         const PITCH_HORIZON_RAD = 0.68;
 
@@ -241,6 +290,7 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
 
             gl.uniform1i(dayLoc, 0);
             gl.uniform1i(nightLoc, 1);
+            gl.uniform1i(cloudsLoc, 2);
             gl.uniform1f(yawLoc, VIETNAM_LON_RAD + smoothScroll * 1.45);
             gl.uniform1f(pitchLoc, PITCH_HORIZON_RAD);
             gl.uniform1f(timeLoc, elapsed);
