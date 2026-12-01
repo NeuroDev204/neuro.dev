@@ -9,7 +9,7 @@ interface GalaxyBackdropProps {
 
 /**
  * Quiet deep-space backdrop overhead paired with an illuminated NASA night-Earth
- * horizon curving cleanly along only the bottom strip of the viewport.
+ * horizon tucked along the bottom edge, lifting smoothly above the Footer when scrolled to the end.
  */
 export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
     const smoothProgress = useSpring(scrollProgress, {
@@ -29,6 +29,7 @@ export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
         [0.14, 0.65, 0.22, 0.18],
     );
     const starsY = useTransform(smoothProgress, [0, 1], [0, -56]);
+    const earthLiftY = useTransform(smoothProgress, [0.85, 1], [0, -96]);
 
     return (
         <div
@@ -66,10 +67,13 @@ export function GalaxyBackdrop({ scrollProgress }: GalaxyBackdropProps) {
                 className="galaxy-stars absolute -inset-24 opacity-80 will-change-transform"
             />
 
-            {/* Illuminated night-Earth horizon curve anchored by viewport height (always ~25vh visible) */}
-            <div className="absolute -bottom-[174vh] left-1/2 h-[210vh] w-[210vh] -translate-x-1/2">
+            {/* Illuminated night-Earth horizon curve anchored by vh and lifted cleanly above Footer */}
+            <motion.div
+                style={{ y: earthLiftY }}
+                className="absolute -bottom-[174vh] left-1/2 h-[210vh] w-[210vh] -translate-x-1/2 will-change-transform"
+            >
                 <EarthGlobe scrollProgress={smoothProgress} />
-            </div>
+            </motion.div>
         </div>
     );
 }

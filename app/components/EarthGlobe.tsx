@@ -265,7 +265,8 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        const VIETNAM_LON_RAD = (106.5 * Math.PI) / 180;
+        // Start slightly east so Vietnam + East Asia golden lights stay richly framed across all scroll beats
+        const BASE_LON_RAD = (96.0 * Math.PI) / 180;
         const PITCH_HORIZON_RAD = 0.68;
 
         let smoothScroll = scrollProgress.get();
@@ -291,7 +292,7 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             gl.uniform1i(dayLoc, 0);
             gl.uniform1i(nightLoc, 1);
             gl.uniform1i(cloudsLoc, 2);
-            gl.uniform1f(yawLoc, VIETNAM_LON_RAD + smoothScroll * 1.45);
+            gl.uniform1f(yawLoc, BASE_LON_RAD + smoothScroll * 0.48);
             gl.uniform1f(pitchLoc, PITCH_HORIZON_RAD);
             gl.uniform1f(timeLoc, elapsed);
 

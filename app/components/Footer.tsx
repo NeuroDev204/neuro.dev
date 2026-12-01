@@ -6,7 +6,7 @@ export function Footer() {
     const { t } = useLanguage();
 
     return (
-        <footer className="border-t border-white/10 bg-[#040714]/70 py-10 text-slate-300 backdrop-blur-md">
+        <footer className="relative z-20 border-t border-white/12 bg-[#040714] py-8 text-slate-300">
             <div className="wrap flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm font-semibold text-white">
