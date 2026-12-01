@@ -78,20 +78,27 @@ function PlanetaryBeat({
           ? [0, 0, 1, 1]
           : [0, 0, 1, 1, 1, 0, 0];
 
-    const rotateRange = isFirst
-        ? [0, 0, -14, -14]
+    const yRange = isFirst
+        ? ["0vh", "0vh", "5vh", "5vh"]
         : isLast
-          ? [14, 14, 0, 0]
-          : [14, 14, 0, 0, 0, -14, -14];
+          ? ["-4vh", "-4vh", "0vh", "0vh"]
+          : ["-4vh", "-4vh", "0vh", "0vh", "0vh", "5vh", "5vh"];
+
+    const rotateXRange = isFirst
+        ? [0, 0, -9, -9]
+        : isLast
+          ? [7, 7, 0, 0]
+          : [7, 7, 0, 0, 0, -9, -9];
 
     const scaleRange = isFirst
         ? [1, 1, 0.94, 0.94]
         : isLast
-          ? [0.94, 0.94, 1, 1]
-          : [0.94, 0.94, 1, 1, 1, 0.94, 0.94];
+          ? [0.95, 0.95, 1, 1]
+          : [0.95, 0.95, 1, 1, 1, 0.94, 0.94];
 
     const opacity = useTransform(smoothProgress, inputRange, opacityRange);
-    const rotate = useTransform(smoothProgress, inputRange, rotateRange);
+    const y = useTransform(smoothProgress, inputRange, yRange);
+    const rotateX = useTransform(smoothProgress, inputRange, rotateXRange);
     const scale = useTransform(smoothProgress, inputRange, scaleRange);
     const isActive = activeBeat === index;
 
@@ -101,9 +108,10 @@ function PlanetaryBeat({
             data-beat-active={isActive ? "true" : "false"}
             style={{
                 opacity,
-                rotate,
+                y,
+                rotateX,
                 scale,
-                transformOrigin: "50% 220vh",
+                transformOrigin: "50% 60%",
             }}
             onFocusCapture={() => {
                 if (!isActive) {
@@ -114,7 +122,7 @@ function PlanetaryBeat({
                 isActive ? "pointer-events-auto z-20" : "pointer-events-none z-10"
             }`}
         >
-            <div className="wrap w-full pt-14 pb-12">{children}</div>
+            <div className="wrap w-full pt-12 pb-24 xl:pb-28">{children}</div>
         </motion.div>
     );
 }
@@ -307,7 +315,13 @@ export function ScrollDrumStage({
             className="relative"
             style={{ height: "440vh" }}
         >
-            <div className="sticky top-0 h-dvh w-full overflow-hidden">
+            <div
+                className="sticky top-0 h-dvh w-full overflow-hidden"
+                style={{
+                    perspective: "1500px",
+                    perspectiveOrigin: "50% 50%",
+                }}
+            >
                 {beats.map((beat, index) => (
                     <PlanetaryBeat
                         key={beat.id}

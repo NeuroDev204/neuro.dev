@@ -43,7 +43,7 @@ export function BlurBeat({ isActive = true }: BlurBeatProps) {
                         </span>
                     </div>
 
-                    <div className="aspect-video w-full max-h-[250px] overflow-hidden bg-surface-2 xl:max-h-[340px]">
+                    <div className="aspect-video w-full max-h-[210px] overflow-hidden bg-surface-2 xl:max-h-[290px]">
                         <BlurVideo
                             sources={BLUR_DEMO_SOURCES}
                             poster="/blur-demo-poster.webp"

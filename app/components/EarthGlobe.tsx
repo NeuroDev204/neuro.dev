@@ -29,14 +29,15 @@ uniform float u_time;
 const float PI = 3.14159265359;
 
 void main() {
-    vec2 p = v_uv;
+    // Radius 0.88 keeps outer atmospheric halo strictly inside canvas bounds (zero square seam)
+    vec2 p = v_uv / 0.88;
     float r2 = dot(p, p);
 
-    // Outer atmospheric halo beyond sphere radius 1.0
     if (r2 > 1.0) {
         float dist = sqrt(r2) - 1.0;
-        float halo = exp(-dist * 16.0) * 0.42;
-        vec3 haloCol = mix(vec3(0.08, 0.42, 0.85), vec3(0.18, 0.82, 0.76), 0.35);
+        float edgeAtten = smoothstep(0.99, 0.88, max(abs(v_uv.x), abs(v_uv.y)));
+        float halo = exp(-dist * 15.0) * 0.65 * edgeAtten;
+        vec3 haloCol = mix(vec3(0.10, 0.52, 0.96), vec3(0.20, 0.88, 0.84), 0.35);
         gl_FragColor = vec4(haloCol * halo, halo);
         return;
     }
@@ -44,7 +45,7 @@ void main() {
     float z = sqrt(max(0.0, 1.0 - r2));
     vec3 n = vec3(p.x, p.y, z);
 
-    // Tilt Earth forward so northern latitudes (Vietnam +16N) sit gracefully near top crown
+    // Tilt Earth forward +0.646 rad so Vietnam (+16N) crowns the visible upper horizon arc
     float cp = cos(u_pitch);
     float sp = sin(u_pitch);
     vec3 pitched = vec3(
@@ -53,8 +54,7 @@ void main() {
         n.y * sp + n.z * cp
     );
 
-    // Spin Earth on polar axis around initial Vietnam center longitude (106.5E)
-    float yaw = u_yaw + u_time * 0.015;
+    float yaw = u_yaw + u_time * 0.012;
     float cy = cos(yaw);
     float sy = sin(yaw);
     vec3 spun = vec3(
@@ -70,23 +70,17 @@ void main() {
     vec3 dayTex = texture2D(u_day, texUv).rgb;
     vec3 nightTex = texture2D(u_night, texUv).rgb;
 
-    // Warm sunlight from upper-front-right keeping Vietnam/East Asia crisp
-    vec3 sunDir = normalize(vec3(0.32, 0.55, 0.77));
-    float ndl = dot(n, sunDir);
-    float dayMix = smoothstep(-0.14, 0.28, ndl);
-    float diffuse = max(ndl, 0.0);
+    // Luminous night-Earth base so coastlines stay subtle while electric cities glow warmly
+    vec3 sunDir = normalize(vec3(0.25, 0.72, 0.65));
+    float diffuse = max(dot(n, sunDir), 0.0);
+    float fresnel = pow(1.0 - max(n.z, 0.0), 2.6);
 
-    // Subtle specular ocean glint & Fresnel atmospheric rim
-    vec3 halfVec = normalize(sunDir + vec3(0.0, 0.0, 1.0));
-    float spec = pow(max(dot(n, halfVec), 0.0), 28.0) * 0.12 * dayMix;
-    float fresnel = pow(1.0 - max(n.z, 0.0), 2.8);
+    vec3 subtleEarth = dayTex * (0.18 + 0.32 * diffuse);
+    vec3 cityLights = pow(max(nightTex, vec3(0.0)), vec3(0.92)) * 2.35;
+    vec3 warmGoldBoost = vec3(1.15, 0.96, 0.72) * cityLights;
+    vec3 rimAtmo = vec3(0.22, 0.72, 1.0) * fresnel * 0.95;
 
-    vec3 litDay = dayTex * (0.24 + 0.88 * diffuse) + vec3(spec);
-    vec3 litNight = nightTex * 1.15 * (1.0 - dayMix * 0.9);
-    vec3 atmo = vec3(0.18, 0.65, 0.95) * fresnel * (0.35 + 0.65 * dayMix);
-
-    // Soften contrast slightly so foreground typography remains crisp
-    vec3 color = (litDay + litNight) * 0.86 + atmo;
+    vec3 color = subtleEarth + warmGoldBoost + rimAtmo;
     float edgeFade = smoothstep(1.0, 0.985, sqrt(r2));
 
     gl_FragColor = vec4(color, edgeFade);
@@ -127,7 +121,7 @@ function loadTexture(
         0,
         gl.RGBA,
         gl.UNSIGNED_BYTE,
-        new Uint8Array([8, 18, 42, 255]),
+        new Uint8Array([6, 12, 30, 255]),
     );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -153,8 +147,8 @@ function loadTexture(
 }
 
 /**
- * Pure WebGL raycasted NASA Solar System Scope Earth sphere.
- * Oriented so Vietnam (106.5E, 16N) sits cleanly near the upper sunlit crown.
+ * Illuminated NASA Earth horizon showing night city lights glowing brightly
+ * across Vietnam (106.5E, 16N) along the lower horizon curve.
  */
 export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -215,9 +209,9 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        // 106.5 deg E in radians puts Vietnam centered horizontally; +0.34 rad pitches Vietnam upward
+        // 106.5E centered; 0.646 rad (~37 deg) elevates +16N right into the visible horizon dome
         const VIETNAM_LON_RAD = (106.5 * Math.PI) / 180;
-        const PITCH_UP_RAD = 0.34;
+        const PITCH_HORIZON_RAD = 0.646;
 
         let smoothScroll = scrollProgress.get();
         let rafId = 0;
@@ -241,8 +235,8 @@ export function EarthGlobe({ scrollProgress }: EarthGlobeProps) {
 
             gl.uniform1i(dayLoc, 0);
             gl.uniform1i(nightLoc, 1);
-            gl.uniform1f(yawLoc, VIETNAM_LON_RAD + smoothScroll * 2.1);
-            gl.uniform1f(pitchLoc, PITCH_UP_RAD);
+            gl.uniform1f(yawLoc, VIETNAM_LON_RAD + smoothScroll * 1.45);
+            gl.uniform1f(pitchLoc, PITCH_HORIZON_RAD);
             gl.uniform1f(timeLoc, elapsed);
 
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
