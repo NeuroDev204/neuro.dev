@@ -31,7 +31,7 @@ interface ScrollDrumStageProps {
     onRegisterJump: (jumpFn: (index: number) => void) => void;
 }
 
-interface DrumFaceProps {
+interface PlanetaryBeatProps {
     index: number;
     total: number;
     activeBeat: number;
@@ -41,17 +41,19 @@ interface DrumFaceProps {
 }
 
 /**
- * Fluid 3D barrel/drum face with smooth continuous S-curve keyframes
- * (no abrupt stop-start corners) so scrolling feels like spinning a weighted cylinder.
+ * Orbital beat orbiting a distant planetary pivot 220vh below the viewport:
+ * incoming beats sweep smoothly up from the right horizon (+11deg -> 0deg),
+ * hold crisp upright at center, and sweep gently down over the left horizon (-11deg)
+ * like continents turning beneath an observer in orbit.
  */
-function DrumFace({
+function PlanetaryBeat({
     index,
     total,
     activeBeat,
     smoothProgress,
     onFocusJump,
     children,
-}: DrumFaceProps) {
+}: PlanetaryBeatProps) {
     const step = 1 / (total - 1);
     const c = index * step;
     const isFirst = index === 0;
@@ -74,42 +76,25 @@ function DrumFace({
             ];
 
     const opacityRange = isFirst
-        ? [1, 0.92, 0.45, 0, 0]
+        ? [1, 0.92, 0.44, 0, 0]
         : isLast
-          ? [0, 0, 0.45, 0.92, 1]
-          : [0, 0, 0.45, 0.92, 1, 0.92, 0.45, 0, 0];
+          ? [0, 0, 0.44, 0.92, 1]
+          : [0, 0, 0.44, 0.92, 1, 0.92, 0.44, 0, 0];
 
-    const yRange = isFirst
-        ? ["0vh", "1vh", "3.5vh", "6vh", "6vh"]
+    const rotateRange = isFirst
+        ? [0, -2, -6.5, -11, -11]
         : isLast
-          ? ["-4vh", "-4vh", "-2.5vh", "-0.8vh", "0vh"]
-          : [
-                "-4vh",
-                "-4vh",
-                "-2.5vh",
-                "-0.8vh",
-                "0vh",
-                "1vh",
-                "3.5vh",
-                "6vh",
-                "6vh",
-            ];
-
-    const rotateXRange = isFirst
-        ? [0, -2, -6.5, -10, -10]
-        : isLast
-          ? [8, 8, 5, 1.5, 0]
-          : [8, 8, 5, 1.5, 0, -2, -6.5, -10, -10];
+          ? [11, 11, 6.5, 2, 0]
+          : [11, 11, 6.5, 2, 0, -2, -6.5, -11, -11];
 
     const scaleRange = isFirst
-        ? [1, 0.992, 0.968, 0.935, 0.935]
+        ? [1, 0.992, 0.96, 0.92, 0.92]
         : isLast
-          ? [0.955, 0.955, 0.975, 0.994, 1]
-          : [0.955, 0.955, 0.975, 0.994, 1, 0.992, 0.968, 0.935, 0.935];
+          ? [0.92, 0.92, 0.96, 0.992, 1]
+          : [0.92, 0.92, 0.96, 0.992, 1, 0.992, 0.96, 0.92, 0.92];
 
     const opacity = useTransform(smoothProgress, inputRange, opacityRange);
-    const y = useTransform(smoothProgress, inputRange, yRange);
-    const rotateX = useTransform(smoothProgress, inputRange, rotateXRange);
+    const rotate = useTransform(smoothProgress, inputRange, rotateRange);
     const scale = useTransform(smoothProgress, inputRange, scaleRange);
     const isActive = activeBeat === index;
 
@@ -119,10 +104,9 @@ function DrumFace({
             data-beat-active={isActive ? "true" : "false"}
             style={{
                 opacity,
-                y,
-                rotateX,
+                rotate,
                 scale,
-                transformOrigin: "50% 62%",
+                transformOrigin: "50% 220vh",
             }}
             onFocusCapture={() => {
                 if (!isActive) {
@@ -168,7 +152,7 @@ export function ScrollDrumStage({
         };
     }, []);
 
-    const isDrumActive = viewportEligible && !prefersReducedMotion;
+    const isOrbitActive = viewportEligible && !prefersReducedMotion;
 
     const { scrollYProgress: runwayProgress } = useScroll({
         target: runwayRef,
@@ -176,18 +160,17 @@ export function ScrollDrumStage({
     });
     const { scrollYProgress: pageProgress } = useScroll();
 
-    // Extra-silky low-stiffness spring for effortless flip-down & fade scroll
-    const smoothDrumProgress = useSpring(runwayProgress, {
-        stiffness: 52,
+    const smoothOrbitProgress = useSpring(runwayProgress, {
+        stiffness: 56,
         damping: 20,
         mass: 0.55,
         restDelta: 0.0004,
     });
 
-    const dialAngle = useTransform(smoothDrumProgress, [0, 1], [0, -180]);
+    const globeAngle = useTransform(smoothOrbitProgress, [0, 1], [0, -180]);
 
     useMotionValueEvent(runwayProgress, "change", (latest) => {
-        if (!isDrumActive) return;
+        if (!isOrbitActive) return;
         scrollProgress.set(latest);
         const nextBeat = Math.min(
             beats.length - 1,
@@ -201,12 +184,12 @@ export function ScrollDrumStage({
     });
 
     useMotionValueEvent(pageProgress, "change", (latest) => {
-        if (isDrumActive) return;
+        if (isOrbitActive) return;
         scrollProgress.set(latest);
     });
 
     useEffect(() => {
-        if (isDrumActive) return;
+        if (isOrbitActive) return;
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -231,13 +214,13 @@ export function ScrollDrumStage({
             if (el) observer.observe(el);
         });
         return () => observer.disconnect();
-    }, [beats, isDrumActive, onActiveBeatChange]);
+    }, [beats, isOrbitActive, onActiveBeatChange]);
 
     const jumpToBeat = useCallback(
         (index: number, instant = false) => {
             const clamped = Math.max(0, Math.min(beats.length - 1, index));
 
-            if (isDrumActive && runwayRef.current) {
+            if (isOrbitActive && runwayRef.current) {
                 const runwayEl = runwayRef.current;
                 const runwayTop =
                     runwayEl.getBoundingClientRect().top + window.scrollY;
@@ -271,7 +254,7 @@ export function ScrollDrumStage({
                 onActiveBeatChange(clamped);
             }
         },
-        [beats, isDrumActive, onActiveBeatChange, prefersReducedMotion],
+        [beats, isOrbitActive, onActiveBeatChange, prefersReducedMotion],
     );
 
     const handleFocusJump = useCallback(
@@ -287,7 +270,7 @@ export function ScrollDrumStage({
         onRegisterJump((index: number) => jumpToBeat(index, false));
     }, [jumpToBeat, onRegisterJump]);
 
-    if (!isDrumActive) {
+    if (!isOrbitActive) {
         return (
             <div ref={runwayRef} className="relative">
                 {beats.map((beat, idx) => (
@@ -327,33 +310,27 @@ export function ScrollDrumStage({
             className="relative"
             style={{ height: "440vh" }}
         >
-            <div
-                className="sticky top-0 h-dvh w-full overflow-hidden"
-                style={{
-                    perspective: "1600px",
-                    perspectiveOrigin: "50% 50%",
-                }}
-            >
+            <div className="sticky top-0 h-dvh w-full overflow-hidden">
                 {beats.map((beat, index) => (
-                    <DrumFace
+                    <PlanetaryBeat
                         key={beat.id}
                         index={index}
                         total={beats.length}
                         activeBeat={activeBeat}
-                        smoothProgress={smoothDrumProgress}
+                        smoothProgress={smoothOrbitProgress}
                         onFocusJump={handleFocusJump}
                     >
                         {beat.render(activeBeat === index)}
-                    </DrumFace>
+                    </PlanetaryBeat>
                 ))}
 
                 <div
-                    aria-label="Rotary progress"
+                    aria-label="Orbital progress"
                     className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center"
                 >
                     <div className="pointer-events-auto inline-flex items-center gap-3 rounded-lg border border-line bg-[#060a1c]/90 px-3.5 py-1.5">
                         <motion.svg
-                            style={{ rotate: dialAngle }}
+                            style={{ rotate: globeAngle }}
                             viewBox="0 0 24 24"
                             className="h-4 w-4 text-accent will-change-transform"
                             fill="none"
@@ -364,14 +341,22 @@ export function ScrollDrumStage({
                                 cy="12"
                                 r="9"
                                 stroke="currentColor"
-                                strokeOpacity="0.35"
-                                strokeWidth="1.5"
+                                strokeOpacity="0.45"
+                                strokeWidth="1.4"
+                            />
+                            <ellipse
+                                cx="12"
+                                cy="12"
+                                rx="4.5"
+                                ry="9"
+                                stroke="currentColor"
+                                strokeWidth="1.3"
                             />
                             <path
-                                d="M12 3a9 9 0 0 1 9 9"
+                                d="M3.5 12h17"
                                 stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
+                                strokeOpacity="0.55"
+                                strokeWidth="1.2"
                             />
                         </motion.svg>
 
