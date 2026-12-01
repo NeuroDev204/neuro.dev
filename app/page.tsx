@@ -105,7 +105,6 @@ export default function Home() {
             <GalaxyBackdrop scrollProgress={scrollProgress} />
             <Navigation
                 activeBeat={activeBeat}
-                scrollProgress={scrollProgress}
                 onSelectBeat={handleSelectBeat}
             />
             <main className="relative z-10">

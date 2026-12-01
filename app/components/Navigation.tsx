@@ -1,18 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-import { AnimatePresence, motion, type MotionValue } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLanguage } from "../i18n";
 
 interface NavigationProps {
     activeBeat: number;
-    scrollProgress: MotionValue<number>;
     onSelectBeat: (index: number) => void;
 }
 
 export function Navigation({
     activeBeat,
-    scrollProgress,
     onSelectBeat,
 }: NavigationProps) {
     const { t, language, setLanguage } = useLanguage();
@@ -34,7 +33,16 @@ export function Navigation({
                     onClick={() => handleBeatClick(0)}
                     className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium tracking-tight text-white"
                 >
-                    <span className="relative h-2 w-2 rounded-full bg-teal-400 ping-dot" />
+                    <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/20 bg-[#0b1830]">
+                        <Image
+                            src="/favicon.png"
+                            alt=""
+                            width={24}
+                            height={24}
+                            className="h-full w-full scale-[1.45] object-cover"
+                        />
+                    </span>
+                    <span className="relative h-1.5 w-1.5 rounded-full bg-teal-400 ping-dot" />
                     <span>neuro.dev</span>
                 </button>
 
@@ -180,12 +188,6 @@ export function Navigation({
                         </svg>
                     </button>
                 </div>
-
-                <motion.div
-                    aria-hidden="true"
-                    style={{ scaleX: scrollProgress }}
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-teal-300"
-                />
             </nav>
 
             <AnimatePresence>
