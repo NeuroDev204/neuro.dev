@@ -172,8 +172,6 @@ export function ScrollDrumStage({
         restDelta: 0.0004,
     });
 
-    const globeAngle = useTransform(smoothOrbitProgress, [0, 1], [0, -180]);
-
     useMotionValueEvent(runwayProgress, "change", (latest) => {
         if (!isOrbitActive) return;
         scrollProgress.set(latest);
@@ -336,106 +334,43 @@ export function ScrollDrumStage({
                 ))}
 
                 {activeBeat < beats.length - 1 && (
-                    <div className="pointer-events-none absolute inset-x-0 bottom-[14vh] z-30 flex justify-center">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-[10vh] z-30 flex justify-center">
                         <button
                             type="button"
                             onClick={() => jumpToBeat(activeBeat + 1, false)}
-                            aria-label="Scroll down"
-                            className="pointer-events-auto group flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(4,7,20,0.78)_0%,rgba(4,7,20,0.35)_52%,transparent_75%)] text-white/90 transition-colors hover:text-teal-300"
+                            aria-label={`Scroll down to ${labels[activeBeat + 1] ?? "next section"}`}
+                            className="pointer-events-auto group flex flex-col items-center gap-1 text-white/45 transition-colors duration-300 hover:text-white/80"
                         >
                             <motion.svg
                                 animate={
                                     prefersReducedMotion
                                         ? undefined
-                                        : { y: [0, 8, 0] }
+                                        : { y: [0, 5, 0] }
                                 }
                                 transition={{
-                                    duration: 1.6,
+                                    duration: 2.0,
                                     repeat: Infinity,
                                     ease: "easeInOut",
                                 }}
-                                viewBox="0 0 40 40"
+                                viewBox="0 0 32 32"
                                 fill="none"
                                 stroke="currentColor"
-                                strokeWidth="2.6"
-                                className="h-10 w-10 drop-shadow-[0_2px_10px_rgba(4,7,20,0.95)]"
+                                strokeWidth="1.6"
+                                className="h-8 w-8 drop-shadow-[0_1px_4px_rgba(4,7,20,0.65)]"
                                 aria-hidden="true"
                             >
                                 <path
-                                    d="M20 7v24m0 0-9-9m9 9 9-9"
+                                    d="M16 5v20m0 0-7-7m7 7 7-7"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
                                 />
                             </motion.svg>
+                            <span className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase drop-shadow-[0_1px_4px_rgba(4,7,20,0.75)]">
+                                {labels[activeBeat + 1]}
+                            </span>
                         </button>
                     </div>
                 )}
-
-                <div
-                    aria-label="Orbital progress"
-                    className="pointer-events-none absolute inset-x-0 bottom-[78px] z-30 flex justify-center"
-                >
-                    <div className="pointer-events-auto inline-flex items-center gap-3 rounded-lg border border-line bg-[#060a1c]/90 px-3.5 py-1.5">
-                        <motion.svg
-                            style={{ rotate: globeAngle }}
-                            viewBox="0 0 24 24"
-                            className="h-4 w-4 text-accent will-change-transform"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-                            <circle
-                                cx="12"
-                                cy="12"
-                                r="9"
-                                stroke="currentColor"
-                                strokeOpacity="0.45"
-                                strokeWidth="1.4"
-                            />
-                            <ellipse
-                                cx="12"
-                                cy="12"
-                                rx="4.5"
-                                ry="9"
-                                stroke="currentColor"
-                                strokeWidth="1.3"
-                            />
-                            <path
-                                d="M3.5 12h17"
-                                stroke="currentColor"
-                                strokeOpacity="0.55"
-                                strokeWidth="1.2"
-                            />
-                        </motion.svg>
-
-                        <div className="flex items-center gap-1.5">
-                            {beats.map((beat, index) => {
-                                const isActive = activeBeat === index;
-                                return (
-                                    <button
-                                        key={beat.id}
-                                        type="button"
-                                        onClick={() => jumpToBeat(index, false)}
-                                        aria-label={labels[index] ?? beat.id}
-                                        title={labels[index] ?? beat.id}
-                                        className="group p-1"
-                                    >
-                                        <span
-                                            className={`block h-1.5 rounded-xs transition-all duration-300 ${
-                                                isActive
-                                                    ? "w-5 bg-accent"
-                                                    : "w-1.5 bg-white/25 group-hover:bg-white/55"
-                                            }`}
-                                        />
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <span className="font-mono text-[11px] font-medium text-fg-2">
-                            {labels[activeBeat]}
-                        </span>
-                    </div>
-                </div>
             </div>
         </div>
     );
