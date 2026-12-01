@@ -7,26 +7,11 @@ export function Footer() {
 
     return (
         <footer className="relative z-30 border-t border-white/12 bg-[#040714]/96 py-6 text-slate-300 backdrop-blur-md lg:fixed lg:inset-x-0 lg:bottom-0 lg:py-3.5">
-            <div className="wrap flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                        <span className="h-2 w-2 rounded-full bg-teal-400" />
-                        <span>
-                            neuro.dev · © {new Date().getFullYear()} Pham Van Sy
-                            (neuro)
-                        </span>
-                    </div>
-                    <p className="font-mono text-xs text-slate-400">
-                        Ho Chi Minh City · Next.js · Rust · Kafka · PhoBERT ONNX ·{" "}
-                        <a
-                            href="https://www.solarsystemscope.com/textures/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-white/20 hover:text-teal-300"
-                        >
-                            Earth: NASA / Solar System Scope (CC BY 4.0)
-                        </a>
-                    </p>
+            <div className="wrap flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                    <span>
+                        neuro.dev · © {new Date().getFullYear()} Pham Van Sy (neuro)
+                    </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-300">

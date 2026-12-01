@@ -42,7 +42,6 @@ export function Navigation({
                             className="h-full w-full scale-[1.45] object-cover"
                         />
                     </span>
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-teal-400 ping-dot" />
                     <span>neuro.dev</span>
                 </button>
 

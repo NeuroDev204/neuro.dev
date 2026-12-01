@@ -55,7 +55,7 @@ void main() {
         n.y * sp + n.z * cp
     );
 
-    float yaw = u_yaw + u_time * 0.01;
+    float yaw = u_yaw + sin(u_time * 0.06) * 0.10;
     float cy = cos(yaw);
     float sy = sin(yaw);
     vec3 spun = vec3(
