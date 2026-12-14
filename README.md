@@ -62,3 +62,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 ## 📄 License
 
 MIT License - feel free to use this template for your own portfolio!
+
+## Layout
+
+- `web/`: the Next.js portfolio (deployed on Vercel with Root Directory = `web`).
+- `api/`: Go backend, see [api/README.md](api/README.md).
+- `make dev` starts both; `make test` runs the Go tests.
