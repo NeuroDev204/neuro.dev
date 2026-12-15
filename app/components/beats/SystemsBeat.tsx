@@ -170,7 +170,7 @@ export function SystemsBeat() {
                         <div className="studio-win px-4 py-4">
                             <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-muted">
                                 <span>9-Band Parametric Equalizer</span>
-                                <span className="text-accent">48 kHz · &lt; 6 ms</span>
+                                <span className="text-accent">48 kHz · float32</span>
                             </div>
                             <div
                                 aria-hidden="true"

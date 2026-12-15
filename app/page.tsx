@@ -38,6 +38,11 @@ const SystemsBeat = dynamic(
     { loading: () => <BeatLoader /> },
 );
 
+const ClientBeat = dynamic(
+    () => import("./components/beats/ClientBeat").then((m) => m.ClientBeat),
+    { loading: () => <BeatLoader /> },
+);
+
 const CapabilitiesBeat = dynamic(
     () =>
         import("./components/beats/CapabilitiesBeat").then(
@@ -72,7 +77,7 @@ export default function Home() {
                 render: () => (
                     <HeroBeat
                         onExploreWork={() => jumpFnRef.current(1)}
-                        onStartProject={() => jumpFnRef.current(5)}
+                        onStartProject={() => jumpFnRef.current(6)}
                     />
                 ),
             },
@@ -87,6 +92,10 @@ export default function Home() {
             {
                 id: "systems",
                 render: () => <SystemsBeat />,
+            },
+            {
+                id: "client",
+                render: () => <ClientBeat />,
             },
             {
                 id: "capabilities",

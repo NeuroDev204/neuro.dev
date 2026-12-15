@@ -62,3 +62,4 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 ## 📄 License
 
 MIT License - feel free to use this template for your own portfolio!
+

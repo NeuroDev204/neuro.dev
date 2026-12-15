@@ -12,7 +12,7 @@ export const translations = {
             closeMenu: "Close menu",
             language: "Language",
             primary: "Primary",
-            beats: ["Intro", "Morphix", "Blur", "Systems", "Capabilities", "Contact"],
+            beats: ["Intro", "Morphix", "Blur", "Systems", "Freelance", "Capabilities", "Contact"],
         },
 
         hero: {
@@ -166,11 +166,32 @@ export const translations = {
             },
             coral: {
                 windowTitle: "Coral DSP",
-                statusBadge: "PulseAudio",
-                badges: ["C++", "JUCE", "PulseAudio"],
-                title: "Coral — Linux audio enhancer",
+                statusBadge: "~35–42 ms",
+                badges: ["C++", "JUCE", "PipeWire · PulseAudio", "AGPL-3"],
+                title: "Coral — Linux system-wide audio enhancer",
                 description:
-                    "Linux FxSound (AGPL-3) port with PulseAudio DSP & .deb packaging.",
+                    "Virtual sink with EQ, bass and surround, float32 pipeline, one-line install, tested on 5 distros.",
+            },
+            client: {
+                eyebrow: "Client Work",
+                title: "Freelance, end to end",
+                description: "Websites I design and build alone for real businesses, from first mockup to production.",
+                greentech: {
+                    windowTitle: "gtsol.vn",
+                    statusBadge: "Live",
+                    badges: ["Freelance", "Solo build", "Next.js · Tailwind"],
+                    title: "GreenTech Solution — solar company website",
+                    description:
+                        "Designed and built the whole bilingual website for a Vietnamese solar engineering company, as the only developer.",
+                    routes: [
+                        { label: "/", badge: "Home" },
+                        { label: "/products", badge: "Products" },
+                        { label: "/services", badge: "EPC · O&M · TDD" },
+                        { label: "/solutions", badge: "Solar · Grid · BESS" },
+                        { label: "/about  /contact", badge: "VI / EN" },
+                    ],
+                    role: "Role: freelance developer · whole site",
+                },
             },
         },
 
@@ -271,7 +292,7 @@ export const translations = {
             closeMenu: "Đóng menu",
             language: "Ngôn ngữ",
             primary: "Điều hướng chính",
-            beats: ["Giới thiệu", "Morphix", "Blur", "Hệ thống", "Năng lực", "Liên hệ"],
+            beats: ["Giới thiệu", "Morphix", "Blur", "Hệ thống", "Freelance", "Năng lực", "Liên hệ"],
         },
 
         hero: {
@@ -425,11 +446,32 @@ export const translations = {
             },
             coral: {
                 windowTitle: "Coral DSP",
-                statusBadge: "PulseAudio",
-                badges: ["C++", "JUCE", "PulseAudio"],
-                title: "Coral — tăng cường âm thanh Linux",
+                statusBadge: "~35–42 ms",
+                badges: ["C++", "JUCE", "PipeWire · PulseAudio", "AGPL-3"],
+                title: "Coral — tăng cường âm thanh toàn hệ thống Linux",
                 description:
-                    "Bản port Linux của FxSound (AGPL-3) với PulseAudio DSP & gói .deb.",
+                    "Sink ảo với EQ, bass và surround, xử lý float32, cài một dòng lệnh, đã test trên 5 distro.",
+            },
+            client: {
+                eyebrow: "Dự án khách hàng",
+                title: "Freelance, trọn gói",
+                description: "Website tôi tự thiết kế và lập trình một mình cho doanh nghiệp thật, từ bản mẫu đầu tiên tới lúc chạy thật.",
+                greentech: {
+                    windowTitle: "gtsol.vn",
+                    statusBadge: "Đang chạy",
+                    badges: ["Freelance", "Làm một mình", "Next.js · Tailwind"],
+                    title: "GreenTech Solution — website công ty điện mặt trời",
+                    description:
+                        "Thiết kế và lập trình toàn bộ website song ngữ cho công ty kỹ thuật điện mặt trời, là lập trình viên duy nhất.",
+                    routes: [
+                        { label: "/", badge: "Trang chủ" },
+                        { label: "/products", badge: "Sản phẩm" },
+                        { label: "/services", badge: "EPC · O&M · TDD" },
+                        { label: "/solutions", badge: "Solar · Grid · BESS" },
+                        { label: "/about  /contact", badge: "VI / EN" },
+                    ],
+                    role: "Vai trò: lập trình viên freelance · toàn bộ website",
+                },
             },
         },
 
