@@ -365,7 +365,7 @@ export const translations = {
                     track: "work" as JourneyTrack,
                     title: "AI Engineer & FullStack Dev",
                     organization: "Viện AIDT, HUTECH & Độc lập",
-                    summary: "Phát triển hệ thống AI ứng dụng; thiết kế và bàn giao trọn gói web doanh nghiệp (gtsol.vn).",
+                    summary: "Phát triển hệ thống AI ứng dụng; thiết kế web doanh nghiệp (gtsol.vn) và ra mắt Morphix (11/2026 · 138 tải).",
                 },
                 {
                     order: 5,
@@ -397,7 +397,7 @@ export const translations = {
                     track: "milestone" as JourneyTrack,
                     title: "Sinh viên Tiêu biểu HUTECH & Ship sản phẩm",
                     organization: "HUTECH · Open-Source",
-                    summary: "Đạt SV Tiêu biểu 2024–2025; ra mắt Blur (PhoBERT ONNX 24 ms) và Morphix (138 tải).",
+                    summary: "Đạt SV Tiêu biểu 2024–2025; xây dựng hệ thống Blur (PhoBERT ONNX 24 ms).",
                 },
                 {
                     order: 1,
@@ -914,7 +914,7 @@ export const translations = {
                     track: "work" as JourneyTrack,
                     title: "AI Engineer & FullStack Dev",
                     organization: "AIDT Institute, HUTECH & Independent",
-                    summary: "Building applied AI systems while designing and shipping end-to-end client websites (gtsol.vn).",
+                    summary: "Building applied AI systems, shipping client websites (gtsol.vn), and launching Morphix (11/2026 · 138 dl).",
                 },
                 {
                     order: 5,
@@ -946,7 +946,7 @@ export const translations = {
                     track: "milestone" as JourneyTrack,
                     title: "HUTECH Outstanding Student & Product Launches",
                     organization: "HUTECH · Open-Source",
-                    summary: "Awarded Outstanding Student 2024–2025; shipped Blur (24 ms PhoBERT ONNX) and Morphix (138 dl).",
+                    summary: "Awarded Outstanding Student 2024–2025; built Blur (24 ms PhoBERT ONNX).",
                 },
                 {
                     order: 1,
