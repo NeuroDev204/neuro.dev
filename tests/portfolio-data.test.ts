@@ -22,7 +22,7 @@ test("translations satisfy project, journey, FAQ, contact, and zero-BA invariant
         const t = translations[lang];
         assert.deepEqual(
             t.projects.items.map((p) => p.id),
-            ["greentech", "morphix", "blur", "social-heartbeat", "ecommerce", "coral"],
+            ["social-heartbeat", "greentech", "morphix", "blur", "ecommerce", "coral"],
         );
         for (const p of t.projects.items) {
             assert.equal(p.layers.length, 4);

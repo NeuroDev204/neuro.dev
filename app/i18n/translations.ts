@@ -155,6 +155,30 @@ export const translations = {
             },
             items: [
                 {
+                    id: "social-heartbeat" as ProjectId,
+                    meta: "AIDT HUTECH · 2026",
+                    title: "Social Heartbeat — Nền tảng AI Social Listening",
+                    category: "AI · Event-Driven Microservices · Observability",
+                    summary: "Nền tảng AI social listening thu thập, xử lý văn bản, phân tích AI và tổng hợp dashboard theo kiến trúc microservices bất đồng bộ.",
+                    highlight: "RabbitMQ + PostgreSQL + ClickHouse + MinIO + Prometheus/Loki/Grafana.",
+                    stack: ["RabbitMQ", "PostgreSQL", "ClickHouse", "MinIO", "Grafana"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/AIDT_Social-HeartBeat",
+                    challenge: "Xây dựng hệ thống social listening thu thập dữ liệu đa nguồn theo hồ sơ tổ chức (profiles/<tên>/) với khả năng mở rộng độc lập từng khâu xử lý.",
+                    architecture: "Tách biệt các service thu thập dữ liệu, xử lý văn bản, phân tích AI, tổng hợp analytics và dashboard; giao tiếp bất đồng bộ qua RabbitMQ trên nền PostgreSQL, ClickHouse và MinIO.",
+                    qualityNote: "Giám sát toàn bộ hệ thống và log tập trung qua stack Prometheus, Loki và Grafana.",
+                    layers: [
+                        { label: "Thu thập & Xử lý", value: "Service thu thập profiles/<tên>/ & xử lý văn bản" },
+                        { label: "AI & Analytics", value: "Service phân tích AI & tổng hợp dashboard" },
+                        { label: "Event-Driven", value: "Trao đổi bất đồng bộ qua RabbitMQ" },
+                        { label: "Lưu trữ & Giám sát", value: "PostgreSQL · ClickHouse · MinIO · Grafana" },
+                    ],
+                    outcomes: [
+                        "Tách biệt hoàn toàn các service thu thập, xử lý văn bản, AI và analytics.",
+                        "Vận hành observability đầy đủ với Prometheus, Loki và Grafana.",
+                    ],
+                },
+                {
                     id: "greentech" as ProjectId,
                     meta: "GreenTech Solution · 2025 — 2026",
                     title: "GreenTech Solution — Website Điện mặt trời",
@@ -224,30 +248,6 @@ export const translations = {
                     outcomes: [
                         "Độ trễ suy luận 24 ms, nhanh hơn 1.48× nhờ ONNX Runtime.",
                         "Vận hành đồng bộ 5 microservice kèm chat Socket.IO & gọi video WebRTC.",
-                    ],
-                },
-                {
-                    id: "social-heartbeat" as ProjectId,
-                    meta: "AIDT HUTECH · 2026",
-                    title: "Social Heartbeat — Nền tảng AI Social Listening",
-                    category: "AI · Event-Driven Microservices · Observability",
-                    summary: "Nền tảng AI social listening thu thập, xử lý văn bản, phân tích AI và tổng hợp dashboard theo kiến trúc microservices bất đồng bộ.",
-                    highlight: "RabbitMQ + PostgreSQL + ClickHouse + MinIO + Prometheus/Loki/Grafana.",
-                    stack: ["RabbitMQ", "PostgreSQL", "ClickHouse", "MinIO", "Grafana"],
-                    liveUrl: "",
-                    repoUrl: "https://github.com/NeuroDev204/AIDT_Social-HeartBeat",
-                    challenge: "Xây dựng hệ thống social listening thu thập dữ liệu đa nguồn theo hồ sơ tổ chức (profiles/<tên>/) với khả năng mở rộng độc lập từng khâu xử lý.",
-                    architecture: "Tách biệt các service thu thập dữ liệu, xử lý văn bản, phân tích AI, tổng hợp analytics và dashboard; giao tiếp bất đồng bộ qua RabbitMQ trên nền PostgreSQL, ClickHouse và MinIO.",
-                    qualityNote: "Giám sát toàn bộ hệ thống và log tập trung qua stack Prometheus, Loki và Grafana.",
-                    layers: [
-                        { label: "Thu thập & Xử lý", value: "Service thu thập profiles/<tên>/ & xử lý văn bản" },
-                        { label: "AI & Analytics", value: "Service phân tích AI & tổng hợp dashboard" },
-                        { label: "Event-Driven", value: "Trao đổi bất đồng bộ qua RabbitMQ" },
-                        { label: "Lưu trữ & Giám sát", value: "PostgreSQL · ClickHouse · MinIO · Grafana" },
-                    ],
-                    outcomes: [
-                        "Tách biệt hoàn toàn các service thu thập, xử lý văn bản, AI và analytics.",
-                        "Vận hành observability đầy đủ với Prometheus, Loki và Grafana.",
                     ],
                 },
                 {
@@ -704,6 +704,30 @@ export const translations = {
             },
             items: [
                 {
+                    id: "social-heartbeat" as ProjectId,
+                    meta: "AIDT HUTECH · 2026",
+                    title: "Social Heartbeat — AI Social Listening Platform",
+                    category: "AI · Event-Driven Microservices · Observability",
+                    summary: "AI social listening platform for organization profiles (profiles/<name>/), built on event-driven microservices.",
+                    highlight: "RabbitMQ + PostgreSQL + ClickHouse + MinIO + Prometheus/Loki/Grafana.",
+                    stack: ["RabbitMQ", "PostgreSQL", "ClickHouse", "MinIO", "Grafana"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/AIDT_Social-HeartBeat",
+                    challenge: "Process multi-source social listening data per organization profile while keeping ingestion, NLP, AI analysis, and analytics independently scalable.",
+                    architecture: "Decoupled microservices for data ingestion, text processing, AI analysis, analytics aggregation, and dashboard communicating asynchronously via RabbitMQ over PostgreSQL, ClickHouse, and MinIO.",
+                    qualityNote: "Full-stack observability and centralized logging with Prometheus, Loki, and Grafana.",
+                    layers: [
+                        { label: "Ingestion & NLP", value: "Profile source ingestion & text processing services" },
+                        { label: "AI & Analytics", value: "AI analysis & analytics dashboard services" },
+                        { label: "Event-Driven", value: "Asynchronous messaging via RabbitMQ" },
+                        { label: "Storage & Ops", value: "PostgreSQL · ClickHouse · MinIO · Grafana" },
+                    ],
+                    outcomes: [
+                        "Cleanly separated ingestion, text processing, AI, and analytics services.",
+                        "Full observability stack with Prometheus, Loki, and Grafana.",
+                    ],
+                },
+                {
                     id: "greentech" as ProjectId,
                     meta: "GreenTech Solution · 2025 — 2026",
                     title: "GreenTech Solution — Solar Engineering Website",
@@ -773,30 +797,6 @@ export const translations = {
                     outcomes: [
                         "24 ms comment inference, 1.48× faster via ONNX Runtime.",
                         "Coordinated 5 microservices with Socket.IO chat & WebRTC video calls.",
-                    ],
-                },
-                {
-                    id: "social-heartbeat" as ProjectId,
-                    meta: "AIDT HUTECH · 2026",
-                    title: "Social Heartbeat — AI Social Listening Platform",
-                    category: "AI · Event-Driven Microservices · Observability",
-                    summary: "AI social listening platform for organization profiles (profiles/<name>/), built on event-driven microservices.",
-                    highlight: "RabbitMQ + PostgreSQL + ClickHouse + MinIO + Prometheus/Loki/Grafana.",
-                    stack: ["RabbitMQ", "PostgreSQL", "ClickHouse", "MinIO", "Grafana"],
-                    liveUrl: "",
-                    repoUrl: "https://github.com/NeuroDev204/AIDT_Social-HeartBeat",
-                    challenge: "Process multi-source social listening data per organization profile while keeping ingestion, NLP, AI analysis, and analytics independently scalable.",
-                    architecture: "Decoupled microservices for data ingestion, text processing, AI analysis, analytics aggregation, and dashboard communicating asynchronously via RabbitMQ over PostgreSQL, ClickHouse, and MinIO.",
-                    qualityNote: "Full-stack observability and centralized logging with Prometheus, Loki, and Grafana.",
-                    layers: [
-                        { label: "Ingestion & NLP", value: "Profile source ingestion & text processing services" },
-                        { label: "AI & Analytics", value: "AI analysis & analytics dashboard services" },
-                        { label: "Event-Driven", value: "Asynchronous messaging via RabbitMQ" },
-                        { label: "Storage & Ops", value: "PostgreSQL · ClickHouse · MinIO · Grafana" },
-                    ],
-                    outcomes: [
-                        "Cleanly separated ingestion, text processing, AI, and analytics services.",
-                        "Full observability stack with Prometheus, Loki, and Grafana.",
                     ],
                 },
                 {

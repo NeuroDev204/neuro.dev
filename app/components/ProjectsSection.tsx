@@ -20,27 +20,21 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
     const containerRef = useRef<HTMLDivElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
     const [maxShift, setMaxShift] = useState(0);
-    const [isDesktop, setIsDesktop] = useState(false);
 
     useEffect(() => {
         const update = (): void => {
-            const desktop = window.innerWidth >= 1024;
-            setIsDesktop(desktop);
-            if (desktop && trackRef.current) {
+            if (trackRef.current) {
                 const shift = Math.max(0, trackRef.current.scrollWidth - window.innerWidth + 96);
                 setMaxShift(shift);
-            } else {
-                setMaxShift(0);
             }
         };
         update();
+        const ro = new ResizeObserver(update);
+        if (trackRef.current) ro.observe(trackRef.current);
         window.addEventListener("resize", update);
-        const t1 = window.setTimeout(update, 300);
-        const t2 = window.setTimeout(update, 900);
         return () => {
+            ro.disconnect();
             window.removeEventListener("resize", update);
-            window.clearTimeout(t1);
-            window.clearTimeout(t2);
         };
     }, [t.projects.items.length]);
 
@@ -255,7 +249,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
         </article>
     );
 
-    if (reduced || !isDesktop) {
+    if (reduced) {
         return (
             <section
                 id="du-an"
@@ -285,9 +279,28 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
         <section
             id="du-an"
             ref={containerRef}
-            className="relative scroll-mt-16 h-[340vh] border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
+            className="relative scroll-mt-16 lg:h-[340vh] border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
         >
-            <div className="sticky top-16 h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden">
+            {/* Mobile / Tablet vertical stack */}
+            <div className="lg:hidden py-16 max-w-6xl mx-auto px-6">
+                <BlurReveal className="mb-8">
+                    <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1.5">
+                        {t.projects.eyebrow}
+                    </span>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                        {t.projects.title}
+                    </h2>
+                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        {t.projects.subtitle}
+                    </p>
+                </BlurReveal>
+                <div className="space-y-6">
+                    {t.projects.items.map((proj) => renderCard(proj, false))}
+                </div>
+            </div>
+
+            {/* Desktop sticky horizontal scroll */}
+            <div className="hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden">
                 <div className="max-w-6xl w-full mx-auto px-6 mb-6 flex items-end justify-between gap-4">
                     <div>
                         <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1">
