@@ -53,13 +53,21 @@ h4,
   }
 }
 
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
+  html,
   body {
     background: #ffffff !important;
     color: #18181b !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   .cv-print-sheet {
     border: none !important;
@@ -67,5 +75,9 @@ h4,
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
   }
 }

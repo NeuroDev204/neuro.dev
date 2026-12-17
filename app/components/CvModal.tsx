@@ -146,36 +146,36 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
 
                         <div
                             style={{ transform: `scale(${zoom})`, transformOrigin: "top center" }}
-                            className="cv-print-sheet bg-white text-zinc-900 border border-zinc-200 rounded-xl p-6 sm:p-9 text-[13px] leading-relaxed shadow-sm mx-auto max-w-[794px]"
+                            className="cv-print-sheet bg-white text-zinc-900 border border-zinc-200 rounded-xl p-5 sm:p-7 text-[11.5px] leading-[1.45] shadow-sm mx-auto max-w-[794px]"
                         >
-                            <div className="flex flex-wrap justify-between items-start gap-4">
+                            <div className="flex flex-wrap justify-between items-start gap-3">
                                 <div>
-                                    <h1 className="font-display text-2xl font-extrabold text-zinc-950">
+                                    <h1 className="font-display text-xl font-extrabold text-zinc-950">
                                         {cvT.cvModal.fullName}
                                     </h1>
-                                    <div className="text-sm font-semibold text-[#2563EB] mt-0.5">
+                                    <div className="text-[12.5px] font-semibold text-[#2563EB] mt-0.5">
                                         {cvT.cvModal.role}
                                     </div>
                                 </div>
-                                <div className="font-mono text-[11.5px] text-zinc-600 sm:text-right space-y-0.5">
+                                <div className="font-mono text-[10.5px] text-zinc-600 sm:text-right space-y-0.5">
                                     <div>{cvT.contact.email} · {cvT.contact.phoneDisplay}</div>
                                     <div>{cvT.cvModal.location}</div>
                                     <div>github.com/NeuroDev204 · in/syvan2004</div>
                                 </div>
                             </div>
 
-                            <div className="mt-5 pt-4 border-t border-zinc-200">
-                                <div className="font-mono text-[10.5px] uppercase tracking-wider font-bold text-[#2563EB] mb-1.5">
+                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
+                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1">
                                     {cvT.cvModal.summaryHeading}
                                 </div>
                                 <p className="text-zinc-700">{cvT.cvModal.summary}</p>
                             </div>
 
-                            <div className="mt-4 pt-4 border-t border-zinc-200">
-                                <div className="font-mono text-[10.5px] uppercase tracking-wider font-bold text-[#2563EB] mb-2">
+                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
+                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1.5">
                                     {cvT.cvModal.experienceHeading}
                                 </div>
-                                <div className="space-y-2">
+                                <div className="space-y-1.5">
                                     {cvT.journey.items
                                         .filter((item) => item.track === "work")
                                         .map((item) => (
@@ -184,7 +184,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                                     <span>
                                                         {item.title} — {item.organization}
                                                     </span>
-                                                    <span className="font-mono text-[11.5px] text-zinc-500">
+                                                    <span className="font-mono text-[10.5px] text-zinc-500">
                                                         {item.period}
                                                     </span>
                                                 </div>
@@ -194,11 +194,11 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                 </div>
                             </div>
 
-                            <div className="mt-4 pt-4 border-t border-zinc-200">
-                                <div className="font-mono text-[10.5px] uppercase tracking-wider font-bold text-[#2563EB] mb-2">
+                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
+                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1.5">
                                     {cvT.cvModal.projectsHeading}
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="space-y-1">
                                     {cvT.projects.items.map((proj) => (
                                         <p key={proj.id} className="text-zinc-700">
                                             <strong className="text-zinc-950">{proj.title}:</strong> {proj.summary}
@@ -207,14 +207,14 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                 </div>
                             </div>
 
-                            <div className="mt-4 pt-4 border-t border-zinc-200">
-                                <div className="font-mono text-[10.5px] uppercase tracking-wider font-bold text-[#2563EB] mb-1.5">
+                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
+                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1">
                                     {cvT.cvModal.educationHeading}
                                 </div>
                                 <p className="text-zinc-950 font-semibold">
                                     {cvT.journey.education.school} — {cvT.journey.education.program} · GPA 3.29/4.0
                                 </p>
-                                <p className="text-zinc-700 mt-1">
+                                <p className="text-zinc-700 mt-0.5">
                                     {cvT.journey.certifications.items
                                         .map((c) => `${c.title} (${c.issuer})`)
                                         .join(" · ")}
