@@ -78,13 +78,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 );
             case "morphix":
                 return (
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                         <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
-                            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-1.5 font-mono text-[11px] text-zinc-500">
+                            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3 py-1 font-mono text-[10.5px] text-zinc-500">
                                 <span>morphix.neuro.io.vn</span>
                                 <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">Web</span>
                             </div>
-                            <div className="relative aspect-[16/7.5] w-full bg-zinc-100 dark:bg-zinc-900">
+                            <div className="relative aspect-[16/5.5] w-full bg-zinc-100 dark:bg-zinc-900">
                                 <Image
                                     src="/morphix-preview.png"
                                     alt="Morphix Website"
@@ -325,7 +325,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 <motion.div
                     ref={trackRef}
                     style={{ x }}
-                    className="flex items-stretch gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12 will-change-transform"
+                    className="flex items-center gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12 will-change-transform"
                 >
                     {t.projects.items.map((proj) => renderCard(proj, true))}
                 </motion.div>
