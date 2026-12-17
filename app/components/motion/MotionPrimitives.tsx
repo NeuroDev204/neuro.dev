@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
     motion,
     useInView,
-    useMotionTemplate,
     useMotionValue,
     useReducedMotion,
     useSpring,
@@ -207,8 +206,6 @@ export function CountUpValue({
 export function TiltCard({
     children,
     className = "",
-    spotlightColor = "rgba(37, 99, 235, 0.06)",
-    maxTilt = 5,
 }: {
     children: ReactNode;
     className?: string;
@@ -216,13 +213,6 @@ export function TiltCard({
     maxTilt?: number;
 }): React.JSX.Element {
     const reduced = useReducedMotion();
-    const mouseX = useMotionValue(-260);
-    const mouseY = useMotionValue(-260);
-    const rawRotateX = useMotionValue(0);
-    const rawRotateY = useMotionValue(0);
-    const rotateX = useSpring(rawRotateX, { stiffness: 220, damping: 20 });
-    const rotateY = useSpring(rawRotateY, { stiffness: 220, damping: 20 });
-    const spotlightBg = useMotionTemplate`radial-gradient(180px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 68%)`;
 
     if (reduced) {
         return <div className={className}>{children}</div>;
@@ -230,30 +220,11 @@ export function TiltCard({
 
     return (
         <motion.div
-            onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                const lx = e.clientX - rect.left;
-                const ly = e.clientY - rect.top;
-                mouseX.set(lx);
-                mouseY.set(ly);
-                rawRotateY.set((lx / rect.width - 0.5) * maxTilt * 2);
-                rawRotateX.set(-(ly / rect.height - 0.5) * maxTilt * 2);
-            }}
-            onMouseLeave={() => {
-                mouseX.set(-260);
-                mouseY.set(-260);
-                rawRotateX.set(0);
-                rawRotateY.set(0);
-            }}
-            style={{ rotateX, rotateY, transformPerspective: 1000 }}
-            className={`group/tilt relative overflow-hidden will-change-transform ${className}`}
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            className={`transition-[border-color,box-shadow] duration-200 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.2)] dark:hover:shadow-[0_16px_30px_-14px_rgba(59,130,246,0.28)] ${className}`}
         >
-            <motion.div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
-                style={{ background: spotlightBg }}
-            />
-            <div className="relative z-10 h-full">{children}</div>
+            {children}
         </motion.div>
     );
 }
