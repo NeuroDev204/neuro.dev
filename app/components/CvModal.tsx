@@ -212,7 +212,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                     {cvT.cvModal.educationHeading}
                                 </div>
                                 <p className="text-zinc-950 font-semibold">
-                                    {cvT.journey.education.school} — {cvT.journey.education.program} · GPA 3.27/4.0
+                                    {cvT.journey.education.school} — {cvT.journey.education.program} · GPA 3.29/4.0
                                 </p>
                                 <p className="text-zinc-700 mt-1">
                                     {cvT.journey.certifications.items
