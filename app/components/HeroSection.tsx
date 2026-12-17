@@ -1,9 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuGithub, LuGlobe, LuLinkedin, LuMessageCircle } from "react-icons/lu";
 import { useLanguage } from "../i18n";
+import type { SocialId } from "../i18n/translations";
 import { BlurReveal, CountUpValue, Magnetic, StaggerGroup, StaggerItem } from "./motion/MotionPrimitives";
+
+function renderHeroSocialIcon(id: SocialId): React.JSX.Element {
+    switch (id) {
+        case "zalo":
+            return <LuMessageCircle className="w-4 h-4 text-[#0068FF]" aria-hidden />;
+        case "github":
+            return <LuGithub className="w-4 h-4 text-zinc-900 dark:text-zinc-100" aria-hidden />;
+        case "linkedin":
+            return <LuLinkedin className="w-4 h-4 text-[#0A66C2]" aria-hidden />;
+        case "morphix":
+            return <LuGlobe className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden />;
+    }
+}
 
 interface HeroSectionProps {
     onOpenCv: () => void;
@@ -28,18 +42,18 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                         </BlurReveal>
 
                         <BlurReveal immediate delay={0.08} y={20}>
-                            <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-1.5">{t.hero.greeting}</p>
-                            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
+                            <p className="text-sm sm:text-[15px] text-zinc-500 dark:text-zinc-400 mb-1.5">{t.hero.greeting}</p>
+                            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.08]">
                                 {t.hero.name}{" "}
                                 <span className="text-[#2563EB] dark:text-[#60A5FA]">{t.hero.nickname}</span>
                             </h1>
                         </BlurReveal>
 
                         <BlurReveal immediate delay={0.14} y={20}>
-                            <p className="font-display text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                            <p className="font-display text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
                                 {t.hero.headline}
                             </p>
-                            <p className="mt-2.5 text-[15px] text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+                            <p className="mt-3 text-base sm:text-[17px] text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
                                 {t.hero.lead}
                             </p>
                         </BlurReveal>
@@ -51,7 +65,7 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                                         type="button"
                                         onClick={onOpenCv}
                                         data-cursor-label={t.common.viewCvCursor}
-                                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
                                     >
                                         <span>{t.hero.cvCta}</span>
                                     </button>
@@ -68,6 +82,29 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                                     className="inline-flex items-center px-4 py-2.5 rounded-xl bg-white dark:bg-[#111114] border border-zinc-300 dark:border-zinc-700 hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
                                 >
                                     {t.hero.contactCta}
+                                </a>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2.5 pt-4">
+                                {t.contact.socials.map((s) => (
+                                    <a
+                                        key={s.id}
+                                        href={s.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-cursor-label={s.name}
+                                        aria-label={s.name}
+                                        title={s.name}
+                                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-colors"
+                                    >
+                                        {renderHeroSocialIcon(s.id)}
+                                    </a>
+                                ))}
+                                <a
+                                    href={`mailto:${t.contact.email}`}
+                                    className="ml-1 font-mono text-xs sm:text-[13px] text-zinc-500 dark:text-zinc-400 hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+                                >
+                                    {t.contact.email}
                                 </a>
                             </div>
                         </BlurReveal>
@@ -95,7 +132,7 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                     {t.hero.metrics.map((m) => (
                         <StaggerItem key={m.label} preset="scalePop">
                             <div className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 sm:p-5 transition-colors hover:border-[#2563EB]/50 dark:hover:border-[#60A5FA]/50">
-                                <div className="font-display text-xl sm:text-2xl font-extrabold text-zinc-950 dark:text-zinc-50">
+                                <div className="font-display text-2xl sm:text-[26px] font-extrabold text-zinc-950 dark:text-zinc-50">
                                     <CountUpValue value={m.value} />
                                 </div>
                                 <div className="text-xs sm:text-[13px] font-semibold text-[#2563EB] dark:text-[#60A5FA] mt-0.5">
