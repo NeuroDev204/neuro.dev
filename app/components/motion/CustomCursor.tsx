@@ -125,28 +125,41 @@ export function CustomCursor(): React.JSX.Element | null {
             ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
             const dark = isDarkRef.current;
+            const rgb = dark ? "167, 139, 250" : "124, 92, 191";
             for (let i = orbs.length - 1; i >= 0; i--) {
                 const o = orbs[i];
                 o.x += o.vx;
                 o.y += o.vy;
-                o.vx *= 0.93;
-                o.vy *= 0.93;
-                o.life -= 0.032;
+                o.vx *= 0.95;
+                o.vy *= 0.95;
+                o.life -= 0.026;
                 if (o.life <= 0) {
                     orbs.splice(i, 1);
-                    continue;
                 }
-                const rgb =
-                    o.hue === "indigo"
-                        ? dark
-                            ? "129, 140, 248"
-                            : "79, 70, 229"
-                        : dark
-                          ? "96, 165, 250"
-                          : "37, 99, 235";
-                const alpha = o.life * (dark ? 0.65 : 0.45);
+            }
+
+            ctx.lineWidth = 0.9;
+            for (let i = 0; i < orbs.length; i++) {
+                for (let j = i + 1; j < orbs.length; j++) {
+                    const a = orbs[i];
+                    const b = orbs[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 62) {
+                        const lineAlpha = (1 - dist / 62) * Math.min(a.life, b.life) * (dark ? 0.45 : 0.34);
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            for (let i = 0; i < orbs.length; i++) {
+                const o = orbs[i];
+                const alpha = o.life * (dark ? 0.72 : 0.52);
                 ctx.beginPath();
-                ctx.arc(o.x, o.y, Math.max(0.6, o.size * o.life), 0, Math.PI * 2);
+                ctx.arc(o.x, o.y, Math.max(0.7, o.size * o.life), 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
                 ctx.fill();
             }
@@ -364,11 +377,22 @@ export function CustomCursor(): React.JSX.Element | null {
                         <motion.span
                             key={r.id}
                             initial={{ opacity: 0.6, scale: 0.25 }}
-                            animate={{ opacity: 0, scale: 2.3 }}
+                            animate={{ opacity: 0, scale: 2.4 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
                             style={{ left: r.x - 18, top: r.y - 18 }}
-                            className="fixed w-9 h-9 rounded-full border border-indigo-500/80 dark:border-indigo-400/80"
+                            className="fixed w-9 h-9 rounded-full border border-[#7C5CBF]/80 dark:border-[#A78BFA]/80"
+                        />
+                    ))}
+                    {ripples.map((r) => (
+                        <motion.span
+                            key={`${r.id}-outer`}
+                            initial={{ opacity: 0.4, scale: 0.2 }}
+                            animate={{ opacity: 0, scale: 3.1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.7, delay: 0.06, ease: EASE_OUT_EXPO }}
+                            style={{ left: r.x - 18, top: r.y - 18 }}
+                            className="fixed w-9 h-9 rounded-full border border-[#7C5CBF]/50 dark:border-[#A78BFA]/50"
                         />
                     ))}
                 </AnimatePresence>
