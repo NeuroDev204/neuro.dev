@@ -65,35 +65,38 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                                 ● {t.projects.liveStatus}
                             </span>
                         </div>
-                        <div className="p-3.5 space-y-2">
-                            <div className="flex items-center gap-2.5 mb-2">
-                                <Image
-                                    src="/logos/greentech.png"
-                                    alt={t.projects.greentechPreview.company}
-                                    width={36}
-                                    height={36}
-                                    className="w-9 h-9 rounded-lg bg-white p-1 border border-zinc-200 object-contain"
-                                />
-                                <strong className="text-sm text-zinc-950 dark:text-zinc-50">
-                                    {t.projects.greentechPreview.company}
-                                </strong>
-                            </div>
-                            {t.projects.greentechPreview.routes.map((r) => (
-                                <div
-                                    key={r.path}
-                                    className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 font-mono text-[11.5px]"
-                                >
-                                    <span className="text-zinc-700 dark:text-zinc-300">{r.path}</span>
-                                    <span className="px-2 py-0.5 rounded bg-[#FAFAFA] dark:bg-[#09090B] border border-zinc-200 dark:border-zinc-800 text-[11px] text-[#2563EB] dark:text-[#60A5FA]">
-                                        {r.label}
-                                    </span>
-                                </div>
-                            ))}
+                        <div className="relative aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-900">
+                            <Image
+                                src="/greentech-preview.png"
+                                alt={t.projects.greentechPreview.company}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 440px"
+                                className="object-cover object-top"
+                            />
                         </div>
                     </div>
                 );
             case "morphix":
-                return <MorphixSimulator />;
+                return (
+                    <div className="space-y-3">
+                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
+                            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-1.5 font-mono text-[11px] text-zinc-500">
+                                <span>morphix.neuro.io.vn</span>
+                                <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">Web</span>
+                            </div>
+                            <div className="relative aspect-[16/7.5] w-full bg-zinc-100 dark:bg-zinc-900">
+                                <Image
+                                    src="/morphix-preview.png"
+                                    alt="Morphix Website"
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 440px"
+                                    className="object-cover object-top"
+                                />
+                            </div>
+                        </div>
+                        <MorphixSimulator />
+                    </div>
+                );
             case "blur":
                 return (
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
