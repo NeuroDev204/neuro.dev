@@ -207,7 +207,7 @@ export function CountUpValue({
 export function TiltCard({
     children,
     className = "",
-    spotlightColor = "rgba(79, 70, 229, 0.07)",
+    spotlightColor = "rgba(124, 92, 191, 0.07)",
 }: {
     children: ReactNode;
     className?: string;

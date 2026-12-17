@@ -67,7 +67,7 @@ export function ProjectModal({
                     >
                         <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800 mb-5">
                             <div>
-                                <div className="font-mono text-xs text-[#2563EB] dark:text-[#60A5FA] mb-1">
+                                <div className="font-mono text-xs text-[#7C5CBF] dark:text-[#A78BFA] mb-1">
                                     {project.meta}
                                 </div>
                                 <h3
@@ -91,7 +91,7 @@ export function ProjectModal({
                             <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
                                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
                                     <span>{project.title}</span>
-                                    <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">{project.category}</span>
+                                    <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">{project.category}</span>
                                 </div>
                                 {project.id === "greentech" || project.id === "morphix" || project.id === "blur" || project.id === "ecommerce" ? (
                                     <div className="relative aspect-[16/8.5] w-full bg-zinc-100 dark:bg-zinc-900">
@@ -121,11 +121,11 @@ export function ProjectModal({
                                 ) : (
                                     <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11.5px]">
                                         <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
-                                            <div className="text-[#2563EB] dark:text-[#60A5FA]">profiles/&lt;org&gt;/</div>
+                                            <div className="text-[#7C5CBF] dark:text-[#A78BFA]">profiles/&lt;org&gt;/</div>
                                             <div className="text-zinc-500 mt-0.5">Ingestion</div>
                                         </div>
                                         <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
-                                            <div className="text-[#2563EB] dark:text-[#60A5FA]">RabbitMQ</div>
+                                            <div className="text-[#7C5CBF] dark:text-[#A78BFA]">RabbitMQ</div>
                                             <div className="text-zinc-500 mt-0.5">Event Bus</div>
                                         </div>
                                         <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
@@ -146,7 +146,7 @@ export function ProjectModal({
                                         key={layer.label}
                                         className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] p-3"
                                     >
-                                        <div className="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                                        <div className="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#7C5CBF] dark:text-[#A78BFA]">
                                             {layer.label}
                                         </div>
                                         <div className="text-[13px] text-zinc-900 dark:text-zinc-100 mt-0.5">
@@ -181,7 +181,7 @@ export function ProjectModal({
                                 {project.stack.map((s) => (
                                     <span
                                         key={s}
-                                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 border border-[#2563EB]/25 text-[#2563EB] dark:text-[#60A5FA]"
+                                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 border border-[#7C5CBF]/25 text-[#7C5CBF] dark:text-[#A78BFA]"
                                     >
                                         {s}
                                     </span>
@@ -196,7 +196,7 @@ export function ProjectModal({
                                         type="button"
                                         onClick={() => onSelectProject(prevProject.id)}
                                         aria-label={t.common.prevProject}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] cursor-pointer"
                                     >
                                         <LuArrowLeft className="w-3.5 h-3.5" aria-hidden />
                                         <span>{t.common.prevProject}</span>
@@ -207,7 +207,7 @@ export function ProjectModal({
                                         type="button"
                                         onClick={() => onSelectProject(nextProject.id)}
                                         aria-label={t.common.nextProject}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] cursor-pointer"
                                     >
                                         <span>{t.common.nextProject}</span>
                                         <LuArrowRight className="w-3.5 h-3.5" aria-hidden />
@@ -221,7 +221,7 @@ export function ProjectModal({
                                         href={project.liveUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold"
+                                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#7C5CBF] hover:bg-[#6B4BA8] text-white text-xs font-semibold"
                                     >
                                         <span>{t.projects.visitSite}</span>
                                         <LuArrowUpRight className="w-3.5 h-3.5" aria-hidden />
@@ -232,7 +232,7 @@ export function ProjectModal({
                                         href={project.repoUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-[#2563EB]"
+                                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-[#7C5CBF]"
                                     >
                                         <span>{t.projects.source}</span>
                                         <LuArrowUpRight className="w-3.5 h-3.5" aria-hidden />

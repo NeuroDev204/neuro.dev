@@ -62,7 +62,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                     >
                         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800 mb-5 no-print">
                             <div>
-                                <div className="font-mono text-[11px] text-[#2563EB] dark:text-[#60A5FA]">
+                                <div className="font-mono text-[11px] text-[#7C5CBF] dark:text-[#A78BFA]">
                                     {cvT.cvModal.eyebrow}
                                 </div>
                                 <h3
@@ -80,7 +80,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                         onClick={() => setPreviewLang("vi")}
                                         className={`px-2 py-1 rounded-md cursor-pointer ${
                                             previewLang === "vi"
-                                                ? "bg-[#2563EB] text-white font-semibold"
+                                                ? "bg-[#7C5CBF] text-white font-semibold"
                                                 : "text-zinc-600 dark:text-zinc-400"
                                         }`}
                                     >
@@ -91,7 +91,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                         onClick={() => setPreviewLang("en")}
                                         className={`px-2 py-1 rounded-md cursor-pointer ${
                                             previewLang === "en"
-                                                ? "bg-[#2563EB] text-white font-semibold"
+                                                ? "bg-[#7C5CBF] text-white font-semibold"
                                                 : "text-zinc-600 dark:text-zinc-400"
                                         }`}
                                     >
@@ -107,7 +107,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                             onClick={() => setZoom(z)}
                                             className={`px-2 py-1 rounded-md cursor-pointer ${
                                                 zoom === z
-                                                    ? "bg-zinc-100 dark:bg-zinc-800 text-[#2563EB] dark:text-[#60A5FA] font-semibold"
+                                                    ? "bg-zinc-100 dark:bg-zinc-800 text-[#7C5CBF] dark:text-[#A78BFA] font-semibold"
                                                     : "text-zinc-500"
                                             }`}
                                         >
@@ -119,7 +119,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                 <button
                                     type="button"
                                     onClick={() => window.print()}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#7C5CBF] hover:bg-[#6B4BA8] text-white text-xs font-semibold cursor-pointer"
                                 >
                                     <LuPrinter className="w-3.5 h-3.5" aria-hidden />
                                     <span>{cvT.cvModal.printBtn}</span>
@@ -127,7 +127,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
 
                                 <a
                                     href="/api/download-cv"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-[#2563EB]"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-[#7C5CBF]"
                                 >
                                     <LuDownload className="w-3.5 h-3.5" aria-hidden />
                                     <span>{cvT.cvModal.downloadOriginal}</span>
@@ -153,7 +153,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                     <h1 className="font-display text-2xl font-extrabold text-zinc-950">
                                         {cvT.hero.name}
                                     </h1>
-                                    <div className="text-[12.5px] font-semibold text-[#2563EB] mt-0.5">
+                                    <div className="text-[12.5px] font-semibold text-[#7C5CBF] mt-0.5">
                                         {cvT.cvModal.role}
                                     </div>
                                 </div>
@@ -163,7 +163,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                         <strong className="text-zinc-900">{cvT.contact.phoneDisplay}</strong>
                                     </div>
                                     <div>{cvT.cvModal.location}</div>
-                                    <div className="font-mono text-[#2563EB]">
+                                    <div className="font-mono text-[#7C5CBF]">
                                         github.com/NeuroDev204 · linkedin.com/in/syvan2004
                                     </div>
                                 </div>
@@ -204,7 +204,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                                         {item.period}
                                                     </span>
                                                 </div>
-                                                <div className="text-[11px] font-semibold text-[#2563EB]">
+                                                <div className="text-[11px] font-semibold text-[#7C5CBF]">
                                                     {item.title}
                                                 </div>
                                                 <p className="text-zinc-700 mt-0.5">– {item.summary}</p>

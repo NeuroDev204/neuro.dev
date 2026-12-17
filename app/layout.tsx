@@ -92,7 +92,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-zinc-100 antialiased selection:bg-[#2563EB]/15 dark:selection:bg-[#3B82F6]/30 selection:text-[#1D4ED8] dark:selection:text-blue-200 transition-colors duration-300">
+      <body className="bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-zinc-100 antialiased selection:bg-[#7C5CBF]/15 dark:selection:bg-[#8B5CF6]/30 selection:text-[#6B4BA8] dark:selection:text-blue-200 transition-colors duration-300">
         <Providers>{children}</Providers>
       </body>
     </html>

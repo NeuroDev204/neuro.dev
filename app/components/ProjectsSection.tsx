@@ -85,7 +85,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                                 <span className="ml-2">morphix.neuro.io.vn</span>
                             </div>
-                            <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">Rust · Web</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">Rust · Web</span>
                         </div>
                         <div className="relative aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-900">
                             <Image
@@ -108,7 +108,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                                 <span className="ml-2">{t.projects.blurVideo.windowTitle}</span>
                             </div>
-                            <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">
                                 {t.projects.blurVideo.latencyBadge}
                             </span>
                         </div>
@@ -129,16 +129,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
                         <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
                             <span>social-heartbeat · event-driven</span>
-                            <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">RabbitMQ</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">RabbitMQ</span>
                         </div>
                         <div className="p-4 flex flex-col justify-center gap-2 font-mono text-[11.5px] aspect-[16/10] w-full">
                             <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
                                 <span className="text-zinc-700 dark:text-zinc-300">profiles/&lt;org&gt;/</span>
-                                <span className="text-[#2563EB] dark:text-[#60A5FA]">Ingestion</span>
+                                <span className="text-[#7C5CBF] dark:text-[#A78BFA]">Ingestion</span>
                             </div>
                             <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
                                 <span className="text-zinc-700 dark:text-zinc-300">NLP · AI Analysis</span>
-                                <span className="text-[#2563EB] dark:text-[#60A5FA]">RabbitMQ</span>
+                                <span className="text-[#7C5CBF] dark:text-[#A78BFA]">RabbitMQ</span>
                             </div>
                             <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
                                 <span className="text-zinc-700 dark:text-zinc-300">ClickHouse · PostgreSQL</span>
@@ -156,7 +156,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
                         <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
                             <span>ecommerce-api</span>
-                            <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">Redis Lock</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">Redis Lock</span>
                         </div>
                         <div className="relative aspect-[16/10] w-full">
                             <Image
@@ -174,7 +174,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
                         <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
                             <span>coral-dsp · linux</span>
-                            <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">float32</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">float32</span>
                         </div>
                         <div className="p-6 flex flex-col items-center justify-center text-center gap-3 aspect-[16/10] w-full">
                             <Image src="/logos/coral.svg" alt="Coral DSP" width={48} height={48} className="w-12 h-12" />
@@ -193,16 +193,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
     const renderCard = (proj: (typeof t.projects.items)[number], isHorizontal: boolean): React.JSX.Element => (
         <article
             key={proj.id}
-            className={`grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-6 transition-colors hover:border-[#2563EB]/50 dark:hover:border-[#60A5FA]/50 ${
+            className={`grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-6 transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50 ${
                 isHorizontal ? "w-[82vw] max-w-[880px] shrink-0 h-full" : ""
             }`}
         >
             <div className="space-y-3">
                 <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{proj.meta}</div>
                 <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-zinc-50">{proj.title}</h3>
-                <div className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">{proj.category}</div>
+                <div className="text-xs font-semibold text-[#7C5CBF] dark:text-[#A78BFA]">{proj.category}</div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{proj.summary}</p>
-                <div className="text-[13px] text-zinc-800 dark:text-zinc-200 pl-3 py-2 border-l-2 border-[#2563EB] dark:border-[#60A5FA] bg-[#FAFAFA] dark:bg-[#09090B] rounded-r-lg">
+                <div className="text-[13px] text-zinc-800 dark:text-zinc-200 pl-3 py-2 border-l-2 border-[#7C5CBF] dark:border-[#A78BFA] bg-[#FAFAFA] dark:bg-[#09090B] rounded-r-lg">
                     <strong>{t.projects.highlightPrefix}</strong> {proj.highlight}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -220,7 +220,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                         type="button"
                         onClick={() => onSelectProject(proj.id)}
                         data-cursor-label={t.common.viewProject}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#7C5CBF] hover:bg-[#6B4BA8] text-white text-xs font-semibold transition-colors cursor-pointer"
                     >
                         {t.projects.viewArchitecture}
                     </button>
@@ -229,7 +229,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                             href={proj.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-[#7C5CBF] dark:hover:border-[#A78BFA] text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
                             <span>{t.projects.visitSite}</span>
                             <LuArrowUpRight className="w-3.5 h-3.5" aria-hidden />
@@ -240,7 +240,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                             href={proj.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-[#7C5CBF] dark:hover:border-[#A78BFA] text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
                             <span>{t.projects.source}</span>
                             <LuArrowUpRight className="w-3.5 h-3.5" aria-hidden />
@@ -261,7 +261,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             >
                 <div className="max-w-6xl mx-auto px-6">
                     <BlurReveal className="mb-9">
-                        <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1.5">
+                        <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                             {t.projects.eyebrow}
                         </span>
                         <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 max-w-2xl">
@@ -288,7 +288,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             {/* Mobile / Tablet vertical stack */}
             <div className="lg:hidden py-16 max-w-6xl mx-auto px-6">
                 <BlurReveal className="mb-8">
-                    <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1.5">
+                    <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                         {t.projects.eyebrow}
                     </span>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -307,7 +307,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             <div className="hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden">
                 <div className="max-w-6xl w-full mx-auto px-6 mb-6 flex items-end justify-between gap-4">
                     <div>
-                        <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1">
+                        <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1">
                             {t.projects.eyebrow}
                         </span>
                         <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -319,7 +319,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                     </div>
                     <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">
                         <span>{t.projects.scrollPrompt}</span>
-                        <LuArrowRight className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden />
+                        <LuArrowRight className="w-3.5 h-3.5 text-[#7C5CBF] dark:text-[#A78BFA]" aria-hidden />
                     </div>
                 </div>
 

@@ -72,8 +72,8 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                                 href={`#${item.id}`}
                                 className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${
                                     isActive
-                                        ? "text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#3B82F6]/15"
-                                        : "text-zinc-600 dark:text-zinc-400 hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:bg-[#2563EB]/5 dark:hover:bg-[#3B82F6]/10"
+                                        ? "text-[#7C5CBF] dark:text-[#A78BFA] bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15"
+                                        : "text-zinc-600 dark:text-zinc-400 hover:text-[#7C5CBF] dark:hover:text-[#A78BFA] hover:bg-[#7C5CBF]/5 dark:hover:bg-[#8B5CF6]/10"
                                 }`}
                             >
                                 {item.label}
@@ -93,7 +93,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                             onClick={() => setLanguage("vi")}
                             className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
                                 language === "vi"
-                                    ? "bg-white dark:bg-zinc-800 text-[#2563EB] dark:text-[#60A5FA] shadow-xs font-semibold"
+                                    ? "bg-white dark:bg-zinc-800 text-[#7C5CBF] dark:text-[#A78BFA] shadow-xs font-semibold"
                                     : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                             }`}
                         >
@@ -104,7 +104,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                             onClick={() => setLanguage("en")}
                             className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
                                 language === "en"
-                                    ? "bg-white dark:bg-zinc-800 text-[#2563EB] dark:text-[#60A5FA] shadow-xs font-semibold"
+                                    ? "bg-white dark:bg-zinc-800 text-[#7C5CBF] dark:text-[#A78BFA] shadow-xs font-semibold"
                                     : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                             }`}
                         >
@@ -117,7 +117,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                         onClick={toggleTheme}
                         aria-label={isDark ? t.nav.toggleThemeLight : t.nav.toggleThemeDark}
                         title={isDark ? t.nav.toggleThemeLight : t.nav.toggleThemeDark}
-                        className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] dark:hover:border-[#A78BFA] hover:text-[#7C5CBF] dark:hover:text-[#A78BFA] transition-colors cursor-pointer"
                     >
                         {isDark ? <LuSun className="w-4 h-4" aria-hidden /> : <LuMoon className="w-4 h-4" aria-hidden />}
                     </button>
@@ -126,7 +126,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                         type="button"
                         onClick={onOpenCv}
                         data-cursor-label={t.common.viewCvCursor}
-                        className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                        className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#7C5CBF] hover:bg-[#6B4BA8] text-white text-[13px] font-semibold transition-colors cursor-pointer"
                     >
                         {t.nav.cvCta}
                     </button>
@@ -146,7 +146,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
             <motion.div
                 aria-hidden="true"
                 style={{ scaleX: scrollYProgress }}
-                className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2563EB] dark:bg-[#60A5FA] origin-left"
+                className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#7C5CBF] dark:bg-[#A78BFA] origin-left"
             />
 
             <AnimatePresence>
@@ -163,7 +163,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                                 key={item.id}
                                 href={`#${item.id}`}
                                 onClick={() => setMenuOpen(false)}
-                                className="block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#2563EB] dark:hover:text-[#60A5FA]"
+                                className="block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#7C5CBF] dark:hover:text-[#A78BFA]"
                             >
                                 {item.label}
                             </a>
@@ -174,7 +174,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                                 setMenuOpen(false);
                                 onOpenCv();
                             }}
-                            className="w-full mt-2 py-2.5 rounded-lg bg-[#2563EB] text-white text-sm font-semibold cursor-pointer"
+                            className="w-full mt-2 py-2.5 rounded-lg bg-[#7C5CBF] text-white text-sm font-semibold cursor-pointer"
                         >
                             {t.nav.cvCta}
                         </button>

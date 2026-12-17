@@ -17,7 +17,7 @@ export function FaqSection(): React.JSX.Element {
         >
             <div className="max-w-6xl mx-auto px-6">
                 <BlurReveal className="mb-8">
-                    <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1.5">
+                    <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                         {t.faq.eyebrow}
                     </span>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -33,7 +33,7 @@ export function FaqSection(): React.JSX.Element {
                                 key={item.q}
                                 className={`rounded-xl border transition-colors bg-[#FAFAFA] dark:bg-[#09090B] ${
                                     isOpen
-                                        ? "border-[#2563EB]/50 dark:border-[#60A5FA]/50"
+                                        ? "border-[#7C5CBF]/50 dark:border-[#A78BFA]/50"
                                         : "border-zinc-200 dark:border-zinc-800"
                                 }`}
                             >
@@ -45,7 +45,7 @@ export function FaqSection(): React.JSX.Element {
                                 >
                                     <span>{item.q}</span>
                                     <LuPlus
-                                        className={`w-4 h-4 shrink-0 text-[#2563EB] dark:text-[#60A5FA] transition-transform duration-200 ${
+                                        className={`w-4 h-4 shrink-0 text-[#7C5CBF] dark:text-[#A78BFA] transition-transform duration-200 ${
                                             isOpen ? "rotate-45" : ""
                                         }`}
                                         aria-hidden

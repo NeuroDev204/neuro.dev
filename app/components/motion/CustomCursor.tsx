@@ -76,7 +76,7 @@ export function CustomCursor(): React.JSX.Element | null {
     const pillY = useSpring(rawY, { stiffness: 580, damping: 40, mass: 0.22 });
 
     const spotlightBg = useMotionTemplate`radial-gradient(180px circle at ${glowX}px ${glowY}px, ${
-        isDark ? "rgba(99, 102, 241, 0.08)" : "rgba(37, 99, 235, 0.04)"
+        isDark ? "rgba(99, 102, 241, 0.08)" : "rgba(124, 92, 191, 0.04)"
     }, transparent 70%)`;
 
     useEffect(() => {
@@ -387,11 +387,11 @@ export function CustomCursor(): React.JSX.Element | null {
                         transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
                         className={`transition-[background-color,border-color,box-shadow] duration-200 ${
                             mode === "snap"
-                                ? "border-[1.5px] border-indigo-500/75 dark:border-indigo-400/80 bg-[#2563EB]/[0.06] dark:bg-indigo-400/[0.1]"
+                                ? "border-[1.5px] border-indigo-500/75 dark:border-indigo-400/80 bg-[#7C5CBF]/[0.06] dark:bg-indigo-400/[0.1]"
                                 : mode === "reticle"
-                                  ? "border-[1.5px] border-[#2563EB]/85 dark:border-[#60A5FA]/85 bg-[#2563EB]/[0.06]"
+                                  ? "border-[1.5px] border-[#7C5CBF]/85 dark:border-[#A78BFA]/85 bg-[#7C5CBF]/[0.06]"
                                   : mode === "text"
-                                    ? "border-0 bg-[#2563EB]/85 dark:bg-[#60A5FA]/90"
+                                    ? "border-0 bg-[#7C5CBF]/85 dark:bg-[#A78BFA]/90"
                                     : "border-[1.5px] border-indigo-500/35 dark:border-indigo-400/40 bg-transparent"
                         }`}
                     />
@@ -414,7 +414,7 @@ export function CustomCursor(): React.JSX.Element | null {
                     } ${flipTop ? "bottom-4" : "top-4"}`}
                 >
                     <span>{label}</span>
-                    <LuArrowUpRight className="w-3 h-3 shrink-0 text-indigo-400 dark:text-[#2563EB]" aria-hidden />
+                    <LuArrowUpRight className="w-3 h-3 shrink-0 text-indigo-400 dark:text-[#7C5CBF]" aria-hidden />
                 </motion.div>
             </motion.div>
             <motion.div

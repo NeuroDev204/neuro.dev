@@ -510,7 +510,7 @@ export const translations = {
                 { id: "zalo" as SocialId, name: "Zalo", handle: "0978 275 054", url: "https://zalo.me/0978275054", color: "#0068FF" },
                 { id: "github" as SocialId, name: "GitHub", handle: "@NeuroDev204", url: "https://github.com/NeuroDev204", color: "#181717" },
                 { id: "linkedin" as SocialId, name: "LinkedIn", handle: "in/syvan2004", url: "https://www.linkedin.com/in/syvan2004/", color: "#0A66C2" },
-                { id: "morphix" as SocialId, name: "Morphix", handle: "morphix.neuro.io.vn", url: "https://morphix.neuro.io.vn", color: "#2563EB" },
+                { id: "morphix" as SocialId, name: "Morphix", handle: "morphix.neuro.io.vn", url: "https://morphix.neuro.io.vn", color: "#7C5CBF" },
             ],
         },
 
@@ -1059,7 +1059,7 @@ export const translations = {
                 { id: "zalo" as SocialId, name: "Zalo", handle: "0978 275 054", url: "https://zalo.me/0978275054", color: "#0068FF" },
                 { id: "github" as SocialId, name: "GitHub", handle: "@NeuroDev204", url: "https://github.com/NeuroDev204", color: "#181717" },
                 { id: "linkedin" as SocialId, name: "LinkedIn", handle: "in/syvan2004", url: "https://www.linkedin.com/in/syvan2004/", color: "#0A66C2" },
-                { id: "morphix" as SocialId, name: "Morphix", handle: "morphix.neuro.io.vn", url: "https://morphix.neuro.io.vn", color: "#2563EB" },
+                { id: "morphix" as SocialId, name: "Morphix", handle: "morphix.neuro.io.vn", url: "https://morphix.neuro.io.vn", color: "#7C5CBF" },
             ],
         },
 

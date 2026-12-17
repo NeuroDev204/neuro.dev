@@ -38,7 +38,7 @@ export function Footer({ onOpenCv }: FooterProps): React.JSX.Element {
                             rel="noopener noreferrer"
                             aria-label={s.name}
                             title={s.name}
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-[#7C5CBF] dark:hover:text-[#A78BFA] transition-colors"
                         >
                             {renderSocialIcon(s.id)}
                         </a>

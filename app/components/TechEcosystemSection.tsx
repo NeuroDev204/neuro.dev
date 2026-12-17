@@ -25,7 +25,7 @@ export function TechEcosystemSection({ onSelectProject }: TechEcosystemSectionPr
         >
             <div className="max-w-6xl mx-auto px-6">
                 <BlurReveal className="mb-8">
-                    <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1.5">
+                    <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                         {t.tech.eyebrow}
                     </span>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 max-w-2xl">
@@ -40,7 +40,7 @@ export function TechEcosystemSection({ onSelectProject }: TechEcosystemSectionPr
                             className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-3 md:gap-4 items-center px-5 py-3.5"
                         >
                             <div className="text-[13px] font-semibold text-zinc-950 dark:text-zinc-50">
-                                <span className="font-mono text-[11px] text-[#2563EB] dark:text-[#60A5FA] mr-2">
+                                <span className="font-mono text-[11px] text-[#7C5CBF] dark:text-[#A78BFA] mr-2">
                                     {tier.num}
                                 </span>
                                 {tier.name}
@@ -51,7 +51,7 @@ export function TechEcosystemSection({ onSelectProject }: TechEcosystemSectionPr
                                         key={item}
                                         className={`font-mono text-[11px] px-2.5 py-1 rounded-md border ${
                                             item === "AWS Cloud"
-                                                ? "border-[#2563EB]/30 bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 text-[#2563EB] dark:text-[#60A5FA] font-medium"
+                                                ? "border-[#7C5CBF]/30 bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 text-[#7C5CBF] dark:text-[#A78BFA] font-medium"
                                                 : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] text-zinc-700 dark:text-zinc-300"
                                         }`}
                                     >
@@ -74,14 +74,14 @@ export function TechEcosystemSection({ onSelectProject }: TechEcosystemSectionPr
                                     onClick={() => setActivePillarId(pillar.id)}
                                     className={`text-left rounded-xl border px-4 py-3 transition-colors cursor-pointer ${
                                         selected
-                                            ? "border-[#2563EB] dark:border-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#3B82F6]/15"
+                                            ? "border-[#7C5CBF] dark:border-[#A78BFA] bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15"
                                             : "border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] hover:border-zinc-300 dark:hover:border-zinc-700"
                                     }`}
                                 >
                                     <div
                                         className={`font-display text-sm font-bold ${
                                             selected
-                                                ? "text-[#2563EB] dark:text-[#60A5FA]"
+                                                ? "text-[#7C5CBF] dark:text-[#A78BFA]"
                                                 : "text-zinc-950 dark:text-zinc-50"
                                         }`}
                                     >
@@ -107,7 +107,7 @@ export function TechEcosystemSection({ onSelectProject }: TechEcosystemSectionPr
                                 {activePillar.skills.map((skill) => (
                                     <span
                                         key={skill}
-                                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 border border-[#2563EB]/25 text-[#2563EB] dark:text-[#60A5FA] font-medium"
+                                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 border border-[#7C5CBF]/25 text-[#7C5CBF] dark:text-[#A78BFA] font-medium"
                                     >
                                         {skill}
                                     </span>
@@ -126,12 +126,12 @@ export function TechEcosystemSection({ onSelectProject }: TechEcosystemSectionPr
                                         type="button"
                                         onClick={() => onSelectProject(proj.id)}
                                         data-cursor-label={t.common.viewProject}
-                                        className="w-full flex items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3.5 py-2.5 text-left hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition-colors cursor-pointer"
+                                        className="w-full flex items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3.5 py-2.5 text-left hover:border-[#7C5CBF] dark:hover:border-[#A78BFA] transition-colors cursor-pointer"
                                     >
                                         <span className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
                                             {proj.title}
                                         </span>
-                                        <span className="inline-flex items-center gap-1 font-mono text-xs text-[#2563EB] dark:text-[#60A5FA] shrink-0">
+                                        <span className="inline-flex items-center gap-1 font-mono text-xs text-[#7C5CBF] dark:text-[#A78BFA] shrink-0">
                                             <span>{t.tech.viewProject}</span>
                                             <LuArrowRight className="w-3.5 h-3.5" aria-hidden />
                                         </span>

@@ -31,7 +31,7 @@ export function MorphixSimulator(): React.JSX.Element {
                         {sim.windowTitle}
                     </span>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="shrink-0 font-mono text-[11px] font-semibold text-[#7C5CBF] dark:text-[#A78BFA]">
                     {sim.rightClickBadge}
                 </span>
             </div>
@@ -48,7 +48,7 @@ export function MorphixSimulator(): React.JSX.Element {
                                 onClick={() => handleSelectFile(idx)}
                                 className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                                     selected
-                                        ? "border-[#2563EB] dark:border-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 font-semibold text-[#2563EB] dark:text-[#60A5FA]"
+                                        ? "border-[#7C5CBF] dark:border-[#A78BFA] bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 font-semibold text-[#7C5CBF] dark:text-[#A78BFA]"
                                         : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700"
                                 }`}
                             >
@@ -69,8 +69,8 @@ export function MorphixSimulator(): React.JSX.Element {
                                 onClick={() => setActiveActionIndex(idx)}
                                 className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
                                     selected
-                                        ? "border-[#2563EB] dark:border-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 font-semibold text-[#2563EB] dark:text-[#60A5FA]"
-                                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB]/40"
+                                        ? "border-[#7C5CBF] dark:border-[#A78BFA] bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 font-semibold text-[#7C5CBF] dark:text-[#A78BFA]"
+                                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF]/40"
                                 }`}
                             >
                                 <span>{action.label}</span>

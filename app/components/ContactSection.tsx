@@ -21,7 +21,7 @@ function renderSocialIcon(id: SocialId): React.JSX.Element {
         case "linkedin":
             return <LuLinkedin className="w-[18px] h-[18px] text-[#0A66C2]" aria-hidden />;
         case "morphix":
-            return <LuGlobe className="w-[18px] h-[18px] text-[#2563EB] dark:text-[#60A5FA]" aria-hidden />;
+            return <LuGlobe className="w-[18px] h-[18px] text-[#7C5CBF] dark:text-[#A78BFA]" aria-hidden />;
     }
 }
 
@@ -91,7 +91,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
         >
             <div className="max-w-6xl mx-auto px-6">
                 <BlurReveal className="mb-9">
-                    <span className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA] block mb-1.5">
+                    <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                         {contact.eyebrow}
                     </span>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -115,13 +115,13 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                 <button
                                     type="button"
                                     onClick={() => copyValue("email", contact.email)}
-                                    className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+                                    className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] hover:text-[#7C5CBF] transition-colors cursor-pointer"
                                 >
                                     {copiedField === "email" ? t.common.copied : t.common.copy}
                                 </button>
                                 <a
                                     href={`mailto:${contact.email}`}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] hover:text-[#7C5CBF] transition-colors"
                                 >
                                     <span>{contact.sendEmail}</span>
                                     <LuArrowUpRight className="w-3 h-3" aria-hidden />
@@ -140,13 +140,13 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                 <button
                                     type="button"
                                     onClick={() => copyValue("phone", contact.phoneRaw)}
-                                    className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+                                    className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] hover:text-[#7C5CBF] transition-colors cursor-pointer"
                                 >
                                     {copiedField === "phone" ? t.common.copied : t.common.copy}
                                 </button>
                                 <a
                                     href={`tel:${contact.phoneRaw}`}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#7C5CBF] hover:text-[#7C5CBF] transition-colors"
                                 >
                                     <LuPhone className="w-3 h-3" aria-hidden />
                                     <span>{contact.callLabel}</span>
@@ -155,7 +155,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                     href={`https://zalo.me/${contact.phoneRaw}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#0068FF]/30 bg-[#0068FF]/5 text-xs font-medium text-[#0068FF] dark:text-[#60A5FA] hover:border-[#0068FF] transition-colors"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#0068FF]/30 bg-[#0068FF]/5 text-xs font-medium text-[#0068FF] dark:text-[#A78BFA] hover:border-[#0068FF] transition-colors"
                                 >
                                     <span>{contact.zaloLabel}</span>
                                     <LuArrowUpRight className="w-3 h-3" aria-hidden />
@@ -175,13 +175,13 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                 type="button"
                                 onClick={onOpenCv}
                                 data-cursor-label={t.common.viewCvCursor}
-                                className="flex-1 py-2 px-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
+                                className="flex-1 py-2 px-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:border-[#7C5CBF] hover:text-[#7C5CBF] transition-colors cursor-pointer"
                             >
                                 {contact.viewCvCta}
                             </button>
                             <a
                                 href="/api/download-cv"
-                                className="py-2 px-3 rounded-lg bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:bg-[#2563EB]/15 transition-colors"
+                                className="py-2 px-3 rounded-lg bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 text-xs font-semibold text-[#7C5CBF] dark:text-[#A78BFA] hover:bg-[#7C5CBF]/15 transition-colors"
                             >
                                 {contact.downloadCvCta}
                             </a>
@@ -204,7 +204,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder={form.namePlaceholder}
-                                    className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                                    className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-[#7C5CBF] focus:ring-2 focus:ring-[#7C5CBF]/20"
                                 />
                             </div>
                             <div>
@@ -218,7 +218,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder={form.emailPlaceholder}
-                                    className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                                    className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-[#7C5CBF] focus:ring-2 focus:ring-[#7C5CBF]/20"
                                 />
                             </div>
                         </div>
@@ -237,7 +237,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                             onClick={() => setProjectTypeIndex(idx)}
                                             className={`px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
                                                 active
-                                                    ? "border-[#2563EB] dark:border-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 text-[#2563EB] dark:text-[#60A5FA] font-semibold"
+                                                    ? "border-[#7C5CBF] dark:border-[#A78BFA] bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 text-[#7C5CBF] dark:text-[#A78BFA] font-semibold"
                                                     : "border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-600 dark:text-zinc-400"
                                             }`}
                                         >
@@ -263,7 +263,7 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                             onClick={() => setTimelineIndex(active ? null : idx)}
                                             className={`px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
                                                 active
-                                                    ? "border-[#2563EB] dark:border-[#60A5FA] bg-[#2563EB]/10 dark:bg-[#3B82F6]/15 text-[#2563EB] dark:text-[#60A5FA] font-semibold"
+                                                    ? "border-[#7C5CBF] dark:border-[#A78BFA] bg-[#7C5CBF]/10 dark:bg-[#8B5CF6]/15 text-[#7C5CBF] dark:text-[#A78BFA] font-semibold"
                                                     : "border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-600 dark:text-zinc-400"
                                             }`}
                                         >
@@ -285,14 +285,14 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 placeholder={form.messagePlaceholder}
-                                className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                                className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 outline-none focus:border-[#7C5CBF] focus:ring-2 focus:ring-[#7C5CBF]/20"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={status === "sending"}
-                            className="w-full py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+                            className="w-full py-2.5 px-4 rounded-xl bg-[#7C5CBF] hover:bg-[#6B4BA8] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
                         >
                             {status === "sending" ? form.sending : `${form.submit} →`}
                         </button>
@@ -333,14 +333,14 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
                                     <TiltCard
                                         maxTilt={6}
                                         spotlightColor={spotlight}
-                                        className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 transition-colors group-hover:border-[#2563EB]/50 dark:group-hover:border-[#60A5FA]/50"
+                                        className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 transition-colors group-hover:border-[#7C5CBF]/50 dark:group-hover:border-[#A78BFA]/50"
                                     >
                                         <div className="flex items-center justify-between mb-3">
                                             <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#FAFAFA] dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
                                                 {renderSocialIcon(social.id)}
                                             </span>
                                             <LuArrowUpRight
-                                                className="w-4 h-4 text-zinc-400 group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors"
+                                                className="w-4 h-4 text-zinc-400 group-hover:text-[#7C5CBF] dark:group-hover:text-[#A78BFA] transition-colors"
                                                 aria-hidden
                                             />
                                         </div>

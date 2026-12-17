@@ -14,7 +14,7 @@ export function MarqueeStrip(): React.JSX.Element {
                 {[...t.marquee, ...t.marquee].map((item, idx) => (
                     <span key={`${item}-${idx}`} className="inline-flex items-center gap-6">
                         <span>{item}</span>
-                        <span className="text-[#2563EB] dark:text-[#60A5FA]">·</span>
+                        <span className="text-[#7C5CBF] dark:text-[#A78BFA]">·</span>
                     </span>
                 ))}
             </div>
