@@ -231,7 +231,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-[#7C5CBF] dark:hover:border-[#A78BFA] text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
                         >
-                            <span>{t.projects.visitSite}</span>
+                            <span>{proj.id === "morphix" ? t.projects.download : t.projects.visitSite}</span>
                             <LuArrowUpRight className="w-3.5 h-3.5" aria-hidden />
                         </a>
                     )}

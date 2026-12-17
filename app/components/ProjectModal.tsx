@@ -223,7 +223,7 @@ export function ProjectModal({
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#7C5CBF] hover:bg-[#6B4BA8] text-white text-xs font-semibold"
                                     >
-                                        <span>{t.projects.visitSite}</span>
+                                        <span>{project.id === "morphix" ? t.projects.download : t.projects.visitSite}</span>
                                         <LuArrowUpRight className="w-3.5 h-3.5" aria-hidden />
                                     </a>
                                 )}

@@ -98,6 +98,7 @@ export const translations = {
             viewArchitectureShort: "Xem kiến trúc",
             scrollPrompt: "Cuộn xuống để lướt xem các dự án tiếp theo",
             visitSite: "Mở trang",
+            download: "Tải về",
             source: "GitHub",
             liveStatus: "Live",
             blurVideo: {
@@ -647,6 +648,7 @@ export const translations = {
             viewArchitectureShort: "Architecture",
             scrollPrompt: "Scroll down to browse projects",
             visitSite: "Visit site",
+            download: "Download",
             source: "GitHub",
             liveStatus: "Live",
             blurVideo: {
