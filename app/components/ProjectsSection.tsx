@@ -131,7 +131,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                             <span>social-heartbeat · event-driven</span>
                             <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">RabbitMQ</span>
                         </div>
-                        <div className="p-4 space-y-2 font-mono text-[11.5px]">
+                        <div className="p-4 flex flex-col justify-center gap-2 font-mono text-[11.5px] aspect-[16/10] w-full">
                             <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
                                 <span className="text-zinc-700 dark:text-zinc-300">profiles/&lt;org&gt;/</span>
                                 <span className="text-[#2563EB] dark:text-[#60A5FA]">Ingestion</span>
@@ -176,7 +176,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                             <span>coral-dsp · linux</span>
                             <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">float32</span>
                         </div>
-                        <div className="p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[210px]">
+                        <div className="p-6 flex flex-col items-center justify-center text-center gap-3 aspect-[16/10] w-full">
                             <Image src="/logos/coral.svg" alt="Coral DSP" width={48} height={48} className="w-12 h-12" />
                             <strong className="text-sm text-zinc-950 dark:text-zinc-50">
                                 PipeWire / PulseAudio Virtual Sink
@@ -194,7 +194,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
         <article
             key={proj.id}
             className={`grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-6 transition-colors hover:border-[#2563EB]/50 dark:hover:border-[#60A5FA]/50 ${
-                isHorizontal ? "w-[82vw] max-w-[880px] shrink-0" : ""
+                isHorizontal ? "w-[82vw] max-w-[880px] shrink-0 h-full" : ""
             }`}
         >
             <div className="space-y-3">
@@ -326,7 +326,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 <motion.div
                     ref={trackRef}
                     style={{ x }}
-                    className="flex items-center gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12 will-change-transform"
+                    className="flex items-stretch gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12 will-change-transform"
                 >
                     {t.projects.items.map((proj) => renderCard(proj, true))}
                 </motion.div>
