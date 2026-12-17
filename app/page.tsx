@@ -1,132 +1,48 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { useMotionValue } from "motion/react";
-import { useLanguage } from "./i18n";
+import { useState } from "react";
+import type { ProjectId } from "./i18n/translations";
+import { ContactSection } from "./components/ContactSection";
+import { CvModal } from "./components/CvModal";
+import { ExpertiseSection } from "./components/ExpertiseSection";
+import { FaqSection } from "./components/FaqSection";
 import { Footer } from "./components/Footer";
-import { GalaxyBackdrop } from "./components/GalaxyBackdrop";
+import { HeroSection } from "./components/HeroSection";
+import { JourneySection } from "./components/JourneySection";
+import { MarqueeStrip } from "./components/MarqueeStrip";
 import { Navigation } from "./components/Navigation";
-import {
-    ScrollDrumStage,
-    type DrumBeatItem,
-} from "./components/ScrollDrumStage";
-import { HeroBeat } from "./components/beats/HeroBeat";
+import { ProjectModal } from "./components/ProjectModal";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { ScrollToTopButton } from "./components/ScrollToTopButton";
+import { TechEcosystemSection } from "./components/TechEcosystemSection";
+import { CustomCursor } from "./components/motion/CustomCursor";
 
-function BeatLoader() {
-    return (
-        <div className="space-y-4">
-            <div className="h-6 w-40 animate-pulse rounded-md bg-white/[0.06]" />
-            <div className="h-10 w-2/3 animate-pulse rounded-md bg-white/[0.05]" />
-            <div className="h-64 w-full animate-pulse rounded-lg border border-line bg-white/[0.03]" />
-        </div>
-    );
-}
-
-const MorphixBeat = dynamic(
-    () => import("./components/beats/MorphixBeat").then((m) => m.MorphixBeat),
-    { loading: () => <BeatLoader /> },
-);
-
-const BlurBeat = dynamic(
-    () => import("./components/beats/BlurBeat").then((m) => m.BlurBeat),
-    { loading: () => <BeatLoader /> },
-);
-
-const SystemsBeat = dynamic(
-    () => import("./components/beats/SystemsBeat").then((m) => m.SystemsBeat),
-    { loading: () => <BeatLoader /> },
-);
-
-const ClientBeat = dynamic(
-    () => import("./components/beats/ClientBeat").then((m) => m.ClientBeat),
-    { loading: () => <BeatLoader /> },
-);
-
-const CapabilitiesBeat = dynamic(
-    () =>
-        import("./components/beats/CapabilitiesBeat").then(
-            (m) => m.CapabilitiesBeat,
-        ),
-    { loading: () => <BeatLoader /> },
-);
-
-const ContactBeat = dynamic(
-    () => import("./components/beats/ContactBeat").then((m) => m.ContactBeat),
-    { loading: () => <BeatLoader /> },
-);
-
-export default function Home() {
-    const { t } = useLanguage();
-    const [activeBeat, setActiveBeat] = useState(0);
-    const scrollProgress = useMotionValue(0);
-    const jumpFnRef = useRef<(index: number) => void>(() => {});
-
-    const registerJump = useCallback((fn: (index: number) => void) => {
-        jumpFnRef.current = fn;
-    }, []);
-
-    const handleSelectBeat = useCallback((index: number) => {
-        jumpFnRef.current(index);
-    }, []);
-
-    const beats: DrumBeatItem[] = useMemo(
-        () => [
-            {
-                id: "intro",
-                render: () => (
-                    <HeroBeat
-                        onExploreWork={() => jumpFnRef.current(1)}
-                        onStartProject={() => jumpFnRef.current(6)}
-                    />
-                ),
-            },
-            {
-                id: "morphix",
-                render: () => <MorphixBeat />,
-            },
-            {
-                id: "blur",
-                render: (isActive: boolean) => <BlurBeat isActive={isActive} />,
-            },
-            {
-                id: "systems",
-                render: () => <SystemsBeat />,
-            },
-            {
-                id: "client",
-                render: () => <ClientBeat />,
-            },
-            {
-                id: "capabilities",
-                render: () => <CapabilitiesBeat />,
-            },
-            {
-                id: "contact",
-                render: () => <ContactBeat />,
-            },
-        ],
-        [],
-    );
+export default function Home(): React.JSX.Element {
+    const [selectedProjectId, setSelectedProjectId] = useState<ProjectId | null>(null);
+    const [isCvOpen, setIsCvOpen] = useState(false);
 
     return (
-        <>
-            <GalaxyBackdrop scrollProgress={scrollProgress} />
-            <Navigation
-                activeBeat={activeBeat}
-                onSelectBeat={handleSelectBeat}
-            />
-            <main className="relative z-10">
-                <ScrollDrumStage
-                    beats={beats}
-                    labels={t.nav.beats}
-                    activeBeat={activeBeat}
-                    onActiveBeatChange={setActiveBeat}
-                    scrollProgress={scrollProgress}
-                    onRegisterJump={registerJump}
-                />
+        <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-zinc-100 transition-colors duration-300">
+            <Navigation onOpenCv={() => setIsCvOpen(true)} />
+            <main>
+                <HeroSection onOpenCv={() => setIsCvOpen(true)} />
+                <MarqueeStrip />
+                <ExpertiseSection />
+                <ProjectsSection onSelectProject={setSelectedProjectId} />
+                <TechEcosystemSection onSelectProject={setSelectedProjectId} />
+                <JourneySection onOpenCv={() => setIsCvOpen(true)} />
+                <FaqSection />
+                <ContactSection onOpenCv={() => setIsCvOpen(true)} />
             </main>
-            <Footer />
-        </>
+            <Footer onOpenCv={() => setIsCvOpen(true)} />
+            <CustomCursor />
+            <ScrollToTopButton />
+            <ProjectModal
+                projectId={selectedProjectId}
+                onClose={() => setSelectedProjectId(null)}
+                onSelectProject={setSelectedProjectId}
+            />
+            <CvModal isOpen={isCvOpen} onClose={() => setIsCvOpen(false)} />
+        </div>
     );
 }

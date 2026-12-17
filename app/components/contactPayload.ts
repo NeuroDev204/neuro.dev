@@ -1,6 +1,15 @@
-import { translations } from "../i18n/translations.ts";
-
 export const FORMSPREE_ENDPOINT = "https://formspree.io/f/meoylvrv";
+
+const CANONICAL_PROJECT_TYPES = [
+    "Business Website",
+    "AI Feature",
+    "Backend / API",
+    "Cloud / DevOps",
+    "Full MVP",
+    "Collaboration",
+] as const;
+
+const CANONICAL_TIMELINES = ["ASAP", "1–3 months", "Flexible"] as const;
 
 export interface ContactFormPayload {
     name: string;
@@ -17,12 +26,12 @@ export function buildContactPayload(input: {
     timelineIndex: number | null;
     message: string;
 }): ContactFormPayload {
-    const enForm = translations.en.contact.form;
-    const projectType = enForm.projectTypes[input.projectTypeIndex] ?? enForm.projectTypes[0];
+    const projectType =
+        CANONICAL_PROJECT_TYPES[input.projectTypeIndex] ?? CANONICAL_PROJECT_TYPES[0];
     const timeline =
         input.timelineIndex === null
             ? "Not specified"
-            : (enForm.timelines[input.timelineIndex] ?? "Not specified");
+            : (CANONICAL_TIMELINES[input.timelineIndex] ?? "Not specified");
 
     return {
         name: input.name.trim(),

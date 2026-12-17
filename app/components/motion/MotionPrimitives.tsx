@@ -179,11 +179,7 @@ export function CountUpValue({
     );
 
     useEffect(() => {
-        if (reduced || target === null) {
-            setDisplay(value);
-            return;
-        }
-        if (!inView) return;
+        if (reduced || target === null || !inView) return;
 
         let raf = 0;
         const start = performance.now();
@@ -203,7 +199,7 @@ export function CountUpValue({
 
     return (
         <span ref={ref} className={className}>
-            {display}
+            {reduced || target === null ? value : display}
         </span>
     );
 }

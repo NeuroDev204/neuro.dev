@@ -1055,7 +1055,9 @@ export const translations = {
 
 export type Language = "vi" | "en";
 
-type DeepWiden<T> = T extends string
+type DeepWiden<T> = T extends ProjectId | JourneyTrack | SkillPillarId | SocialId
+    ? T
+    : T extends string
     ? string
     : T extends boolean
       ? boolean
