@@ -146,75 +146,110 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
 
                         <div
                             style={{ transform: `scale(${zoom})`, transformOrigin: "top center" }}
-                            className="cv-print-sheet bg-white text-zinc-900 border border-zinc-200 rounded-xl p-5 sm:p-7 text-[11.5px] leading-[1.45] shadow-sm mx-auto max-w-[794px]"
+                            className="cv-print-sheet bg-white text-zinc-900 border border-zinc-200 rounded-xl p-6 sm:p-8 text-[11.5px] leading-[1.46] shadow-sm mx-auto max-w-[794px]"
                         >
-                            <div className="flex flex-wrap justify-between items-start gap-3">
+                            <div className="flex flex-wrap justify-between items-start gap-3 pb-3 border-b border-zinc-200">
                                 <div>
-                                    <h1 className="font-display text-xl font-extrabold text-zinc-950">
-                                        {cvT.cvModal.fullName}
+                                    <h1 className="font-display text-2xl font-extrabold text-zinc-950">
+                                        {cvT.hero.name}
                                     </h1>
                                     <div className="text-[12.5px] font-semibold text-[#2563EB] mt-0.5">
                                         {cvT.cvModal.role}
                                     </div>
                                 </div>
-                                <div className="font-mono text-[10.5px] text-zinc-600 sm:text-right space-y-0.5">
-                                    <div>{cvT.contact.email} · {cvT.contact.phoneDisplay}</div>
+                                <div className="text-[10.5px] text-zinc-600 sm:text-right space-y-0.5">
+                                    <div>
+                                        <strong className="text-zinc-900">{cvT.contact.email}</strong> ·{" "}
+                                        <strong className="text-zinc-900">{cvT.contact.phoneDisplay}</strong>
+                                    </div>
                                     <div>{cvT.cvModal.location}</div>
-                                    <div>github.com/NeuroDev204 · in/syvan2004</div>
+                                    <div className="font-mono text-[#2563EB]">
+                                        github.com/NeuroDev204 · linkedin.com/in/syvan2004
+                                    </div>
                                 </div>
                             </div>
 
-                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
-                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1">
-                                    {cvT.cvModal.summaryHeading}
+                            <div className="mt-3.5">
+                                <div className="font-display text-[12.5px] font-bold text-zinc-950 pb-1 mb-1.5 border-b border-zinc-100">
+                                    01. {cvT.cvModal.summaryHeading}
                                 </div>
                                 <p className="text-zinc-700">{cvT.cvModal.summary}</p>
                             </div>
 
-                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
-                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1.5">
-                                    {cvT.cvModal.experienceHeading}
+                            <div className="mt-3.5">
+                                <div className="font-display text-[12.5px] font-bold text-zinc-950 pb-1 mb-1.5 border-b border-zinc-100">
+                                    02. {previewLang === "vi" ? "Mục tiêu nghề nghiệp" : "Career Objectives"}
                                 </div>
-                                <div className="space-y-1.5">
-                                    {cvT.journey.items
-                                        .filter((item) => item.track === "work")
-                                        .map((item) => (
-                                            <div key={item.order}>
-                                                <div className="flex flex-wrap justify-between gap-2 font-semibold text-zinc-950">
-                                                    <span>
-                                                        {item.title} — {item.organization}
-                                                    </span>
-                                                    <span className="font-mono text-[10.5px] text-zinc-500">
-                                                        {item.period}
-                                                    </span>
-                                                </div>
-                                                <p className="text-zinc-700">{item.summary}</p>
-                                            </div>
-                                        ))}
-                                </div>
-                            </div>
-
-                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
-                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1.5">
-                                    {cvT.cvModal.projectsHeading}
-                                </div>
-                                <div className="space-y-1">
-                                    {cvT.projects.items.map((proj) => (
-                                        <p key={proj.id} className="text-zinc-700">
-                                            <strong className="text-zinc-950">{proj.title}:</strong> {proj.summary}
+                                <div className="space-y-1 text-zinc-700">
+                                    {cvT.journey.vision.map((v) => (
+                                        <p key={v.tag}>
+                                            <strong className="text-zinc-950">{v.title}:</strong> {v.description}
                                         </p>
                                     ))}
                                 </div>
                             </div>
 
-                            <div className="mt-3 pt-2.5 border-t border-zinc-200">
-                                <div className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#2563EB] mb-1">
-                                    {cvT.cvModal.educationHeading}
+                            <div className="mt-3.5">
+                                <div className="font-display text-[12.5px] font-bold text-zinc-950 pb-1 mb-2 border-b border-zinc-100">
+                                    03. {cvT.cvModal.experienceHeading} &amp; {cvT.cvModal.projectsHeading}
+                                </div>
+                                <div className="space-y-2.5">
+                                    {cvT.journey.items
+                                        .filter((item) => item.track === "work")
+                                        .map((item) => (
+                                            <div key={item.order}>
+                                                <div className="flex flex-wrap justify-between gap-2 font-bold text-zinc-950">
+                                                    <span>{item.organization}</span>
+                                                    <span className="font-mono text-[10.5px] font-normal text-zinc-500">
+                                                        {item.period}
+                                                    </span>
+                                                </div>
+                                                <div className="text-[11px] font-semibold text-[#2563EB]">
+                                                    {item.title}
+                                                </div>
+                                                <p className="text-zinc-700 mt-0.5">– {item.summary}</p>
+                                            </div>
+                                        ))}
+                                    <div className="pt-1">
+                                        <div className="font-bold text-zinc-950 mb-1">
+                                            {cvT.cvModal.projectsHeading}
+                                        </div>
+                                        <div className="space-y-0.5 text-zinc-700">
+                                            {cvT.projects.items.map((proj) => (
+                                                <p key={proj.id}>
+                                                    – <strong className="text-zinc-950">{proj.title}:</strong>{" "}
+                                                    {proj.summary}
+                                                </p>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="mt-3.5">
+                                <div className="font-display text-[12.5px] font-bold text-zinc-950 pb-1 mb-2 border-b border-zinc-100">
+                                    04. {previewLang === "vi" ? "Kỹ năng Kỹ thuật" : "Technical Skills"}
+                                </div>
+                                <div className="grid grid-cols-2 gap-x-5 gap-y-2">
+                                    {cvT.tech.pillars.map((p) => (
+                                        <div key={p.id}>
+                                            <div className="font-bold text-zinc-950 text-[11px]">{p.title}</div>
+                                            <div className="text-zinc-600 text-[10.5px]">
+                                                {p.skills.join(" · ")}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="mt-3.5">
+                                <div className="font-display text-[12.5px] font-bold text-zinc-950 pb-1 mb-1.5 border-b border-zinc-100">
+                                    05. {cvT.cvModal.educationHeading}
                                 </div>
                                 <p className="text-zinc-950 font-semibold">
                                     {cvT.journey.education.school} — {cvT.journey.education.program} · GPA 3.29/4.0
                                 </p>
-                                <p className="text-zinc-700 mt-0.5">
+                                <p className="text-zinc-600 mt-0.5 text-[10.5px]">
                                     {cvT.journey.certifications.items
                                         .map((c) => `${c.title} (${c.issuer})`)
                                         .join(" · ")}
