@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
-const sansSoft = Plus_Jakarta_Sans({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
-  variable: "--font-sans-soft",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+const beVietnam = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 const description =
-  "Pham Van Sy (neuro) — AI Engineer at AIDT HUTECH. Building production Vietnamese NLP, event-driven microservices, and 100% offline Rust desktop software.";
+  "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI, Freelance Full-stack Developer. Thiết kế, lập trình và bàn giao trọn gói Web doanh nghiệp, Backend chịu tải, AI tiếng Việt và hạ tầng AWS Cloud.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://neuro.io.vn"),
-  title: "Pham Van Sy (neuro) — AI & Systems Engineer",
+  title: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI · Freelance Full-stack",
   description,
   icons: {
     icon: "/favicon.png",
@@ -28,31 +37,30 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   keywords: [
+    "Freelance Developer",
     "AI Engineer",
-    "AIDT HUTECH",
+    "Full-stack Developer",
+    "Phạm Văn Sỹ",
+    "Pham Van Sy",
+    "neuro",
+    "Next.js",
+    "Spring Boot",
+    "AWS DevOps",
     "Morphix",
     "Rust",
-    "NLP",
     "PhoBERT",
-    "ONNX",
-    "FastAPI",
-    "Spring Boot",
-    "Kafka",
-    "Backend Developer",
-    "Pham Van Sy",
-    "Phạm Văn Sỹ",
   ],
   authors: [{ name: "Pham Van Sy", url: "https://github.com/NeuroDev204" }],
   openGraph: {
-    title: "Pham Van Sy (neuro) — AI & Systems Engineer",
+    title: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI · Freelance Full-stack",
     description,
     type: "website",
-    locale: "en_US",
-    images: [{ url: "/profile.webp", width: 1000, height: 934, alt: "Pham Van Sy" }],
+    locale: "vi_VN",
+    images: [{ url: "/profile.webp", width: 1000, height: 934, alt: "Phạm Văn Sỹ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pham Van Sy (neuro) — AI & Systems Engineer",
+    title: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI · Freelance Full-stack",
     description,
     images: ["/profile.webp"],
   },
@@ -62,14 +70,21 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `(function(){try{var s=localStorage.getItem('portfolio-theme');var d=s==='dark';document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>): React.JSX.Element {
   return (
-    <html lang="en" className={`${sansSoft.variable} ${geistMono.variable}`}>
+    <html
+      lang="vi"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${beVietnam.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* AdSense site verification: must be in the server-rendered <head>, so no next/script. */}
         <script
           async
@@ -77,7 +92,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="antialiased">
+      <body className="bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-zinc-100 antialiased selection:bg-[#2563EB]/15 dark:selection:bg-[#3B82F6]/30 selection:text-[#1D4ED8] dark:selection:text-blue-200 transition-colors duration-300">
         <Providers>{children}</Providers>
       </body>
     </html>

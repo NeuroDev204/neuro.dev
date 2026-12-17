@@ -1,588 +1,1081 @@
+export type ProjectId = "greentech" | "morphix" | "blur" | "ecommerce" | "coral";
+export type JourneyTrack = "work" | "milestone" | "learning";
+export type SkillPillarId = "web" | "backend" | "ai" | "infra";
+export type SocialId = "zalo" | "github" | "linkedin" | "morphix";
+
 export const translations = {
-    en: {
-        nav: {
-            work: "Work",
-            capabilities: "Capabilities",
-            process: "How I Work",
-            contact: "Contact",
-            cv: "CV.pdf",
-            cta: "Start a project",
-            menu: "Menu",
-            openMenu: "Open menu",
-            closeMenu: "Close menu",
-            language: "Language",
-            primary: "Primary",
-            beats: ["Intro", "Morphix", "Blur", "Systems", "Freelance", "Capabilities", "Contact"],
-        },
-
-        hero: {
-            badge: "Available for freelance & full-time",
-            title: "AI systems & native software built for production.",
-            description:
-                "Pham Van Sy (neuro) — AI Engineer at AIDT, HUTECH. Shipping Vietnamese NLP, event-driven backends, and offline Rust tools.",
-            primaryCta: "Start a project",
-            secondaryCta: "See shipped work",
-            cvCta: "Download CV",
-            scrollHint: "Scroll to explore",
-            metrics: [
-                { value: "120+ downloads", label: "Morphix Rust · < 15 ms · 28 MB" },
-                { value: "24 ms", label: "PhoBERT ONNX · 1.48× faster" },
-                { value: "5 services", label: "Kafka · CQRS · Outbox/Saga" },
-            ],
-            architecture: {
-                eyebrow: "Live Architecture · Blur",
-                steps: [
-                    { title: "New comment", detail: "POST /comments · Spring Boot", tag: "API", highlight: false },
-                    { title: "Event queued", detail: "Kafka · comment.created", tag: "Async", highlight: false },
-                    { title: "Toxicity check", detail: "PhoBERT · ONNX Runtime", tag: "24 ms", highlight: true },
-                    { title: "Feed updated", detail: "CQRS projection · Redis cache", tag: "Sync", highlight: false },
-                ],
-            },
-            stackLabel: "Core Production Stack",
-            profile: {
-                name: "Pham Van Sy",
-                role: "AI & Systems",
-                photoAlt: "Pham Van Sy at HUTECH",
-                credentials: [
-                    { label: "Current Role", value: "AI Engineer · AIDT, HUTECH" },
-                    { label: "Education", value: "B.S. Software Engineering · HUTECH (Outstanding Student 24–25)" },
-                    { label: "Previous", value: "Backend Intern · Amethyst Medical" },
-                    { label: "Base & Languages", value: "Ho Chi Minh City · EN & VI" },
-                ],
-                github: "GitHub",
-                linkedin: "LinkedIn",
-                morphix: "Morphix",
-            },
-        },
-
-        work: {
-            eyebrow: "Shipped Work",
-            title: "Measured in production.",
-            subtitle: "Open-source tools, microservices, and low-level native software.",
-            visitSite: "Visit site",
-            source: "Source",
-            systems: {
-                eyebrow: "Additional Systems",
-                title: "Backend & Native DSP",
-                description: "Concurrency-safe Java APIs and low-latency C++ / PulseAudio audio.",
-            },
-            morphix: {
-                badges: ["Live · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
-                title: "Morphix — offline right-click file utility",
-                description:
-                    "Native Rust replacement for heavy converters. Works directly inside Windows & Linux file managers.",
-                highlights: [
-                    "30+ formats via FFmpeg & PDFium",
-                    "Non-destructive · ~28 MB RAM · ~24.1 MB installer",
-                ],
-                stats: [
-                    { value: "120+", label: "downloads" },
-                    { value: "< 15 ms", label: "start" },
-                    { value: "30+", label: "formats" },
-                ],
-                simulator: {
-                    windowTitle: "Right-click simulation (Click to try)",
-                    selectLabel: "Sample files:",
-                    selectHint: "Click to switch file",
-                    rightClickBadge: "Right-click",
-                    menuTitle: "Morphix Menu",
-                    menuHint: "Click an action to run:",
-                    doneTitle: "Morphix finished instantly",
-                    savedPrefix: "Created ",
-                    savedSuffix: ", placed beside the original file.",
-                    files: [
-                        {
-                            key: "image",
-                            tabLabel: "Anh.png",
-                            ico: "PNG",
-                            base: "hinh-anh-banner",
-                            name: "hinh-anh-banner.png",
-                            meta: "14.8 MB · 3840 x 2160 · PNG",
-                            dotColor: "#0f766e",
-                            actions: [
-                                { label: "Convert to WebP (87% smaller)", ext: ".webp", size: "1.9 MB", saving: "87% smaller", ms: "18ms" },
-                                { label: "Convert to high-quality AVIF", ext: ".avif", size: "1.4 MB", saving: "90% smaller", ms: "32ms" },
-                                { label: "Resize 50% (1920x1080)", ext: "-resized.png", size: "3.2 MB", saving: "78% smaller", ms: "14ms" },
-                            ],
-                        },
-                        {
-                            key: "video",
-                            tabLabel: "Video.mov",
-                            ico: "MOV",
-                            base: "podcast-quay-man-hinh",
-                            name: "podcast-quay-man-hinh.mov",
-                            meta: "248.5 MB · 1080p 60fps · ProRes",
-                            dotColor: "#0284c7",
-                            actions: [
-                                { label: "Extract MP3 audio (320kbps)", ext: ".mp3", size: "16.4 MB", saving: "93% smaller", ms: "142ms" },
-                                { label: "Convert to MP4 (lightweight H.264)", ext: ".mp4", size: "38.2 MB", saving: "85% smaller", ms: "1.1s" },
-                                { label: "Create short GIF (10s)", ext: ".gif", size: "8.1 MB", saving: "web-ready", ms: "380ms" },
-                            ],
-                        },
-                        {
-                            key: "doc",
-                            tabLabel: "BaoCao.docx",
-                            ico: "DOC",
-                            base: "hop-dong-bao-cao",
-                            name: "hop-dong-bao-cao.docx",
-                            meta: "5.4 MB · 28 pages · Microsoft Word",
-                            dotColor: "#d97706",
-                            actions: [
-                                { label: "Convert to Markdown (.md)", ext: ".md", size: "42 KB", saving: "ultra-light", ms: "11ms" },
-                                { label: "Extract plain text (.txt)", ext: ".txt", size: "31 KB", saving: "plain text", ms: "9ms" },
-                                { label: "Compress into 7Z archive", ext: ".7z", size: "1.1 MB", saving: "encrypted", ms: "29ms" },
-                            ],
-                        },
-                    ],
-                },
-            },
-            blur: {
-                windowTitle: "blur · moderation-pipeline",
-                latencyBadge: "ONNX · 24 ms",
-                badges: ["Case Study · 2025", "PhoBERT · ONNX · Kafka · Spring Boot"],
-                title: "Blur — real-time comment moderation",
-                description:
-                    "Fine-tuned PhoBERT in ONNX wired into a 5-service event-driven feed.",
-                highlights: [
-                    "Spring Boot → Kafka → FastAPI ONNX → CQRS",
-                    "Outbox, Saga, Redis cache, Keycloak & WebRTC",
-                ],
-                stats: [
-                    { value: "24 ms", label: "inference" },
-                    { value: "1.48×", label: "ONNX" },
-                    { value: "5", label: "microservices" },
-                ],
-                pauseVideo: "Pause video",
-                playVideo: "Play video",
-                durationLabel: "3:24",
-            },
-            ecommerce: {
-                windowTitle: "ecommerce-api",
-                statusBadge: "Redis Lock",
-                badges: ["Spring Boot", "MySQL", "JWT"],
-                title: "Neuro Ecommerce API",
-                description:
-                    "Spring Boot REST API with Redis flash-sale locks & VNPay.",
-            },
-            coral: {
-                windowTitle: "Coral DSP",
-                statusBadge: "~35–42 ms",
-                badges: ["C++", "JUCE", "PipeWire · PulseAudio", "AGPL-3"],
-                title: "Coral — Linux system-wide audio enhancer",
-                description:
-                    "Virtual sink with EQ, bass and surround, float32 pipeline, one-line install, tested on 5 distros.",
-            },
-            client: {
-                eyebrow: "Client Work",
-                title: "Freelance, end to end",
-                description: "Websites I design and build alone for real businesses, from first mockup to production.",
-                greentech: {
-                    windowTitle: "gtsol.vn",
-                    statusBadge: "Live",
-                    badges: ["Freelance", "Solo build", "Next.js · Tailwind"],
-                    title: "GreenTech Solution — solar company website",
-                    description:
-                        "Designed and built the whole bilingual website for a Vietnamese solar engineering company, as the only developer.",
-                    routes: [
-                        { label: "/", badge: "Home" },
-                        { label: "/products", badge: "Products" },
-                        { label: "/services", badge: "EPC · O&M · TDD" },
-                        { label: "/solutions", badge: "Solar · Grid · BESS" },
-                        { label: "/about  /contact", badge: "VI / EN" },
-                    ],
-                    role: "Role: freelance developer · whole site",
-                },
-            },
-        },
-
-        services: {
-            eyebrow: "Capabilities",
-            title: "What I ship.",
-            items: [
-                {
-                    title: "Production AI & NLP",
-                    description:
-                        "Fine-tuned classifiers & LLM pipelines under tight latency.",
-                    stack: ["PyTorch", "ONNX", "FastAPI"],
-                },
-                {
-                    title: "Event-Driven Backends",
-                    description:
-                        "Resilient APIs with Kafka outbox/saga, Redis locks & SSO.",
-                    stack: ["Spring Boot", "Kafka", "Redis"],
-                },
-                {
-                    title: "Products & Native Tools",
-                    description:
-                        "Next.js MVPs and fast Rust utilities with Docker CI/CD.",
-                    stack: ["Next.js", "Rust", "Docker"],
-                },
-            ],
-        },
-
-        process: {
-            eyebrow: "How I Work",
-            title: "Fast, verifiable delivery.",
-            steps: [
-                {
-                    tag: "Scope",
-                    title: "Spec first",
-                    description: "Clear milestones and architecture before coding.",
-                },
-                {
-                    tag: "Cadence",
-                    title: "Weekly demos",
-                    description: "Runnable builds every week, no surprises.",
-                },
-                {
-                    tag: "Quality",
-                    title: "Benchmarked",
-                    description: "Latency profiled and tested before shipping.",
-                },
-                {
-                    tag: "Handover",
-                    title: "Production ready",
-                    description: "Docker, CI/CD, and clean docs for your team.",
-                },
-            ],
-        },
-
-        contact: {
-            eyebrow: "Contact",
-            title: "Let's build something solid.",
-            description:
-                "Hiring or scoping an AI/backend project? Drop a quick note — I reply within one business day.",
-            emailLabel: "Direct Email",
-            cvCta: "Download CV",
-            form: {
-                name: "Name",
-                namePlaceholder: "Jane Cooper",
-                email: "Email",
-                emailPlaceholder: "jane@company.com",
-                projectType: "What brings you here?",
-                projectTypes: ["AI Feature", "Backend / API", "Full MVP", "Full-time Role", "Collaboration"],
-                budgetAndTimeline: "Budget & Timeline",
-                optionalLabel: "(optional)",
-                budgets: ["< $1k", "$1k–3k", "$3k–8k", "$8k+"],
-                timelines: ["ASAP", "1–3 months", "Flexible"],
-                message: "Details",
-                messagePlaceholder: "Tell me about the project, problem, or role...",
-                submit: "Send message",
-                sending: "Sending…",
-                sent: "Thanks — your message is in. I'll get back to you within one business day.",
-                errorLead: "Couldn't send your message. Try again, or email me at",
-            },
-        },
-
-        footer: {
-            backToTop: "Top",
-        },
-    },
-
     vi: {
         nav: {
-            work: "Dự án",
-            capabilities: "Năng lực",
-            process: "Quy trình",
+            brandName: "Phạm Văn Sỹ",
+            brandNick: "neuro",
+            expertise: "Chuyên môn",
+            projects: "Dự án",
+            tech: "Công nghệ",
+            journey: "Hành trình",
             contact: "Liên hệ",
-            cv: "CV.pdf",
-            cta: "Bắt đầu dự án",
+            cvCta: "Xem CV",
             menu: "Menu",
             openMenu: "Mở menu",
             closeMenu: "Đóng menu",
-            language: "Ngôn ngữ",
-            primary: "Điều hướng chính",
-            beats: ["Giới thiệu", "Morphix", "Blur", "Hệ thống", "Freelance", "Năng lực", "Liên hệ"],
+            toggleThemeLight: "Chuyển sang giao diện sáng",
+            toggleThemeDark: "Chuyển sang giao diện tối",
+            languageAria: "Chuyển đổi ngôn ngữ",
         },
 
         hero: {
-            badge: "Sẵn sàng cho freelance & full-time",
-            title: "Hệ thống AI & phần mềm native xây để chạy thật.",
-            description:
-                "Phạm Văn Sỹ (neuro) — Kỹ sư AI tại AIDT, HUTECH. Chuyên NLP tiếng Việt, backend microservices và công cụ Rust offline.",
-            primaryCta: "Bắt đầu dự án",
-            secondaryCta: "Xem dự án",
-            cvCta: "Tải CV",
-            scrollHint: "Cuộn xuống để khám phá",
+            badge: "Sẵn sàng nhận dự án Freelance",
+            greeting: "Xin chào, tôi là",
+            name: "Phạm Văn Sỹ",
+            nickname: "(neuro)",
+            headline: "Kỹ sư Phần mềm & AI · Freelance Full-stack.",
+            lead: "Thiết kế, lập trình và bàn giao trọn gói Web doanh nghiệp, Backend chịu tải, AI tiếng Việt và hạ tầng Cloud.",
+            cvCta: "Xem & Tải CV",
+            projectsCta: "Xem dự án thực tế",
+            contactCta: "Trao đổi dự án",
+            photoAlt: "Chân dung Phạm Văn Sỹ",
             metrics: [
-                { value: "120+ lượt tải", label: "Morphix Rust · < 15 ms · 28 MB" },
-                { value: "24 ms", label: "PhoBERT ONNX · nhanh hơn 1.48×" },
-                { value: "5 services", label: "Kafka · CQRS · Outbox/Saga" },
+                { value: "5 sản phẩm", label: "Triển khai thực tế", detail: "Web, AI, Microservices & Native" },
+                { value: "120+ tải", label: "Morphix (Rust)", detail: "< 15 ms · 30+ định dạng offline" },
+                { value: "24 ms", label: "PhoBERT ONNX", detail: "Kiểm duyệt realtime · 1.48×" },
+                { value: "GPA 3.27", label: "KTPM · HUTECH", detail: "SV Tiêu biểu 24–25 · AWS Cloud" },
             ],
-            architecture: {
-                eyebrow: "Kiến trúc thật · Blur",
-                steps: [
-                    { title: "Bình luận mới", detail: "POST /comments · Spring Boot", tag: "API", highlight: false },
-                    { title: "Đưa vào hàng đợi", detail: "Kafka · comment.created", tag: "Async", highlight: false },
-                    { title: "Kiểm tra độc hại", detail: "PhoBERT · ONNX Runtime", tag: "24 ms", highlight: true },
-                    { title: "Cập nhật feed", detail: "CQRS projection · Redis cache", tag: "Sync", highlight: false },
-                ],
-            },
-            stackLabel: "Công nghệ vận hành thật",
-            profile: {
-                name: "Phạm Văn Sỹ",
-                role: "AI & Systems",
-                photoAlt: "Phạm Văn Sỹ tại HUTECH",
-                credentials: [
-                    { label: "Hiện tại", value: "AI Engineer · Viện AIDT, HUTECH" },
-                    { label: "Học vấn", value: "Đã tốt nghiệp KTPM · HUTECH (SV Tiêu biểu 24–25)" },
-                    { label: "Trước đây", value: "Thực tập Backend · Amethyst Medical" },
-                    { label: "Địa điểm & Ngôn ngữ", value: "TP. HCM · Tiếng Anh & Việt" },
-                ],
-                github: "GitHub",
-                linkedin: "LinkedIn",
-                morphix: "Morphix",
-            },
         },
 
-        work: {
-            eyebrow: "Dự án đã ship",
-            title: "Đo bằng sản phẩm chạy thật.",
-            subtitle: "Mã nguồn mở, microservices và phần mềm native tối ưu.",
-            visitSite: "Mở trang",
-            source: "Mã nguồn",
-            systems: {
-                eyebrow: "Hệ thống bổ trợ",
-                title: "Backend & DSP Native",
-                description: "API Java chống race condition và xử lý âm thanh C++ / PulseAudio.",
-            },
-            morphix: {
-                badges: ["Đang chạy · v0.1.7", "Rust · Windows & Linux", "GPL-3.0"],
-                title: "Morphix — xử lý file offline từ chuột phải",
-                description:
-                    "Công cụ Rust gọn nhẹ tích hợp thẳng vào Explorer, Nautilus, Dolphin và Thunar.",
-                highlights: [
-                    "30+ định dạng qua FFmpeg & PDFium",
-                    "Giữ nguyên file gốc · ~28 MB RAM · Bộ cài ~24.1 MB",
-                ],
-                stats: [
-                    { value: "120+", label: "lượt tải" },
-                    { value: "< 15 ms", label: "khởi động" },
-                    { value: "30+", label: "định dạng" },
-                ],
-                simulator: {
-                    windowTitle: "Mô phỏng chuột phải (Bấm để thử)",
-                    selectLabel: "Chọn tập tin mẫu:",
-                    selectHint: "Click để đổi file",
-                    rightClickBadge: "Chuột phải",
-                    menuTitle: "Menu Morphix",
-                    menuHint: "Bấm tác vụ để chạy thử:",
-                    doneTitle: "Morphix hoàn tất tức thì",
-                    savedPrefix: "Đã tạo ",
-                    savedSuffix: ", nằm cạnh file gốc.",
-                    files: [
-                        {
-                            key: "image",
-                            tabLabel: "Anh.png",
-                            ico: "PNG",
-                            base: "hinh-anh-banner",
-                            name: "hinh-anh-banner.png",
-                            meta: "14.8 MB · 3840 x 2160 · PNG",
-                            dotColor: "#0f766e",
-                            actions: [
-                                { label: "Chuyển sang WebP (giảm 87% dung lượng)", ext: ".webp", size: "1.9 MB", saving: "giảm 87%", ms: "18ms" },
-                                { label: "Chuyển sang AVIF chất lượng cao", ext: ".avif", size: "1.4 MB", saving: "giảm 90%", ms: "32ms" },
-                                { label: "Đổi kích thước 50% (1920x1080)", ext: "-resized.png", size: "3.2 MB", saving: "giảm 78%", ms: "14ms" },
-                            ],
-                        },
-                        {
-                            key: "video",
-                            tabLabel: "Video.mov",
-                            ico: "MOV",
-                            base: "podcast-quay-man-hinh",
-                            name: "podcast-quay-man-hinh.mov",
-                            meta: "248.5 MB · 1080p 60fps · ProRes",
-                            dotColor: "#0284c7",
-                            actions: [
-                                { label: "Trích xuất âm thanh MP3 (320kbps)", ext: ".mp3", size: "16.4 MB", saving: "giảm 93%", ms: "142ms" },
-                                { label: "Đổi sang video MP4 (H.264 nhẹ)", ext: ".mp4", size: "38.2 MB", saving: "giảm 85%", ms: "1.1s" },
-                                { label: "Tạo ảnh động GIF ngắn (10s)", ext: ".gif", size: "8.1 MB", saving: "tối ưu web", ms: "380ms" },
-                            ],
-                        },
-                        {
-                            key: "doc",
-                            tabLabel: "BaoCao.docx",
-                            ico: "DOC",
-                            base: "hop-dong-bao-cao",
-                            name: "hop-dong-bao-cao.docx",
-                            meta: "5.4 MB · 28 trang · Microsoft Word",
-                            dotColor: "#d97706",
-                            actions: [
-                                { label: "Chuyển sang Markdown (.md)", ext: ".md", size: "42 KB", saving: "siêu nhẹ", ms: "11ms" },
-                                { label: "Trích xuất toàn bộ văn bản (.txt)", ext: ".txt", size: "31 KB", saving: "thuần text", ms: "9ms" },
-                                { label: "Nén nhanh vào kho lưu 7Z", ext: ".7z", size: "1.1 MB", saving: "mã hoá an toàn", ms: "29ms" },
-                            ],
-                        },
-                    ],
+        marquee: [
+            "Website Doanh nghiệp trọn gói",
+            "Backend & API chịu tải",
+            "AI & NLP tiếng Việt",
+            "Hạ tầng AWS Cloud & Docker",
+            "Phần mềm Native Rust & C++",
+            "Bàn giao mã nguồn sạch",
+        ],
+
+        expertise: {
+            eyebrow: "01. Định vị & Chuyên môn cốt lõi",
+            title: "Làm chủ trọn gói từ kiến trúc đến sản phẩm chạy thật.",
+            subtitle: "Làm việc trực tiếp không qua trung gian — tập trung hiệu năng, bảo mật và bàn giao sạch.",
+            disciplines: [
+                {
+                    index: "01",
+                    title: "Website Doanh nghiệp & MVP",
+                    description: "Thiết kế và lập trình trọn gói web song ngữ, chuẩn SEO, tải nhanh trên mọi thiết bị.",
+                    tools: "Next.js · React · TypeScript · Tailwind CSS",
                 },
-            },
-            blur: {
+                {
+                    index: "02",
+                    title: "Backend & API chịu tải",
+                    description: "Thiết kế CSDL, REST API, bảo mật JWT/OAuth2, Redis Lock chống overselling và thanh toán VNPay.",
+                    tools: "Java · Spring Boot · Kafka · Redis · MySQL",
+                },
+                {
+                    index: "03",
+                    title: "Tích hợp AI & NLP thực chiến",
+                    description: "Fine-tune PhoBERT, tối ưu suy luận ONNX độ trễ thấp và tích hợp LLM qua FastAPI.",
+                    tools: "PyTorch · PhoBERT · ONNX Runtime · FastAPI",
+                },
+                {
+                    index: "04",
+                    title: "Cloud, DevOps & Phần mềm Native",
+                    description: "Triển khai Docker, CI/CD trên AWS Cloud và xây dựng ứng dụng desktop siêu nhẹ.",
+                    tools: "AWS Cloud · Docker · CI/CD · Rust · C++",
+                },
+            ],
+            workflowLabel: "Quy trình triển khai dự án 4 bước",
+            workflow: [
+                { step: "01", title: "Chốt phạm vi", description: "Thống nhất tính năng, kiến trúc và mốc thời gian trước khi code." },
+                { step: "02", title: "Demo mỗi tuần", description: "Giao bản chạy thật định kỳ để khách kiểm tra và góp ý sớm." },
+                { step: "03", title: "Đo kiểm kỹ", description: "Test API, tối ưu tốc độ tải và rà soát bảo mật trước khi golive." },
+                { step: "04", title: "Bàn giao trọn gói", description: "Triển khai production, giao 100% source Git và tài liệu vận hành." },
+            ],
+        },
+
+        projects: {
+            eyebrow: "02. Dự án tiêu biểu",
+            title: "Các hệ thống thực tế đã xây dựng và bàn giao.",
+            subtitle: "Bấm vào từng dự án để xem đầy đủ kiến trúc kỹ thuật và kết quả triển khai.",
+            highlightPrefix: "Điểm nhấn:",
+            viewArchitecture: "Xem chi tiết kiến trúc",
+            viewArchitectureShort: "Xem kiến trúc",
+            visitSite: "Mở trang",
+            source: "GitHub",
+            liveStatus: "Live",
+            blurVideo: {
                 windowTitle: "blur · moderation-pipeline",
                 latencyBadge: "ONNX · 24 ms",
-                badges: ["Case Study · 2025", "PhoBERT · ONNX · Kafka · Spring Boot"],
-                title: "Blur — kiểm duyệt bình luận thời gian thực",
-                description:
-                    "PhoBERT fine-tune chạy ONNX trong nền tảng 5 microservice hướng sự kiện.",
-                highlights: [
-                    "Spring Boot → Kafka → FastAPI ONNX → CQRS",
-                    "Outbox, Saga, Redis cache, Keycloak & WebRTC",
-                ],
-                stats: [
-                    { value: "24 ms", label: "suy luận" },
-                    { value: "1.48×", label: "nhờ ONNX" },
-                    { value: "5", label: "microservice" },
-                ],
                 pauseVideo: "Tạm dừng",
                 playVideo: "Phát video",
                 durationLabel: "3:24",
             },
-            ecommerce: {
-                windowTitle: "ecommerce-api",
-                statusBadge: "Redis Lock",
-                badges: ["Spring Boot", "MySQL", "JWT"],
-                title: "Neuro Ecommerce API",
-                description:
-                    "API Spring Boot với khóa Redis flash-sale & thanh toán VNPay.",
+            greentechPreview: {
+                windowTitle: "gtsol.vn",
+                company: "GreenTech Solution",
+                routes: [
+                    { path: "/", label: "Trang chủ" },
+                    { path: "/products · /services", label: "EPC · O&M" },
+                    { path: "/solutions", label: "Solar · Grid · BESS" },
+                    { path: "/about · /contact", label: "VI / EN" },
+                ],
             },
-            coral: {
-                windowTitle: "Coral DSP",
-                statusBadge: "~35–42 ms",
-                badges: ["C++", "JUCE", "PipeWire · PulseAudio", "AGPL-3"],
-                title: "Coral — tăng cường âm thanh toàn hệ thống Linux",
-                description:
-                    "Sink ảo với EQ, bass và surround, xử lý float32, cài một dòng lệnh, đã test trên 5 distro.",
+            morphixSimulator: {
+                windowTitle: "Bấm thử chuột phải",
+                rightClickBadge: "Morphix",
+                doneTitle: "Xong trong",
+                savedPrefix: "Đã tạo ",
+                savedSuffix: ", giữ nguyên file gốc.",
+                files: [
+                    {
+                        key: "image",
+                        tabLabel: "Anh.png",
+                        base: "banner",
+                        actions: [
+                            { label: "Chuyển sang WebP (-87%)", ext: ".webp", size: "1.9 MB", ms: "18 ms" },
+                            { label: "Chuyển sang AVIF (-90%)", ext: ".avif", size: "1.4 MB", ms: "32 ms" },
+                        ],
+                    },
+                    {
+                        key: "video",
+                        tabLabel: "Video.mov",
+                        base: "podcast",
+                        actions: [
+                            { label: "Tách MP3 320kbps (-93%)", ext: ".mp3", size: "16.4 MB", ms: "142 ms" },
+                            { label: "Nén sang MP4 H.264", ext: ".mp4", size: "38.2 MB", ms: "1.1 s" },
+                        ],
+                    },
+                    {
+                        key: "doc",
+                        tabLabel: "BaoCao.docx",
+                        base: "baocao",
+                        actions: [
+                            { label: "Đổi sang Markdown (.md)", ext: ".md", size: "42 KB", ms: "11 ms" },
+                            { label: "Nén nhanh 7Z", ext: ".7z", size: "1.1 MB", ms: "29 ms" },
+                        ],
+                    },
+                ],
             },
-            client: {
-                eyebrow: "Dự án khách hàng",
-                title: "Freelance, trọn gói",
-                description: "Website tôi tự thiết kế và lập trình một mình cho doanh nghiệp thật, từ bản mẫu đầu tiên tới lúc chạy thật.",
-                greentech: {
-                    windowTitle: "gtsol.vn",
-                    statusBadge: "Đang chạy",
-                    badges: ["Freelance", "Làm một mình", "Next.js · Tailwind"],
-                    title: "GreenTech Solution — website công ty điện mặt trời",
-                    description:
-                        "Thiết kế và lập trình toàn bộ website song ngữ cho công ty kỹ thuật điện mặt trời, là lập trình viên duy nhất.",
-                    routes: [
-                        { label: "/", badge: "Trang chủ" },
-                        { label: "/products", badge: "Sản phẩm" },
-                        { label: "/services", badge: "EPC · O&M · TDD" },
-                        { label: "/solutions", badge: "Solar · Grid · BESS" },
-                        { label: "/about  /contact", badge: "VI / EN" },
-                    ],
-                    role: "Vai trò: lập trình viên freelance · toàn bộ website",
-                },
-            },
-        },
-
-        services: {
-            eyebrow: "Năng lực",
-            title: "Giá trị cốt lõi.",
             items: [
                 {
-                    title: "AI & NLP thực chiến",
-                    description:
-                        "Fine-tune mô hình & LLM vận hành ở độ trễ thấp.",
-                    stack: ["PyTorch", "ONNX", "FastAPI"],
+                    id: "greentech" as ProjectId,
+                    meta: "GreenTech Solution · 2025 — 2026",
+                    title: "GreenTech Solution — Website Điện mặt trời",
+                    category: "Freelance · Solo Full-stack · Song ngữ VI/EN",
+                    summary: "Thiết kế và lập trình trọn gói website giới thiệu giải pháp điện mặt trời EPC, O&M và BESS.",
+                    highlight: "Tự làm trọn gói 100% từ mockup đến production tại gtsol.vn.",
+                    stack: ["Next.js", "Tailwind CSS", "TypeScript", "VI / EN"],
+                    liveUrl: "https://gtsol.vn",
+                    repoUrl: "",
+                    challenge: "Xây dựng website doanh nghiệp điện mặt trời song ngữ VI/EN tải nhanh, dễ tra cứu dịch vụ EPC/O&M/BESS.",
+                    architecture: "Next.js + Tailwind CSS trọn gói 6 tuyến trang (/products, /services, /solutions, /about, /contact), triển khai trực tiếp tại gtsol.vn.",
+                    qualityNote: "Tối ưu responsive đa thiết bị, cấu trúc route sạch và đồng bộ nội dung song ngữ.",
+                    layers: [
+                        { label: "Phạm vi", value: "Trọn gói 1 người · Mockup → Production" },
+                        { label: "Frontend", value: "Next.js · Tailwind CSS · Responsive" },
+                        { label: "Ngôn ngữ", value: "Song ngữ VI / EN · 6 tuyến trang" },
+                        { label: "Triển khai", value: "Live production · gtsol.vn" },
+                    ],
+                    outcomes: [
+                        "Tự thiết kế và lập trình 100% từ bản mẫu đầu tiên đến production.",
+                        "Hỗ trợ song ngữ Việt – Anh đồng nhất cho đối tác trong và ngoài nước.",
+                    ],
                 },
                 {
-                    title: "Backend hướng sự kiện",
-                    description:
-                        "API bền tải với Kafka outbox/saga, Redis lock & SSO.",
-                    stack: ["Spring Boot", "Kafka", "Redis"],
+                    id: "morphix" as ProjectId,
+                    meta: "Open-Source · v0.1.7 · GPL-3.0",
+                    title: "Morphix — Xử lý File Offline từ Chuột phải",
+                    category: "Native Rust · Windows & Linux",
+                    summary: "Công cụ chuyển đổi 30+ định dạng tích hợp thẳng vào menu chuột phải, chạy 100% offline.",
+                    highlight: "120+ lượt tải · khởi động < 15 ms · chỉ ~28 MB RAM.",
+                    stack: ["Rust", "FFmpeg", "PDFium", "Windows & Linux"],
+                    liveUrl: "https://morphix.neuro.io.vn",
+                    repoUrl: "https://github.com/NeuroDev204/morphix",
+                    challenge: "Thay thế công cụ chuyển đổi web chậm và thiếu riêng tư bằng tiện ích native siêu nhẹ.",
+                    architecture: "Rust native tích hợp thẳng vào context menu Windows Explorer & Linux, gọi FFmpeg và PDFium không phá hủy file gốc.",
+                    qualityNote: "Đo kiểm khởi động < 15 ms, bộ cài ~24.1 MB và ~28 MB RAM khi vận hành.",
+                    layers: [
+                        { label: "Core Engine", value: "Rust native · < 15 ms · ~28 MB RAM" },
+                        { label: "HĐH", value: "Windows Explorer & Linux File Managers" },
+                        { label: "Media", value: "30+ định dạng · FFmpeg & PDFium" },
+                        { label: "Phân phối", value: "GPL-3.0 · 120+ tải · 24.1 MB" },
+                    ],
+                    outcomes: [
+                        "Đạt 120+ lượt tải thật với thời gian khởi động < 15 ms và ~28 MB RAM.",
+                        "Xử lý 100% offline, giữ nguyên tệp gốc.",
+                    ],
                 },
                 {
-                    title: "Sản phẩm & Công cụ Native",
-                    description:
-                        "MVP Next.js và app Rust đa nền tảng kèm Docker CI/CD.",
-                    stack: ["Next.js", "Rust", "Docker"],
+                    id: "blur" as ProjectId,
+                    meta: "Case Study · 11/2024 — 2025 · Team 3",
+                    title: "Blur — Mạng xã hội & AI Kiểm duyệt Realtime",
+                    category: "Microservices · PhoBERT ONNX · WebRTC",
+                    summary: "Nền tảng 5 microservice tích hợp kiểm duyệt bình luận tiếng Việt tự động qua Kafka và PhoBERT.",
+                    highlight: "Suy luận 24 ms trên ONNX Runtime (nhanh hơn 1.48×).",
+                    stack: ["Spring Boot", "Kafka", "PhoBERT", "ONNX", "Neo4j"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/Blur",
+                    challenge: "Kiểm duyệt bình luận độc hại tiếng Việt thời gian thực mà không làm nghẽn luồng feed người dùng.",
+                    architecture: "5 microservice Spring Boot + Kafka (CQRS/Outbox/Saga) gọi FastAPI PhoBERT v2 ONNX (24 ms), Neo4j, Redis, Keycloak & WebRTC.",
+                    qualityNote: "Đóng gói đồng bộ qua Docker Compose và đo benchmark suy luận ONNX 24 ms.",
+                    layers: [
+                        { label: "Frontend", value: "React 18 · TypeScript · WebRTC" },
+                        { label: "Backend", value: "Spring Boot · 5 Services · Kafka" },
+                        { label: "AI & NLP", value: "PhoBERT v2 · ONNX · FastAPI · 24 ms" },
+                        { label: "Dữ liệu", value: "Neo4j · MongoDB · Redis · Docker" },
+                    ],
+                    outcomes: [
+                        "Độ trễ suy luận 24 ms, nhanh hơn 1.48× nhờ ONNX Runtime.",
+                        "Vận hành đồng bộ 5 microservice kèm chat Socket.IO & gọi video WebRTC.",
+                    ],
+                },
+                {
+                    id: "ecommerce" as ProjectId,
+                    meta: "Backend · 09 — 11/2025 · Team 3",
+                    title: "Neuro Ecommerce API",
+                    category: "Spring Boot · Redis Lock · VNPay",
+                    summary: "REST API thương mại điện tử chống tranh chấp Flash Sale bằng Redis Lock, tích hợp VNPay và xuất Excel.",
+                    highlight: "Khóa phân tán Redis bảo vệ tồn kho Flash Sale + thanh toán VNPay.",
+                    stack: ["Spring Boot", "MySQL", "Redis Lock", "VNPay"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/Neuro_Ecommerce_Backend",
+                    challenge: "Ngăn bán vượt tồn kho trong giờ Flash Sale và tự động hóa thanh toán, báo cáo doanh thu.",
+                    architecture: "Spring Boot REST API trên MySQL/JPA, Redis Distributed Lock bảo vệ tồn kho, bảo mật JWT/RBAC, tích hợp VNPay và xuất Excel (.xlsx).",
+                    qualityNote: "Tài liệu hóa đầy đủ bằng Swagger/OpenAPI và logging xuyên suốt qua AOP.",
+                    layers: [
+                        { label: "Backend API", value: "Spring Boot · REST · Swagger" },
+                        { label: "Concurrency", value: "Redis Distributed Lock (Flash Sale)" },
+                        { label: "Thanh toán", value: "VNPay · JWT · RBAC · AOP" },
+                        { label: "Dữ liệu", value: "MySQL · JPA · Xuất Excel (.xlsx)" },
+                    ],
+                    outcomes: [
+                        "Kiểm soát truy cập đồng thời an toàn cho tác vụ đặt hàng Flash Sale.",
+                        "Hoàn thiện cổng thanh toán VNPay và xuất báo cáo doanh thu .xlsx.",
+                    ],
+                },
+                {
+                    id: "coral" as ProjectId,
+                    meta: "Open-Source · 2025 · AGPL-3",
+                    title: "Coral — Audio Enhancer Linux",
+                    category: "C++ · JUCE · PipeWire / PulseAudio",
+                    summary: "Virtual sink EQ/bass/surround xử lý float32 (~35–42 ms), cài một dòng lệnh, test ổn định trên 5 distro.",
+                    highlight: "Độ trễ ~35–42 ms · kiểm thử ổn định trên 5 bản phân phối Linux.",
+                    stack: ["C++", "JUCE", "PipeWire", "~35–42 ms"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/coral",
+                    challenge: "Mang bộ xử lý EQ/bass/surround độ trễ thấp, cài đặt đơn giản lên desktop Linux.",
+                    architecture: "C++ & JUCE tạo virtual sink trên PipeWire/PulseAudio với pipeline float32 (~35–42 ms).",
+                    qualityNote: "Đóng gói script cài một dòng lệnh và kiểm thử thực tế trên 5 distro Linux.",
+                    layers: [
+                        { label: "DSP", value: "C++ · Pipeline float32 · EQ / Bass" },
+                        { label: "Linux", value: "Virtual Sink · PipeWire & PulseAudio" },
+                        { label: "Framework", value: "JUCE · Độ trễ ~35–42 ms" },
+                        { label: "Triển khai", value: "Cài 1 dòng lệnh · 5 distro" },
+                    ],
+                    outcomes: [
+                        "Cài đặt một dòng lệnh, chạy ổn định trên 5 bản phân phối Linux.",
+                    ],
                 },
             ],
         },
 
-        process: {
-            eyebrow: "Cách làm việc",
-            title: "Nhanh, rõ ràng, kiểm chứng được.",
-            steps: [
+        tech: {
+            eyebrow: "03. Hệ sinh thái Công nghệ",
+            title: "Công nghệ thực chiến qua từng dự án.",
+            tiers: [
+                { num: "01", name: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux Toolkit"] },
+                { num: "02", name: "Backend & API", items: ["Java", "Spring Boot", "FastAPI", "Kafka", "WebRTC"] },
+                { num: "03", name: "AI / NLP", items: ["PyTorch", "PhoBERT", "ONNX Runtime", "Gemini API", "Python"] },
+                { num: "04", name: "Cơ sở dữ liệu", items: ["MySQL", "PostgreSQL", "MongoDB", "Neo4j", "Redis"] },
+                { num: "05", name: "Cloud & DevOps", items: ["AWS Cloud", "Docker", "CI/CD", "Linux", "Keycloak / JWT"] },
+                { num: "06", name: "Native & DSP", items: ["Rust", "C++", "JUCE", "FFmpeg", "PipeWire"] },
+            ],
+            matrixHeading: "Dự án ứng dụng:",
+            matrixCountSuffix: "dự án",
+            viewProject: "Xem",
+            pillars: [
                 {
-                    tag: "Phạm vi",
-                    title: "Chốt spec trước",
-                    description: "Chốt phạm vi, kiến trúc và mốc thời gian trước khi code.",
+                    id: "web" as SkillPillarId,
+                    title: "Web & Full-stack",
+                    description: "Website song ngữ, chuẩn SEO và ứng dụng web hiện đại.",
+                    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+                    projectIds: ["greentech", "blur"] as readonly ProjectId[],
                 },
                 {
-                    tag: "Nhịp độ",
-                    title: "Demo hằng tuần",
-                    description: "Bản build chạy thật mỗi tuần, bám sát tiến độ.",
+                    id: "backend" as SkillPillarId,
+                    title: "Backend & API",
+                    description: "API chịu tải cao, Kafka, Redis Lock và thanh toán VNPay.",
+                    skills: ["Spring Boot", "Kafka", "Redis", "MySQL", "Neo4j"],
+                    projectIds: ["blur", "ecommerce"] as readonly ProjectId[],
                 },
                 {
-                    tag: "Chất lượng",
-                    title: "Đo đạc kỹ",
-                    description: "Đo độ trễ và kiểm thử tự động trước khi ship.",
+                    id: "ai" as SkillPillarId,
+                    title: "AI & NLP",
+                    description: "Fine-tune PhoBERT, tối ưu ONNX và triển khai FastAPI.",
+                    skills: ["PyTorch", "PhoBERT", "ONNX", "FastAPI"],
+                    projectIds: ["blur"] as readonly ProjectId[],
                 },
                 {
-                    tag: "Bàn giao",
-                    title: "Sẵn sàng chạy thật",
-                    description: "Docker, CI/CD và tài liệu để đội ngũ tiếp quản ngay.",
+                    id: "infra" as SkillPillarId,
+                    title: "Cloud, DevOps & Native",
+                    description: "AWS Cloud, Docker CI/CD và phần mềm hệ thống Rust/C++.",
+                    skills: ["AWS Cloud", "Docker", "CI/CD", "Rust", "C++"],
+                    projectIds: ["morphix", "coral"] as readonly ProjectId[],
+                },
+            ],
+        },
+
+        journey: {
+            eyebrow: "04. Hành trình & Kinh nghiệm (2022 — 2026+)",
+            title: "Quá trình tích lũy và thực chiến dự án.",
+            viewFullCv: "Xem toàn bộ CV",
+            filters: [
+                { key: "all", label: "Tất cả" },
+                { key: "work", label: "Kinh nghiệm" },
+                { key: "milestone", label: "Cột mốc" },
+                { key: "learning", label: "Học vấn" },
+            ],
+            sortNewest: "2026+ → 2022",
+            sortOldest: "2022 → 2026+",
+            items: [
+                {
+                    order: 6,
+                    period: "2026 — Hiện tại",
+                    track: "work" as JourneyTrack,
+                    title: "AI Engineer & Freelance Full-stack",
+                    organization: "Viện AIDT, HUTECH & Độc lập",
+                    summary: "Phát triển hệ thống AI ứng dụng; thiết kế và bàn giao trọn gói web doanh nghiệp (gtsol.vn).",
+                },
+                {
+                    order: 5,
+                    period: "04/2026 — 07/2026",
+                    track: "work" as JourneyTrack,
+                    title: "DevOps Intern — AWS First Cloud AI Journey",
+                    organization: "AWS First Cloud AI Journey (3 tháng)",
+                    summary: "Triển khai hạ tầng AWS Cloud, container hóa Docker và quy trình tự động hóa CI/CD.",
+                },
+                {
+                    order: 4,
+                    period: "09/2025 — 11/2025",
+                    track: "work" as JourneyTrack,
+                    title: "Backend Developer Intern",
+                    organization: "Amethyst Medical Việt Nam",
+                    summary: "Thiết kế CSDL MySQL, xây dựng Spring Boot REST API và xác thực JWT / Google / Facebook.",
+                },
+                {
+                    order: 3,
+                    period: "06/2025 — 09/2025",
+                    track: "work" as JourneyTrack,
+                    title: "IT Support & Tối ưu Website",
+                    organization: "Lead and Aim Technology Solutions",
+                    summary: "Thiết kế lại website doanh nghiệp WordPress, kiểm thử phần cứng và hỗ trợ triển lãm.",
+                },
+                {
+                    order: 2,
+                    period: "2024 — 2025",
+                    track: "milestone" as JourneyTrack,
+                    title: "Sinh viên Tiêu biểu HUTECH & Ship sản phẩm",
+                    organization: "HUTECH · Open-Source",
+                    summary: "Đạt SV Tiêu biểu 2024–2025; ra mắt Blur (PhoBERT ONNX 24 ms) và Morphix (120+ tải).",
+                },
+                {
+                    order: 1,
+                    period: "2022 — 2026",
+                    track: "learning" as JourneyTrack,
+                    title: "Kỹ sư Kỹ thuật Phần mềm (GPA 3.27)",
+                    organization: "ĐH Công nghệ TP.HCM (HUTECH)",
+                    summary: "Đào tạo chính quy 4 năm nền tảng OOP, CSDL, hệ phân tán và chứng chỉ JetBrains / Cisco.",
+                },
+            ],
+            education: {
+                tag: "HỌC VẤN",
+                school: "ĐH Công nghệ TP.HCM (HUTECH)",
+                program: "Kỹ thuật Phần mềm (2022 — 2026)",
+                stats: [
+                    { value: "3.27", label: "GPA / 4.0" },
+                    { value: "24–25", label: "SV Tiêu biểu" },
+                    { value: "4 năm", label: "Chính quy" },
+                    { value: "VI / EN", label: "Song ngữ" },
+                ],
+            },
+            certifications: {
+                tag: "CHỨNG CHỈ",
+                heading: "Chứng nhận chuyên môn",
+                items: [
+                    { title: "Java Foundations", issuer: "JetBrains", href: "/Java Foundations Professional Certificate by JetBrains.pdf" },
+                    { title: "Ethical Hacker Badge", issuer: "Cisco (2024)", href: "/Ethical_Hacker_Badge20241110-28-uzwtcw.pdf" },
+                    { title: "Spring Boot 3 & Hibernate", issuer: "Udemy", href: "/Spring boot 3, Spring 6 & Hibernate For beginners.pdf" },
+                    { title: "Practical Next.js & React", issuer: "Udemy", href: "/Practical Nextjs & React - Build A real Webapp with nextjs.pdf" },
+                ],
+            },
+            vision: [
+                {
+                    tag: "01 · NGẮN HẠN",
+                    title: "Freelance Full-stack & AI",
+                    description: "Đồng hành cùng doanh nghiệp xây dựng web, API và tính năng AI ổn định, dễ mở rộng.",
+                },
+                {
+                    tag: "02 · DÀI HẠN",
+                    title: "Systems & Cloud Solutions Architect",
+                    description: "Thiết kế kiến trúc phân tán, tự động hóa AWS Cloud và sản phẩm AI/Native quy mô lớn.",
+                },
+            ],
+        },
+
+        faq: {
+            eyebrow: "05. Trao đổi nhanh",
+            title: "Câu hỏi thường gặp.",
+            items: [
+                {
+                    q: "Bạn nhận triển khai những loại dự án Freelance nào?",
+                    a: "Website doanh nghiệp song ngữ, MVP sản phẩm web, Backend/API chịu tải, tích hợp AI/NLP và triển khai Docker/AWS.",
+                },
+                {
+                    q: "Quy trình làm việc và theo dõi tiến độ ra sao?",
+                    a: "Chốt phạm vi & kiến trúc trước khi code, sau đó demo bản chạy thật mỗi tuần để khách nghiệm thu từng mốc.",
+                },
+                {
+                    q: "Khách hàng có nhận toàn bộ mã nguồn sau khi bàn giao?",
+                    a: "Có — bàn giao 100% Git repository, cấu hình triển khai và tài liệu vận hành đầy đủ.",
+                },
+                {
+                    q: "Bạn làm độc lập hay có thể phối hợp cùng team sẵn có?",
+                    a: "Linh hoạt cả hai: tự làm trọn gói như GreenTech (gtsol.vn) hoặc tham gia làm kỹ sư Backend/AI/DevOps cùng đội nội bộ.",
                 },
             ],
         },
 
         contact: {
-            eyebrow: "Liên hệ",
-            title: "Cùng xây hệ thống bền bỉ.",
-            description:
-                "Đang tuyển kỹ sư hoặc dựng dự án AI/backend? Nhắn ngắn gọn — phản hồi trong 1 ngày.",
+            eyebrow: "06. Liên hệ hợp tác",
+            title: "Sẵn sàng trao đổi cho dự án tiếp theo.",
+            subtitle: "Nhắn trực tiếp qua Zalo/Email hoặc gửi mô tả ngắn — phản hồi trong 1 ngày làm việc.",
             emailLabel: "Email trực tiếp",
-            cvCta: "Tải CV",
+            email: "phamvansy204@gmail.com",
+            sendEmail: "Gửi Email",
+            phoneLabel: "Điện thoại & Zalo",
+            phoneDisplay: "0978 275 054",
+            phoneRaw: "0978275054",
+            callLabel: "Gọi",
+            zaloLabel: "Zalo",
+            locationLabel: "Địa điểm",
+            location: "TP. Thủ Đức, TP. Hồ Chí Minh · Remote",
+            viewCvCta: "Xem & Tải CV",
+            downloadCvCta: "Tải CV.pdf",
             form: {
                 name: "Họ tên",
                 namePlaceholder: "Nguyễn Văn A",
                 email: "Email",
                 emailPlaceholder: "ban@congty.com",
-                projectType: "Bạn đang tìm kiếm điều gì?",
-                projectTypes: ["Tính năng AI", "Backend / API", "MVP trọn gói", "Tuyển dụng / Full-time", "Hợp tác"],
-                budgetAndTimeline: "Ngân sách & Thời gian",
-                optionalLabel: "(không bắt buộc)",
-                budgets: ["< $1k", "$1k–3k", "$3k–8k", "$8k+"],
+                projectType: "Nhu cầu",
+                projectTypes: [
+                    "Website doanh nghiệp",
+                    "Tính năng AI",
+                    "Backend / API",
+                    "Cloud / DevOps",
+                    "MVP trọn gói",
+                    "Hợp tác",
+                ],
+                timeline: "Thời gian",
+                optionalLabel: "(tùy chọn)",
                 timelines: ["Càng sớm càng tốt", "1–3 tháng", "Linh hoạt"],
                 message: "Chi tiết",
-                messagePlaceholder: "Chia sẻ về dự án, bài toán hoặc vị trí bạn đang tuyển...",
+                messagePlaceholder: "Mô tả ngắn gọn bài toán hoặc dự án của bạn...",
                 submit: "Gửi tin nhắn",
                 sending: "Đang gửi…",
-                sent: "Cảm ơn bạn — tôi đã nhận được thông tin và sẽ phản hồi trong một ngày làm việc.",
+                sent: "Cảm ơn bạn — tôi đã nhận được thông tin và sẽ phản hồi trong 1 ngày làm việc.",
                 errorLead: "Chưa gửi được tin nhắn. Thử lại, hoặc email cho tôi tại",
             },
+            socials: [
+                { id: "zalo" as SocialId, name: "Zalo", handle: "0978 275 054", url: "https://zalo.me/0978275054", color: "#0068FF" },
+                { id: "github" as SocialId, name: "GitHub", handle: "@NeuroDev204", url: "https://github.com/NeuroDev204", color: "#181717" },
+                { id: "linkedin" as SocialId, name: "LinkedIn", handle: "in/syvan2004", url: "https://www.linkedin.com/in/syvan2004/", color: "#0A66C2" },
+                { id: "morphix" as SocialId, name: "Morphix", handle: "morphix.neuro.io.vn", url: "https://morphix.neuro.io.vn", color: "#2563EB" },
+            ],
+        },
+
+        cvModal: {
+            eyebrow: "Hồ sơ A4 đồng bộ tự động",
+            title: "CV — Phạm Văn Sỹ",
+            printBtn: "In / Lưu PDF",
+            downloadOriginal: "Tải CV.pdf gốc",
+            closeBtn: "Đóng",
+            fullName: "PHẠM VĂN SỸ (neuro)",
+            role: "Kỹ sư Phần mềm & AI · Freelance Full-stack, Backend & DevOps",
+            location: "TP. Thủ Đức, TP.HCM · neuro.io.vn",
+            summaryHeading: "Tóm tắt năng lực",
+            summary:
+                "Kỹ sư Phần mềm & AI chuyên thiết kế và triển khai trọn gói website doanh nghiệp (Next.js/TypeScript), hệ thống Backend Microservices chịu tải (Spring Boot, Kafka, Redis), mô hình NLP tiếng Việt độ trễ thấp (PhoBERT ONNX) và hạ tầng AWS Cloud / Docker CI/CD.",
+            experienceHeading: "Kinh nghiệm làm việc",
+            projectsHeading: "Dự án tiêu biểu",
+            educationHeading: "Học vấn & Chứng chỉ",
         },
 
         footer: {
+            copyright: "© 2026 Phạm Văn Sỹ (neuro) · Freelance Software & AI Engineer",
+            viewCv: "Xem & Tải CV",
             backToTop: "Lên đầu trang",
+        },
+
+        common: {
+            copy: "Sao chép",
+            copied: "Đã chép ✓",
+            close: "Đóng",
+            prevProject: "Dự án trước",
+            nextProject: "Dự án sau",
+            challengeLabel: "Bài toán:",
+            architectureLabel: "Kiến trúc:",
+            qualityLabel: "Kiểm chứng:",
+            outcomesLabel: "Kết quả:",
+            viewProject: "Xem dự án",
+            viewCvCursor: "Xem CV",
+            scrollTopAria: "Cuộn lên đầu trang",
+        },
+    },
+
+    en: {
+        nav: {
+            brandName: "Pham Van Sy",
+            brandNick: "neuro",
+            expertise: "Expertise",
+            projects: "Projects",
+            tech: "Tech Stack",
+            journey: "Journey",
+            contact: "Contact",
+            cvCta: "View CV",
+            menu: "Menu",
+            openMenu: "Open menu",
+            closeMenu: "Close menu",
+            toggleThemeLight: "Switch to light mode",
+            toggleThemeDark: "Switch to dark mode",
+            languageAria: "Switch language",
+        },
+
+        hero: {
+            badge: "Available for Freelance Projects",
+            greeting: "Hi, I am",
+            name: "Pham Van Sy",
+            nickname: "(neuro)",
+            headline: "Software & AI Engineer · Freelance Full-stack.",
+            lead: "End-to-end architecture, engineering, and delivery for business websites, resilient backends, Vietnamese AI, and Cloud infrastructure.",
+            cvCta: "View & Download CV",
+            projectsCta: "See shipped work",
+            contactCta: "Start a project",
+            photoAlt: "Portrait of Pham Van Sy",
+            metrics: [
+                { value: "5 products", label: "Shipped to production", detail: "Web, AI, Microservices & Native" },
+                { value: "120+ dl", label: "Morphix (Rust)", detail: "< 15 ms · 30+ offline formats" },
+                { value: "24 ms", label: "PhoBERT ONNX", detail: "Realtime moderation · 1.48×" },
+                { value: "GPA 3.27", label: "SE · HUTECH", detail: "Outstanding Student 24–25 · AWS" },
+            ],
+        },
+
+        marquee: [
+            "End-to-End Business Websites",
+            "High-Load Backend & APIs",
+            "Production AI & Vietnamese NLP",
+            "AWS Cloud & Docker CI/CD",
+            "Native Rust & C++ Software",
+            "Clean Source Handover",
+        ],
+
+        expertise: {
+            eyebrow: "01. Positioning & Core Expertise",
+            title: "End-to-end ownership from architecture to production.",
+            subtitle: "Direct 1-on-1 engineering without middlemen — focused on measurable speed, security, and clean handover.",
+            disciplines: [
+                {
+                    index: "01",
+                    title: "Business Websites & MVPs",
+                    description: "Bilingual, SEO-ready websites and web MVPs engineered for fast loading on every device.",
+                    tools: "Next.js · React · TypeScript · Tailwind CSS",
+                },
+                {
+                    index: "02",
+                    title: "Resilient Backend & APIs",
+                    description: "Database design, REST APIs, JWT/OAuth2 auth, Redis Lock for concurrency, and VNPay payments.",
+                    tools: "Java · Spring Boot · Kafka · Redis · MySQL",
+                },
+                {
+                    index: "03",
+                    title: "Production AI & NLP",
+                    description: "Fine-tuned PhoBERT, low-latency ONNX inference, and LLM integrations served via FastAPI.",
+                    tools: "PyTorch · PhoBERT · ONNX Runtime · FastAPI",
+                },
+                {
+                    index: "04",
+                    title: "Cloud, DevOps & Native Tools",
+                    description: "Dockerized deployments, AWS Cloud CI/CD pipelines, and ultra-lightweight desktop utilities.",
+                    tools: "AWS Cloud · Docker · CI/CD · Rust · C++",
+                },
+            ],
+            workflowLabel: "4-Step Delivery Process",
+            workflow: [
+                { step: "01", title: "Scope & Spec", description: "Align on features, architecture, and milestones before writing code." },
+                { step: "02", title: "Weekly Demos", description: "Runnable staging builds every week for early feedback." },
+                { step: "03", title: "Benchmarked QA", description: "API testing, latency profiling, and security checks before launch." },
+                { step: "04", title: "Full Handover", description: "Production deployment, 100% Git source code, and clean docs." },
+            ],
+        },
+
+        projects: {
+            eyebrow: "02. Featured Work",
+            title: "Real systems designed, built, and shipped.",
+            subtitle: "Click any project to inspect its technical architecture and delivery outcomes.",
+            highlightPrefix: "Highlight:",
+            viewArchitecture: "View architecture",
+            viewArchitectureShort: "Architecture",
+            visitSite: "Visit site",
+            source: "GitHub",
+            liveStatus: "Live",
+            blurVideo: {
+                windowTitle: "blur · moderation-pipeline",
+                latencyBadge: "ONNX · 24 ms",
+                pauseVideo: "Pause",
+                playVideo: "Play video",
+                durationLabel: "3:24",
+            },
+            greentechPreview: {
+                windowTitle: "gtsol.vn",
+                company: "GreenTech Solution",
+                routes: [
+                    { path: "/", label: "Home" },
+                    { path: "/products · /services", label: "EPC · O&M" },
+                    { path: "/solutions", label: "Solar · Grid · BESS" },
+                    { path: "/about · /contact", label: "VI / EN" },
+                ],
+            },
+            morphixSimulator: {
+                windowTitle: "Right-click simulation",
+                rightClickBadge: "Morphix",
+                doneTitle: "Done in",
+                savedPrefix: "Created ",
+                savedSuffix: ", original file untouched.",
+                files: [
+                    {
+                        key: "image",
+                        tabLabel: "Image.png",
+                        base: "banner",
+                        actions: [
+                            { label: "Convert to WebP (-87%)", ext: ".webp", size: "1.9 MB", ms: "18 ms" },
+                            { label: "Convert to AVIF (-90%)", ext: ".avif", size: "1.4 MB", ms: "32 ms" },
+                        ],
+                    },
+                    {
+                        key: "video",
+                        tabLabel: "Video.mov",
+                        base: "podcast",
+                        actions: [
+                            { label: "Extract MP3 320kbps (-93%)", ext: ".mp3", size: "16.4 MB", ms: "142 ms" },
+                            { label: "Convert to MP4 H.264", ext: ".mp4", size: "38.2 MB", ms: "1.1 s" },
+                        ],
+                    },
+                    {
+                        key: "doc",
+                        tabLabel: "Report.docx",
+                        base: "report",
+                        actions: [
+                            { label: "Convert to Markdown (.md)", ext: ".md", size: "42 KB", ms: "11 ms" },
+                            { label: "Compress to 7Z", ext: ".7z", size: "1.1 MB", ms: "29 ms" },
+                        ],
+                    },
+                ],
+            },
+            items: [
+                {
+                    id: "greentech" as ProjectId,
+                    meta: "GreenTech Solution · 2025 — 2026",
+                    title: "GreenTech Solution — Solar Engineering Website",
+                    category: "Freelance · Solo Full-stack · Bilingual VI/EN",
+                    summary: "Designed and built the complete bilingual website showcasing EPC, O&M, and BESS solar solutions.",
+                    highlight: "100% solo build from first mockup to live production at gtsol.vn.",
+                    stack: ["Next.js", "Tailwind CSS", "TypeScript", "VI / EN"],
+                    liveUrl: "https://gtsol.vn",
+                    repoUrl: "",
+                    challenge: "Deliver a fast, bilingual corporate website for a solar engineering company covering EPC, O&M, and BESS services.",
+                    architecture: "Built end-to-end with Next.js and Tailwind CSS across 6 clean routes (/products, /services, /solutions, /about, /contact) deployed at gtsol.vn.",
+                    qualityNote: "Verified responsive layouts across mobile/desktop and consistent bilingual copy.",
+                    layers: [
+                        { label: "Scope", value: "Solo build · Mockup → Production" },
+                        { label: "Frontend", value: "Next.js · Tailwind CSS · Responsive" },
+                        { label: "Localization", value: "Bilingual VI / EN · 6 routes" },
+                        { label: "Deployment", value: "Live production · gtsol.vn" },
+                    ],
+                    outcomes: [
+                        "Designed and shipped 100% solo from initial concept to production.",
+                        "Unified Vietnamese and English content for local and international clients.",
+                    ],
+                },
+                {
+                    id: "morphix" as ProjectId,
+                    meta: "Open-Source · v0.1.7 · GPL-3.0",
+                    title: "Morphix — Offline Right-Click File Utility",
+                    category: "Native Rust · Windows & Linux",
+                    summary: "Offline 30+ format converter wired directly into Windows & Linux file manager context menus.",
+                    highlight: "120+ downloads · < 15 ms startup · ~28 MB RAM.",
+                    stack: ["Rust", "FFmpeg", "PDFium", "Windows & Linux"],
+                    liveUrl: "https://morphix.neuro.io.vn",
+                    repoUrl: "https://github.com/NeuroDev204/morphix",
+                    challenge: "Replace slow, privacy-invasive online converters with an instant native desktop utility.",
+                    architecture: "Pure Rust engine hooked into Windows Explorer and Linux file managers, invoking FFmpeg and PDFium non-destructively.",
+                    qualityNote: "Profiled < 15 ms startup, ~24.1 MB installer, and ~28 MB RAM footprint.",
+                    layers: [
+                        { label: "Core Engine", value: "Native Rust · < 15 ms · ~28 MB RAM" },
+                        { label: "OS Integration", value: "Windows Explorer & Linux File Managers" },
+                        { label: "Media", value: "30+ formats · FFmpeg & PDFium" },
+                        { label: "Distribution", value: "GPL-3.0 · 120+ dl · 24.1 MB" },
+                    ],
+                    outcomes: [
+                        "Reached 120+ downloads with < 15 ms startup and ~28 MB RAM.",
+                        "100% offline processing while keeping original files intact.",
+                    ],
+                },
+                {
+                    id: "blur" as ProjectId,
+                    meta: "Case Study · 11/2024 — 2025 · Team 3",
+                    title: "Blur — Microservices Social & AI Moderation",
+                    category: "Microservices · PhoBERT ONNX · WebRTC",
+                    summary: "5-microservice social platform with real-time Vietnamese toxicity moderation via Kafka and PhoBERT.",
+                    highlight: "24 ms inference on ONNX Runtime (1.48× faster).",
+                    stack: ["Spring Boot", "Kafka", "PhoBERT", "ONNX", "Neo4j"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/Blur",
+                    challenge: "Moderate toxic Vietnamese comments in real time without blocking the user feed pipeline.",
+                    architecture: "5 Spring Boot microservices + Kafka (CQRS/Outbox/Saga) calling FastAPI PhoBERT v2 ONNX (24 ms), Neo4j, Redis, Keycloak & WebRTC.",
+                    qualityNote: "Containerized with Docker Compose and benchmarked at 24 ms ONNX inference.",
+                    layers: [
+                        { label: "Frontend", value: "React 18 · TypeScript · WebRTC" },
+                        { label: "Backend", value: "Spring Boot · 5 Services · Kafka" },
+                        { label: "AI & NLP", value: "PhoBERT v2 · ONNX · FastAPI · 24 ms" },
+                        { label: "Data & Infra", value: "Neo4j · MongoDB · Redis · Docker" },
+                    ],
+                    outcomes: [
+                        "24 ms comment inference, 1.48× faster via ONNX Runtime.",
+                        "Coordinated 5 microservices with Socket.IO chat & WebRTC video calls.",
+                    ],
+                },
+                {
+                    id: "ecommerce" as ProjectId,
+                    meta: "Backend · 09 — 11/2025 · Team 3",
+                    title: "Neuro Ecommerce API",
+                    category: "Spring Boot · Redis Lock · VNPay",
+                    summary: "E-commerce REST API preventing Flash Sale overselling with Redis Lock, VNPay, and Excel reports.",
+                    highlight: "Redis distributed locks for Flash Sale safety + VNPay checkout.",
+                    stack: ["Spring Boot", "MySQL", "Redis Lock", "VNPay"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/Neuro_Ecommerce_Backend",
+                    challenge: "Prevent overselling during high-concurrency Flash Sales while automating payments and revenue reporting.",
+                    architecture: "Spring Boot REST API backed by MySQL/JPA, Redis Distributed Lock for inventory, JWT/RBAC, VNPay gateway, and Excel (.xlsx) export.",
+                    qualityNote: "Documented with Swagger/OpenAPI and cross-cutting AOP logging.",
+                    layers: [
+                        { label: "Backend API", value: "Spring Boot · REST · Swagger" },
+                        { label: "Concurrency", value: "Redis Distributed Lock (Flash Sale)" },
+                        { label: "Payments", value: "VNPay · JWT · RBAC · AOP" },
+                        { label: "Data", value: "MySQL · JPA · Excel (.xlsx) Export" },
+                    ],
+                    outcomes: [
+                        "Safe concurrent inventory control for Flash Sale orders.",
+                        "Integrated VNPay payments and automated .xlsx revenue reports.",
+                    ],
+                },
+                {
+                    id: "coral" as ProjectId,
+                    meta: "Open-Source · 2025 · AGPL-3",
+                    title: "Coral — Linux System-Wide Audio Enhancer",
+                    category: "C++ · JUCE · PipeWire / PulseAudio",
+                    summary: "Float32 virtual sink with EQ, bass, and surround (~35–42 ms), one-line install, tested on 5 distros.",
+                    highlight: "~35–42 ms latency · verified across 5 Linux distributions.",
+                    stack: ["C++", "JUCE", "PipeWire", "~35–42 ms"],
+                    liveUrl: "",
+                    repoUrl: "https://github.com/NeuroDev204/coral",
+                    challenge: "Bring low-latency system-wide EQ, bass, and surround processing with simple installation to Linux desktops.",
+                    architecture: "C++ & JUCE virtual sink over PipeWire/PulseAudio using a float32 DSP pipeline (~35–42 ms).",
+                    qualityNote: "Packaged with a one-line installer and tested across 5 Linux distributions.",
+                    layers: [
+                        { label: "DSP", value: "C++ · Float32 Pipeline · EQ / Bass" },
+                        { label: "Linux", value: "Virtual Sink · PipeWire & PulseAudio" },
+                        { label: "Framework", value: "JUCE · ~35–42 ms latency" },
+                        { label: "Delivery", value: "One-line install · 5 distros" },
+                    ],
+                    outcomes: [
+                        "One-line installation verified across 5 Linux distributions.",
+                    ],
+                },
+            ],
+        },
+
+        tech: {
+            eyebrow: "03. Tech Ecosystem",
+            title: "Production-tested technologies across shipped work.",
+            tiers: [
+                { num: "01", name: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux Toolkit"] },
+                { num: "02", name: "Backend & API", items: ["Java", "Spring Boot", "FastAPI", "Kafka", "WebRTC"] },
+                { num: "03", name: "AI / NLP", items: ["PyTorch", "PhoBERT", "ONNX Runtime", "Gemini API", "Python"] },
+                { num: "04", name: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB", "Neo4j", "Redis"] },
+                { num: "05", name: "Cloud & DevOps", items: ["AWS Cloud", "Docker", "CI/CD", "Linux", "Keycloak / JWT"] },
+                { num: "06", name: "Native & DSP", items: ["Rust", "C++", "JUCE", "FFmpeg", "PipeWire"] },
+            ],
+            matrixHeading: "Applied in projects:",
+            matrixCountSuffix: "projects",
+            viewProject: "View",
+            pillars: [
+                {
+                    id: "web" as SkillPillarId,
+                    title: "Web & Full-stack",
+                    description: "Bilingual, SEO-ready websites and modern web applications.",
+                    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+                    projectIds: ["greentech", "blur"] as readonly ProjectId[],
+                },
+                {
+                    id: "backend" as SkillPillarId,
+                    title: "Backend & APIs",
+                    description: "High-concurrency APIs, Kafka, Redis Lock, and VNPay payments.",
+                    skills: ["Spring Boot", "Kafka", "Redis", "MySQL", "Neo4j"],
+                    projectIds: ["blur", "ecommerce"] as readonly ProjectId[],
+                },
+                {
+                    id: "ai" as SkillPillarId,
+                    title: "AI & NLP",
+                    description: "Fine-tuned PhoBERT, ONNX optimization, and FastAPI serving.",
+                    skills: ["PyTorch", "PhoBERT", "ONNX", "FastAPI"],
+                    projectIds: ["blur"] as readonly ProjectId[],
+                },
+                {
+                    id: "infra" as SkillPillarId,
+                    title: "Cloud, DevOps & Native",
+                    description: "AWS Cloud, Docker CI/CD, and native Rust/C++ systems software.",
+                    skills: ["AWS Cloud", "Docker", "CI/CD", "Rust", "C++"],
+                    projectIds: ["morphix", "coral"] as readonly ProjectId[],
+                },
+            ],
+        },
+
+        journey: {
+            eyebrow: "04. Journey & Experience (2022 — 2026+)",
+            title: "Continuous growth across industry, cloud, and shipped products.",
+            viewFullCv: "View full CV",
+            filters: [
+                { key: "all", label: "All" },
+                { key: "work", label: "Experience" },
+                { key: "milestone", label: "Milestones" },
+                { key: "learning", label: "Education" },
+            ],
+            sortNewest: "2026+ → 2022",
+            sortOldest: "2022 → 2026+",
+            items: [
+                {
+                    order: 6,
+                    period: "2026 — Present",
+                    track: "work" as JourneyTrack,
+                    title: "AI Engineer & Freelance Full-stack",
+                    organization: "AIDT Institute, HUTECH & Independent",
+                    summary: "Building applied AI systems while designing and shipping end-to-end client websites (gtsol.vn).",
+                },
+                {
+                    order: 5,
+                    period: "04/2026 — 07/2026",
+                    track: "work" as JourneyTrack,
+                    title: "DevOps Intern — AWS First Cloud AI Journey",
+                    organization: "AWS First Cloud AI Journey (3 months)",
+                    summary: "Practiced AWS Cloud infrastructure, Docker containerization, and automated CI/CD pipelines.",
+                },
+                {
+                    order: 4,
+                    period: "09/2025 — 11/2025",
+                    track: "work" as JourneyTrack,
+                    title: "Backend Developer Intern",
+                    organization: "Amethyst Medical Vietnam",
+                    summary: "Designed MySQL schemas, built Spring Boot REST APIs, and integrated JWT / Google / Facebook OAuth2.",
+                },
+                {
+                    order: 3,
+                    period: "06/2025 — 09/2025",
+                    track: "work" as JourneyTrack,
+                    title: "IT Support & Web Optimization",
+                    organization: "Lead and Aim Technology Solutions",
+                    summary: "Redesigned corporate WordPress site, evaluated barcode hardware, and supported tech exhibitions.",
+                },
+                {
+                    order: 2,
+                    period: "2024 — 2025",
+                    track: "milestone" as JourneyTrack,
+                    title: "HUTECH Outstanding Student & Product Launches",
+                    organization: "HUTECH · Open-Source",
+                    summary: "Awarded Outstanding Student 2024–2025; shipped Blur (24 ms PhoBERT ONNX) and Morphix (120+ dl).",
+                },
+                {
+                    order: 1,
+                    period: "2022 — 2026",
+                    track: "learning" as JourneyTrack,
+                    title: "B.S. Software Engineering (GPA 3.27)",
+                    organization: "HUTECH University",
+                    summary: "4-year degree covering OOP, data structures, distributed systems, plus JetBrains & Cisco certs.",
+                },
+            ],
+            education: {
+                tag: "EDUCATION",
+                school: "HUTECH University",
+                program: "Software Engineering (2022 — 2026)",
+                stats: [
+                    { value: "3.27", label: "GPA / 4.0" },
+                    { value: "24–25", label: "Outstanding" },
+                    { value: "4 yrs", label: "Full-time" },
+                    { value: "VI / EN", label: "Bilingual" },
+                ],
+            },
+            certifications: {
+                tag: "CERTIFICATIONS",
+                heading: "Verified credentials",
+                items: [
+                    { title: "Java Foundations", issuer: "JetBrains", href: "/Java Foundations Professional Certificate by JetBrains.pdf" },
+                    { title: "Ethical Hacker Badge", issuer: "Cisco (2024)", href: "/Ethical_Hacker_Badge20241110-28-uzwtcw.pdf" },
+                    { title: "Spring Boot 3 & Hibernate", issuer: "Udemy", href: "/Spring boot 3, Spring 6 & Hibernate For beginners.pdf" },
+                    { title: "Practical Next.js & React", issuer: "Udemy", href: "/Practical Nextjs & React - Build A real Webapp with nextjs.pdf" },
+                ],
+            },
+            vision: [
+                {
+                    tag: "01 · SHORT TERM",
+                    title: "Freelance Full-stack & AI",
+                    description: "Partnering with businesses to ship reliable websites, APIs, and production AI features.",
+                },
+                {
+                    tag: "02 · LONG TERM",
+                    title: "Systems & Cloud Solutions Architect",
+                    description: "Architecting distributed systems, automated AWS Cloud infra, and high-speed AI/Native products.",
+                },
+            ],
+        },
+
+        faq: {
+            eyebrow: "05. Quick Answers",
+            title: "Frequently asked questions.",
+            items: [
+                {
+                    q: "What types of freelance projects do you take on?",
+                    a: "Bilingual business websites, web MVPs, high-load Backend/APIs, AI/NLP integrations, and Docker/AWS deployments.",
+                },
+                {
+                    q: "How do you manage workflow and progress?",
+                    a: "Lock scope and architecture before coding, then deliver weekly runnable demos for milestone sign-off.",
+                },
+                {
+                    q: "Do clients receive full source code upon completion?",
+                    a: "Yes — 100% Git repository ownership, deployment configs, and clear operational documentation.",
+                },
+                {
+                    q: "Do you work solo or alongside an existing engineering team?",
+                    a: "Both: I can deliver end-to-end solo like GreenTech (gtsol.vn) or join your team as a Backend/AI/DevOps engineer.",
+                },
+            ],
+        },
+
+        contact: {
+            eyebrow: "06. Contact",
+            title: "Ready to build your next project.",
+            subtitle: "Reach out directly via Zalo/Email or send a quick brief — I reply within one business day.",
+            emailLabel: "Direct Email",
+            email: "phamvansy204@gmail.com",
+            sendEmail: "Send Email",
+            phoneLabel: "Phone & Zalo",
+            phoneDisplay: "0978 275 054",
+            phoneRaw: "0978275054",
+            callLabel: "Call",
+            zaloLabel: "Zalo",
+            locationLabel: "Location",
+            location: "Thu Duc City, Ho Chi Minh City · Remote",
+            viewCvCta: "View & Download CV",
+            downloadCvCta: "Download CV.pdf",
+            form: {
+                name: "Name",
+                namePlaceholder: "Jane Cooper",
+                email: "Email",
+                emailPlaceholder: "jane@company.com",
+                projectType: "Project Type",
+                projectTypes: [
+                    "Business Website",
+                    "AI Feature",
+                    "Backend / API",
+                    "Cloud / DevOps",
+                    "Full MVP",
+                    "Collaboration",
+                ],
+                timeline: "Timeline",
+                optionalLabel: "(optional)",
+                timelines: ["ASAP", "1–3 months", "Flexible"],
+                message: "Details",
+                messagePlaceholder: "Briefly describe your product, problem, or technical requirements...",
+                submit: "Send message",
+                sending: "Sending…",
+                sent: "Thanks — your message is in. I'll get back to you within one business day.",
+                errorLead: "Couldn't send your message. Try again, or email me at",
+            },
+            socials: [
+                { id: "zalo" as SocialId, name: "Zalo", handle: "0978 275 054", url: "https://zalo.me/0978275054", color: "#0068FF" },
+                { id: "github" as SocialId, name: "GitHub", handle: "@NeuroDev204", url: "https://github.com/NeuroDev204", color: "#181717" },
+                { id: "linkedin" as SocialId, name: "LinkedIn", handle: "in/syvan2004", url: "https://www.linkedin.com/in/syvan2004/", color: "#0A66C2" },
+                { id: "morphix" as SocialId, name: "Morphix", handle: "morphix.neuro.io.vn", url: "https://morphix.neuro.io.vn", color: "#2563EB" },
+            ],
+        },
+
+        cvModal: {
+            eyebrow: "Auto-synced A4 Resume",
+            title: "CV — Pham Van Sy",
+            printBtn: "Print / Save PDF",
+            downloadOriginal: "Download CV.pdf",
+            closeBtn: "Close",
+            fullName: "PHAM VAN SY (neuro)",
+            role: "Software & AI Engineer · Freelance Full-stack, Backend & DevOps",
+            location: "Thu Duc, HCMC · neuro.io.vn",
+            summaryHeading: "Profile Summary",
+            summary:
+                "Software & AI Engineer specializing in end-to-end business websites (Next.js/TypeScript), high-load Microservices backends (Spring Boot, Kafka, Redis), low-latency Vietnamese NLP (PhoBERT ONNX), and AWS Cloud / Docker CI/CD.",
+            experienceHeading: "Experience",
+            projectsHeading: "Featured Projects",
+            educationHeading: "Education & Certifications",
+        },
+
+        footer: {
+            copyright: "© 2026 Pham Van Sy (neuro) · Freelance Software & AI Engineer",
+            viewCv: "View & Download CV",
+            backToTop: "Back to top",
+        },
+
+        common: {
+            copy: "Copy",
+            copied: "Copied ✓",
+            close: "Close",
+            prevProject: "Previous project",
+            nextProject: "Next project",
+            challengeLabel: "Challenge:",
+            architectureLabel: "Architecture:",
+            qualityLabel: "Verification:",
+            outcomesLabel: "Outcomes:",
+            viewProject: "View project",
+            viewCvCursor: "View CV",
+            scrollTopAria: "Scroll to top",
         },
     },
 } as const;
 
 export type Language = "vi" | "en";
 
-// Widen literal strings/booleans while preserving exact object keys and fixed tuple lengths.
 type DeepWiden<T> = T extends string
     ? string
     : T extends boolean
       ? boolean
-      : T extends readonly [infer Head, ...infer Tail]
-        ? readonly [DeepWiden<Head>, ...DeepWiden<Tail>]
-        : T extends readonly (infer Item)[]
-          ? readonly DeepWiden<Item>[]
-          : T extends object
-            ? { readonly [K in keyof T]: DeepWiden<T[K]> }
-            : T;
+      : T extends number
+        ? number
+        : T extends readonly [infer Head, ...infer Tail]
+          ? readonly [DeepWiden<Head>, ...DeepWiden<Tail>]
+          : T extends readonly (infer Item)[]
+            ? readonly DeepWiden<Item>[]
+            : T extends object
+              ? { readonly [K in keyof T]: DeepWiden<T[K]> }
+              : T;
 
-export type Translations = DeepWiden<typeof translations.en>;
+export type Translations = DeepWiden<typeof translations.vi>;
 
-// Enforce strict bidirectional key and tuple-length symmetry between EN and VI at compile time.
 type AssertExact<A, B> = [DeepWiden<A>] extends [DeepWiden<B>]
     ? [DeepWiden<B>] extends [DeepWiden<A>]
         ? true
         : never
     : never;
 
-const _symmetryEnVi: AssertExact<typeof translations.en, typeof translations.vi> = true;
-void _symmetryEnVi;
+const _symmetryViEn: AssertExact<typeof translations.vi, typeof translations.en> = true;
+void _symmetryViEn;
