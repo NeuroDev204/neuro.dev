@@ -1,10 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import {
+    AnimatePresence,
+    motion,
+    useMotionTemplate,
+    useMotionValue,
+    useReducedMotion,
+    useSpring,
+} from "motion/react";
 import { LuArrowUpRight } from "react-icons/lu";
+import { useTheme } from "../ThemeContext";
 import { computeLabelPlacement, computeSnapTarget, type CursorMode } from "./cursorGeometry";
 import { EASE_OUT_EXPO } from "./MotionPrimitives";
+
+interface Orb {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    life: number;
+    size: number;
+    hue: "blue" | "indigo";
+}
 
 interface Ripple {
     id: number;
@@ -16,6 +34,7 @@ const INTERACTIVE_SELECTOR = "a, button, [role='button'], [data-cursor-snap]";
 const TEXT_INPUT_SELECTOR = "input:not([type='button']):not([type='submit']), textarea, [contenteditable='true']";
 
 export function CustomCursor(): React.JSX.Element | null {
+    const { isDark } = useTheme();
     const reduced = useReducedMotion();
 
     const [enabled, setEnabled] = useState(false);
@@ -27,6 +46,8 @@ export function CustomCursor(): React.JSX.Element | null {
     const [flipTop, setFlipTop] = useState(false);
     const [ripples, setRipples] = useState<Ripple[]>([]);
 
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const isDarkRef = useRef(isDark);
     const rippleIdRef = useRef(0);
     const modeRef = useRef<CursorMode>("default");
     const labelRef = useRef("");
@@ -34,23 +55,33 @@ export function CustomCursor(): React.JSX.Element | null {
 
     const rawX = useMotionValue(-120);
     const rawY = useMotionValue(-120);
+    const glowX = useSpring(rawX, { stiffness: 140, damping: 24, mass: 0.5 });
+    const glowY = useSpring(rawY, { stiffness: 140, damping: 24, mass: 0.5 });
 
-    const frameTargetX = useMotionValue(-120);
-    const frameTargetY = useMotionValue(-120);
-    const frameTargetW = useMotionValue(26);
-    const frameTargetH = useMotionValue(26);
-    const frameTargetR = useMotionValue(6);
+    const ringTargetX = useMotionValue(-120);
+    const ringTargetY = useMotionValue(-120);
+    const ringTargetW = useMotionValue(28);
+    const ringTargetH = useMotionValue(28);
+    const ringTargetR = useMotionValue(14);
 
-    const frameX = useSpring(frameTargetX, { stiffness: 360, damping: 30, mass: 0.4 });
-    const frameY = useSpring(frameTargetY, { stiffness: 360, damping: 30, mass: 0.4 });
-    const frameW = useSpring(frameTargetW, { stiffness: 320, damping: 28, mass: 0.42 });
-    const frameH = useSpring(frameTargetH, { stiffness: 320, damping: 28, mass: 0.42 });
-    const frameR = useSpring(frameTargetR, { stiffness: 320, damping: 28, mass: 0.42 });
+    const ringX = useSpring(ringTargetX, { stiffness: 320, damping: 28, mass: 0.45 });
+    const ringY = useSpring(ringTargetY, { stiffness: 320, damping: 28, mass: 0.45 });
+    const ringW = useSpring(ringTargetW, { stiffness: 290, damping: 27, mass: 0.48 });
+    const ringH = useSpring(ringTargetH, { stiffness: 290, damping: 27, mass: 0.48 });
+    const ringR = useSpring(ringTargetR, { stiffness: 290, damping: 27, mass: 0.48 });
 
-    const coreX = useSpring(rawX, { stiffness: 1000, damping: 42, mass: 0.1 });
-    const coreY = useSpring(rawY, { stiffness: 1000, damping: 42, mass: 0.1 });
-    const pillX = useSpring(rawX, { stiffness: 600, damping: 40, mass: 0.2 });
-    const pillY = useSpring(rawY, { stiffness: 600, damping: 40, mass: 0.2 });
+    const dotX = useSpring(rawX, { stiffness: 950, damping: 40, mass: 0.12 });
+    const dotY = useSpring(rawY, { stiffness: 950, damping: 40, mass: 0.12 });
+    const pillX = useSpring(rawX, { stiffness: 580, damping: 40, mass: 0.22 });
+    const pillY = useSpring(rawY, { stiffness: 580, damping: 40, mass: 0.22 });
+
+    const spotlightBg = useMotionTemplate`radial-gradient(180px circle at ${glowX}px ${glowY}px, ${
+        isDark ? "rgba(99, 102, 241, 0.08)" : "rgba(37, 99, 235, 0.04)"
+    }, transparent 70%)`;
+
+    useEffect(() => {
+        isDarkRef.current = isDark;
+    }, [isDark]);
 
     useEffect(() => {
         if (typeof window === "undefined" || reduced) return;
@@ -63,6 +94,76 @@ export function CustomCursor(): React.JSX.Element | null {
 
     useEffect(() => {
         if (!enabled || reduced) return;
+
+        const canvas = canvasRef.current;
+        const ctx = canvas?.getContext("2d") ?? null;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const resizeCanvas = (): void => {
+            if (!canvas) return;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            canvas.style.width = `${window.innerWidth}px`;
+            canvas.style.height = `${window.innerHeight}px`;
+        };
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        const orbs: Orb[] = [];
+        let rafId = 0;
+        let animating = false;
+        let prevX = -1;
+        let prevY = -1;
+
+        const drawFrame = (): void => {
+            if (!ctx || !canvas) {
+                animating = false;
+                return;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            const dark = isDarkRef.current;
+            for (let i = orbs.length - 1; i >= 0; i--) {
+                const o = orbs[i];
+                o.x += o.vx;
+                o.y += o.vy;
+                o.vx *= 0.93;
+                o.vy *= 0.93;
+                o.life -= 0.032;
+                if (o.life <= 0) {
+                    orbs.splice(i, 1);
+                    continue;
+                }
+                const rgb =
+                    o.hue === "indigo"
+                        ? dark
+                            ? "129, 140, 248"
+                            : "79, 70, 229"
+                        : dark
+                          ? "96, 165, 250"
+                          : "37, 99, 235";
+                const alpha = o.life * (dark ? 0.65 : 0.45);
+                ctx.beginPath();
+                ctx.arc(o.x, o.y, Math.max(0.6, o.size * o.life), 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                ctx.fill();
+            }
+
+            if (orbs.length > 0) {
+                rafId = requestAnimationFrame(drawFrame);
+            } else {
+                animating = false;
+            }
+        };
+
+        const ensureAnimating = (): void => {
+            if (!animating) {
+                animating = true;
+                rafId = requestAnimationFrame(drawFrame);
+            }
+        };
 
         const setNextMode = (next: CursorMode): void => {
             if (modeRef.current !== next) {
@@ -89,11 +190,11 @@ export function CustomCursor(): React.JSX.Element | null {
             if (!(target instanceof Element)) {
                 setNextMode("default");
                 setNextLabel("");
-                frameTargetX.set(px);
-                frameTargetY.set(py);
-                frameTargetW.set(26);
-                frameTargetH.set(26);
-                frameTargetR.set(6);
+                ringTargetX.set(px);
+                ringTargetY.set(py);
+                ringTargetW.set(28);
+                ringTargetH.set(28);
+                ringTargetR.set(14);
                 return;
             }
 
@@ -102,11 +203,11 @@ export function CustomCursor(): React.JSX.Element | null {
 
             if (target.closest(TEXT_INPUT_SELECTOR)) {
                 setNextMode("text");
-                frameTargetX.set(px);
-                frameTargetY.set(py);
-                frameTargetW.set(3);
-                frameTargetH.set(22);
-                frameTargetR.set(2);
+                ringTargetX.set(px);
+                ringTargetY.set(py);
+                ringTargetW.set(3);
+                ringTargetH.set(22);
+                ringTargetR.set(3);
                 return;
             }
 
@@ -129,28 +230,28 @@ export function CustomCursor(): React.JSX.Element | null {
                 );
                 if (snap) {
                     setNextMode("snap");
-                    frameTargetX.set(snap.x);
-                    frameTargetY.set(snap.y);
-                    frameTargetW.set(snap.width);
-                    frameTargetH.set(snap.height);
-                    frameTargetR.set(snap.borderRadius);
+                    ringTargetX.set(snap.x);
+                    ringTargetY.set(snap.y);
+                    ringTargetW.set(snap.width);
+                    ringTargetH.set(snap.height);
+                    ringTargetR.set(snap.borderRadius);
                     return;
                 }
                 setNextMode("reticle");
-                frameTargetX.set(px);
-                frameTargetY.set(py);
-                frameTargetW.set(30);
-                frameTargetH.set(30);
-                frameTargetR.set(8);
+                ringTargetX.set(px);
+                ringTargetY.set(py);
+                ringTargetW.set(32);
+                ringTargetH.set(32);
+                ringTargetR.set(16);
                 return;
             }
 
             setNextMode("default");
-            frameTargetX.set(px);
-            frameTargetY.set(py);
-            frameTargetW.set(26);
-            frameTargetH.set(26);
-            frameTargetR.set(6);
+            ringTargetX.set(px);
+            ringTargetY.set(py);
+            ringTargetW.set(28);
+            ringTargetH.set(28);
+            ringTargetR.set(14);
         };
 
         const onMouseMove = (e: MouseEvent): void => {
@@ -160,6 +261,26 @@ export function CustomCursor(): React.JSX.Element | null {
             rawY.set(py);
             setVisible(true);
             inspectTarget(e.target, px, py);
+
+            if (prevX >= 0 && prevY >= 0) {
+                const dx = px - prevX;
+                const dy = py - prevY;
+                const dist = Math.hypot(dx, dy);
+                if (dist > 6 && orbs.length < 36) {
+                    orbs.push({
+                        x: px + (Math.random() - 0.5) * 4,
+                        y: py + (Math.random() - 0.5) * 4,
+                        vx: -dx * 0.03 + (Math.random() - 0.5) * 0.6,
+                        vy: -dy * 0.03 + (Math.random() - 0.5) * 0.6,
+                        life: 0.85,
+                        size: 2.2 + Math.random() * 1.4,
+                        hue: orbs.length % 2 === 0 ? "blue" : "indigo",
+                    });
+                    ensureAnimating();
+                }
+            }
+            prevX = px;
+            prevY = py;
         };
 
         const onScroll = (): void => {
@@ -171,10 +292,24 @@ export function CustomCursor(): React.JSX.Element | null {
         const onMouseDown = (e: MouseEvent): void => {
             setPressed(true);
             const id = ++rippleIdRef.current;
-            setRipples((prev) => [...prev.slice(-3), { id, x: e.clientX, y: e.clientY }]);
+            setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
+            for (let i = 0; i < 8; i++) {
+                const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.25;
+                const speed = 1.8 + Math.random() * 1.8;
+                orbs.push({
+                    x: e.clientX,
+                    y: e.clientY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 0.95,
+                    size: 2.1 + Math.random() * 1.3,
+                    hue: i % 2 === 0 ? "blue" : "indigo",
+                });
+            }
+            ensureAnimating();
             window.setTimeout(() => {
                 setRipples((prev) => prev.filter((r) => r.id !== id));
-            }, 480);
+            }, 600);
         };
 
         const onMouseUp = (): void => setPressed(false);
@@ -183,6 +318,8 @@ export function CustomCursor(): React.JSX.Element | null {
             setPressed(false);
             setNextLabel("");
             setNextMode("default");
+            prevX = -1;
+            prevY = -1;
         };
         const onEnter = (): void => setVisible(true);
 
@@ -195,6 +332,7 @@ export function CustomCursor(): React.JSX.Element | null {
         window.addEventListener("blur", onLeave);
 
         return () => {
+            window.removeEventListener("resize", resizeCanvas);
             window.removeEventListener("mousemove", onMouseMove);
             window.removeEventListener("scroll", onScroll, true);
             window.removeEventListener("mousedown", onMouseDown);
@@ -202,8 +340,9 @@ export function CustomCursor(): React.JSX.Element | null {
             document.removeEventListener("mouseleave", onLeave);
             document.removeEventListener("mouseenter", onEnter);
             window.removeEventListener("blur", onLeave);
+            cancelAnimationFrame(rafId);
         };
-    }, [enabled, reduced, rawX, rawY, frameTargetX, frameTargetY, frameTargetW, frameTargetH, frameTargetR]);
+    }, [enabled, reduced, rawX, rawY, ringTargetX, ringTargetY, ringTargetW, ringTargetH, ringTargetR]);
 
     if (!enabled || reduced) return null;
 
@@ -211,47 +350,53 @@ export function CustomCursor(): React.JSX.Element | null {
 
     return (
         <>
+            <motion.div
+                aria-hidden="true"
+                style={{ background: spotlightBg }}
+                animate={{ opacity: visible ? 1 : 0 }}
+                transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+                className="pointer-events-none fixed inset-0 z-30 no-print"
+            />
+            <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[55] no-print" />
             <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[58] overflow-hidden no-print">
                 <AnimatePresence>
                     {ripples.map((r) => (
                         <motion.span
                             key={r.id}
-                            initial={{ opacity: 0.55, scale: 0.3 }}
-                            animate={{ opacity: 0, scale: 2.1 }}
+                            initial={{ opacity: 0.6, scale: 0.25 }}
+                            animate={{ opacity: 0, scale: 2.3 }}
                             exit={{ opacity: 0 }}
-                            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                            style={{ left: r.x - 16, top: r.y - 16 }}
-                            className="fixed w-8 h-8 rounded-lg border border-[#2563EB] dark:border-[#60A5FA]"
+                            transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+                            style={{ left: r.x - 18, top: r.y - 18 }}
+                            className="fixed w-9 h-9 rounded-full border border-indigo-500/80 dark:border-indigo-400/80"
                         />
                     ))}
                 </AnimatePresence>
             </div>
-
             <motion.div
                 aria-hidden="true"
-                style={{ x: frameX, y: frameY }}
+                style={{ x: ringX, y: ringY }}
                 animate={{ opacity: visible ? 1 : 0 }}
-                transition={{ duration: 0.15 }}
+                transition={{ duration: 0.16 }}
                 className="pointer-events-none fixed top-0 left-0 z-[60] will-change-transform no-print"
             >
                 <div className="-translate-x-1/2 -translate-y-1/2">
                     <motion.div
-                        style={{ width: frameW, height: frameH, borderRadius: frameR }}
-                        animate={{ scale: pressed ? 0.9 : 1 }}
-                        transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-                        className={`transition-[background-color,border-color] duration-200 ${
+                        style={{ width: ringW, height: ringH, borderRadius: ringR }}
+                        animate={{ scale: pressed ? 0.88 : 1 }}
+                        transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
+                        className={`transition-[background-color,border-color,box-shadow] duration-200 ${
                             mode === "snap"
-                                ? "border-[1.5px] border-[#2563EB]/75 dark:border-[#60A5FA]/80 bg-[#2563EB]/[0.05] dark:bg-[#60A5FA]/[0.08]"
+                                ? "border-[1.5px] border-indigo-500/75 dark:border-indigo-400/80 bg-[#2563EB]/[0.06] dark:bg-indigo-400/[0.1]"
                                 : mode === "reticle"
-                                  ? "border-[1.5px] border-[#2563EB]/80 dark:border-[#60A5FA]/85 bg-[#2563EB]/[0.06]"
+                                  ? "border-[1.5px] border-[#2563EB]/85 dark:border-[#60A5FA]/85 bg-[#2563EB]/[0.06]"
                                   : mode === "text"
                                     ? "border-0 bg-[#2563EB]/85 dark:bg-[#60A5FA]/90"
-                                    : "border border-zinc-900/25 dark:border-zinc-100/30 bg-transparent"
+                                    : "border-[1.5px] border-indigo-500/35 dark:border-indigo-400/40 bg-transparent"
                         }`}
                     />
                 </div>
             </motion.div>
-
             <motion.div
                 aria-hidden="true"
                 style={{ x: pillX, y: pillY }}
@@ -261,27 +406,26 @@ export function CustomCursor(): React.JSX.Element | null {
                     initial={false}
                     animate={{
                         opacity: showLabel ? 1 : 0,
-                        scale: showLabel ? (pressed ? 0.94 : 1) : 0.88,
+                        scale: showLabel ? (pressed ? 0.94 : 1) : 0.86,
                     }}
-                    transition={{ duration: 0.14, ease: EASE_OUT_EXPO }}
-                    className={`absolute inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-950/90 dark:bg-zinc-100/95 text-white dark:text-zinc-950 text-[11px] font-mono font-medium shadow-md whitespace-nowrap ${
+                    transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+                    className={`absolute inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#18181B]/92 dark:bg-zinc-100/95 text-white dark:text-zinc-950 text-[11px] font-medium shadow-md whitespace-nowrap ${
                         flipLeft ? "right-4" : "left-4"
                     } ${flipTop ? "bottom-4" : "top-4"}`}
                 >
                     <span>{label}</span>
-                    <LuArrowUpRight className="w-3 h-3 shrink-0 text-[#60A5FA] dark:text-[#2563EB]" aria-hidden />
+                    <LuArrowUpRight className="w-3 h-3 shrink-0 text-indigo-400 dark:text-[#2563EB]" aria-hidden />
                 </motion.div>
             </motion.div>
-
             <motion.div
                 aria-hidden="true"
-                style={{ x: coreX, y: coreY }}
+                style={{ x: dotX, y: dotY }}
                 animate={{
-                    opacity: visible ? (mode === "text" ? 0 : mode === "snap" ? 0.5 : 1) : 0,
-                    scale: pressed ? 1.35 : 1,
+                    opacity: visible ? (mode === "text" ? 0 : mode === "snap" ? 0.55 : 1) : 0,
+                    scale: pressed ? 1.4 : 1,
                 }}
-                transition={{ duration: 0.14, ease: EASE_OUT_EXPO }}
-                className="pointer-events-none fixed top-0 left-0 z-[62] -ml-[2.5px] -mt-[2.5px] w-[5px] h-[5px] rounded-[1.5px] bg-[#2563EB] dark:bg-[#60A5FA] will-change-transform no-print"
+                transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+                className="pointer-events-none fixed top-0 left-0 z-[62] -ml-[3px] -mt-[3px] w-[6px] h-[6px] rounded-full bg-indigo-600 dark:bg-indigo-400 shadow-[0_0_8px_rgba(79,70,229,0.5)] will-change-transform no-print"
             />
         </>
     );

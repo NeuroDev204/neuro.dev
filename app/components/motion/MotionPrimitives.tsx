@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
     motion,
     useInView,
+    useMotionTemplate,
     useMotionValue,
     useReducedMotion,
     useSpring,
@@ -206,6 +207,7 @@ export function CountUpValue({
 export function TiltCard({
     children,
     className = "",
+    spotlightColor = "rgba(79, 70, 229, 0.07)",
 }: {
     children: ReactNode;
     className?: string;
@@ -213,6 +215,9 @@ export function TiltCard({
     maxTilt?: number;
 }): React.JSX.Element {
     const reduced = useReducedMotion();
+    const mouseX = useMotionValue(-240);
+    const mouseY = useMotionValue(-240);
+    const spotlightBg = useMotionTemplate`radial-gradient(200px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 70%)`;
 
     if (reduced) {
         return <div className={className}>{children}</div>;
@@ -220,11 +225,25 @@ export function TiltCard({
 
     return (
         <motion.div
-            whileHover={{ y: -3 }}
+            onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                mouseX.set(e.clientX - rect.left);
+                mouseY.set(e.clientY - rect.top);
+            }}
+            onMouseLeave={() => {
+                mouseX.set(-240);
+                mouseY.set(-240);
+            }}
+            whileHover={{ y: -2, scale: 1.01 }}
             transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-            className={`transition-[border-color,box-shadow] duration-200 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.2)] dark:hover:shadow-[0_16px_30px_-14px_rgba(59,130,246,0.28)] ${className}`}
+            className={`group/tilt relative overflow-hidden ${className}`}
         >
-            {children}
+            <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
+                style={{ background: spotlightBg }}
+            />
+            <div className="relative z-10 h-full">{children}</div>
         </motion.div>
     );
 }
