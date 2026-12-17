@@ -372,7 +372,7 @@ export const translations = {
                     period: "04/2026 — 07/2026",
                     track: "work" as JourneyTrack,
                     title: "DevOps Intern — AWS First Cloud AI Journey",
-                    organization: "AWS First Cloud AI Journey (3 tháng)",
+                    organization: "AWS First Cloud AI Journey",
                     summary: "Triển khai hạ tầng AWS Cloud, container hóa Docker và quy trình tự động hóa CI/CD.",
                 },
                 {
@@ -921,7 +921,7 @@ export const translations = {
                     period: "04/2026 — 07/2026",
                     track: "work" as JourneyTrack,
                     title: "DevOps Intern — AWS First Cloud AI Journey",
-                    organization: "AWS First Cloud AI Journey (3 months)",
+                    organization: "AWS First Cloud AI Journey",
                     summary: "Practiced AWS Cloud infrastructure, Docker containerization, and automated CI/CD pipelines.",
                 },
                 {
