@@ -336,9 +336,9 @@ export const translations = {
             items: [
                 {
                     order: 6,
-                    period: "2026 — Hiện tại",
+                    period: "07/2026 — Hiện tại",
                     track: "work" as JourneyTrack,
-                    title: "AI Engineer & Freelance Full-stack",
+                    title: "AI Engineer & FullStack Dev",
                     organization: "Viện AIDT, HUTECH & Độc lập",
                     summary: "Phát triển hệ thống AI ứng dụng; thiết kế và bàn giao trọn gói web doanh nghiệp (gtsol.vn).",
                 },
@@ -860,9 +860,9 @@ export const translations = {
             items: [
                 {
                     order: 6,
-                    period: "2026 — Present",
+                    period: "07/2026 — Present",
                     track: "work" as JourneyTrack,
-                    title: "AI Engineer & Freelance Full-stack",
+                    title: "AI Engineer & FullStack Dev",
                     organization: "AIDT Institute, HUTECH & Independent",
                     summary: "Building applied AI systems while designing and shipping end-to-end client websites (gtsol.vn).",
                 },
