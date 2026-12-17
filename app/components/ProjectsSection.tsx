@@ -7,7 +7,6 @@ import { LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import { useLanguage } from "../i18n";
 import type { ProjectId } from "../i18n/translations";
 import BlurVideo from "./BlurVideo";
-import { MorphixSimulator } from "./MorphixSimulator";
 import { BlurReveal } from "./motion/MotionPrimitives";
 
 interface ProjectsSectionProps {
@@ -78,23 +77,25 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 );
             case "morphix":
                 return (
-                    <div className="space-y-2">
-                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
-                            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3 py-1 font-mono text-[10.5px] text-zinc-500">
-                                <span>morphix.neuro.io.vn</span>
-                                <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">Web</span>
+                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
+                        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
+                            <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                                <span className="ml-2">morphix.neuro.io.vn</span>
                             </div>
-                            <div className="relative aspect-[16/5.5] w-full bg-zinc-100 dark:bg-zinc-900">
-                                <Image
-                                    src="/morphix-preview.png"
-                                    alt="Morphix Website"
-                                    fill
-                                    sizes="(max-width: 1024px) 100vw, 440px"
-                                    className="object-cover object-top"
-                                />
-                            </div>
+                            <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">Rust · Web</span>
                         </div>
-                        <MorphixSimulator />
+                        <div className="relative aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-900">
+                            <Image
+                                src="/morphix-preview.png"
+                                alt="Morphix Website"
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 440px"
+                                className="object-cover object-top"
+                            />
+                        </div>
                     </div>
                 );
             case "blur":

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuX } from "react-icons/lu";
@@ -87,6 +88,58 @@ export function ProjectModal({
                         </div>
 
                         <div className="space-y-4 text-sm text-zinc-600 dark:text-zinc-300">
+                            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
+                                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
+                                    <span>{project.title}</span>
+                                    <span className="text-[#2563EB] dark:text-[#60A5FA] font-semibold">{project.category}</span>
+                                </div>
+                                {project.id === "greentech" || project.id === "morphix" || project.id === "blur" || project.id === "ecommerce" ? (
+                                    <div className="relative aspect-[16/8.5] w-full bg-zinc-100 dark:bg-zinc-900">
+                                        <Image
+                                            src={
+                                                project.id === "greentech"
+                                                    ? "/greentech-preview.png"
+                                                    : project.id === "morphix"
+                                                      ? "/morphix-preview.png"
+                                                      : project.id === "blur"
+                                                        ? "/blur-demo-poster.webp"
+                                                        : "/ecommerce.jpg"
+                                            }
+                                            alt={project.title}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 720px"
+                                            className="object-cover object-top"
+                                        />
+                                    </div>
+                                ) : project.id === "coral" ? (
+                                    <div className="p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                                        <Image src="/logos/coral.svg" alt="Coral DSP" width={48} height={48} className="w-12 h-12" />
+                                        <strong className="text-sm text-zinc-950 dark:text-zinc-50">
+                                            PipeWire / PulseAudio Virtual Sink · C++ &amp; JUCE
+                                        </strong>
+                                    </div>
+                                ) : (
+                                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11.5px]">
+                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
+                                            <div className="text-[#2563EB] dark:text-[#60A5FA]">profiles/&lt;org&gt;/</div>
+                                            <div className="text-zinc-500 mt-0.5">Ingestion</div>
+                                        </div>
+                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
+                                            <div className="text-[#2563EB] dark:text-[#60A5FA]">RabbitMQ</div>
+                                            <div className="text-zinc-500 mt-0.5">Event Bus</div>
+                                        </div>
+                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
+                                            <div className="text-zinc-900 dark:text-zinc-100">ClickHouse · PG</div>
+                                            <div className="text-zinc-500 mt-0.5">Analytics DB</div>
+                                        </div>
+                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
+                                            <div className="text-emerald-600 dark:text-emerald-400">Grafana</div>
+                                            <div className="text-zinc-500 mt-0.5">Prometheus · Loki</div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 {project.layers.map((layer) => (
                                     <div
