@@ -24,7 +24,7 @@ export default function Home(): React.JSX.Element {
     return (
         <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[#18181B] dark:text-zinc-100 transition-colors duration-300">
             <Navigation onOpenCv={() => setIsCvOpen(true)} />
-            <main>
+            <main className="no-print">
                 <HeroSection onOpenCv={() => setIsCvOpen(true)} />
                 <MarqueeStrip />
                 <ExpertiseSection />

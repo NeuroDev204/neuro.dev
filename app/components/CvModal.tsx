@@ -51,14 +51,14 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                     onClick={(e) => {
                         if (e.target === e.currentTarget) onClose();
                     }}
-                    className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-zinc-950/65 dark:bg-black/80 backdrop-blur-xs"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-zinc-950/65 dark:bg-black/80 backdrop-blur-xs print:static print:block print:p-0 print:bg-white"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.94, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 14 }}
                         transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                        className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#111114] p-4 sm:p-6 shadow-2xl"
+                        className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#111114] p-4 sm:p-6 shadow-2xl print:max-h-none print:overflow-visible print:border-0 print:p-0 print:bg-white print:shadow-none"
                     >
                         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800 mb-5 no-print">
                             <div>
