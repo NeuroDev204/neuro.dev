@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-17
 - **Branch / Base:** `main` (synced with `origin/main` at `3fbf3bf`)
-- **Status:** Ready for user approval (passed builder check on 2026-12-17)
+- **Status:** Approved by user (2026-12-17 — `portfolio-mockup-v2.html` + `khanhduy.web.app` motion & custom cursor system)
 - **Supersedes:** `docs/superpowers/specs/2026-11-30-scroll-choreography-portfolio-design.md`
 
 ---
@@ -39,7 +39,7 @@ Redesign Pham Van Sy's (`neuro`, `neuro.io.vn`) portfolio to project the image o
 - No Business Analysis (BA), SRS/BPMN, or "Technical BA" positioning anywhere on the site.
 - No WebGL Earth globe, GalaxyBackdrop, starfield, or ScrollDrumStage choreography (all removed from active page and cleaned up).
 - No backend database, CMS, admin panel, or blog.
-- No custom fake cursor overriding system pointer on touch devices (optional subtle desktop spotlight hover on cards only; `[Agent call]`: skip invasive custom pointer cursor replacement to keep UX crisp and accessible).
+- No custom cursor on touch/coarse-pointer devices or when `prefers-reduced-motion: reduce` is active (full desktop pointer-fine `CustomCursor` IS included per user approval).
 - No public pricing table or budget-bracket selector in the contact form (user explicitly opted to remove budget tiers so clients describe scope freely in their message).
 
 ### Anti-Goals (Failure Conditions)
@@ -93,10 +93,25 @@ Redesign Pham Van Sy's (`neuro`, `neuro.io.vn`) portfolio to project the image o
   - `--font-display`: `Plus Jakarta Sans` (weights 500, 600, 700; `latin`, `vietnamese`).
   - `--font-sans`: `Be Vietnam Pro` (weights 400, 500, 600; `latin`, `vietnamese`).
   - `--font-mono`: `JetBrains Mono` (weights 400, 500; `latin`, `vietnamese`).
-- **Layout Rhythm:**
+- **Layout Rhythm & Airy Text Density (Approved in `portfolio-mockup-v2.html`):**
   - Centered editorial container `max-w-6xl mx-auto px-6` (matching `khanhduy.web.app`).
   - Alternating surface cadence between `#FAFAFA` / `#09090B` and `#FFFFFF` / `#111114` separated by `border-b border-zinc-200/80 dark:border-zinc-800/80`.
-  - Subtle motion choreography via `motion/react` (scroll progress hairline in sticky header, section reveal transitions, marquee ticker, 3D tilt/spotlight hover on social/project cards, modal transitions).
+  - **Low-text editorial density:** 1-sentence lead bio in Hero, clean portrait frame without heavy metadata box underneath, 1-sentence discipline & workflow cards with inline mono tool strings (no 3rd sub-block in Section `01`), concise project cards with deep 4-layer architecture inside `ProjectModal`, compact 2-column row for `Neuro Ecommerce API` + `Coral DSP`, 6 horizontal tech tier rows, 1-sentence timeline nodes, and 4 concise FAQs.
+- **Motion & Custom Cursor System (Matching `khanhduy.web.app`, User-requested):**
+  - **`CustomCursor` (desktop `(hover: hover) and (pointer: fine)` & non-reduced-motion only):**
+    1. Ambient radial blue spotlight (`160px` spring-tracked glow).
+    2. 2D `<canvas>` smooth tapering blue ribbon trail + click burst particles (6 sparks per click).
+    3. Expanding click ripple ring (`border-[#2563EB] dark:border-[#60A5FA]`).
+    4. Magnetic morphing outer ring: `default` (32×32 subtle zinc circle), `snap` (morphs around interactive buttons/links/chips `<= 380×165` with subtle ±5px magnetic pull & blue tint), `reticle` (28×28 rotated 45° diamond over large clickable cards), `text` (4×24 blue I-beam over inputs/textareas).
+    5. Contextual floating pill label (`data-cursor-label`, e.g. `Xem dự án`, `GitHub`, `Zalo`, `LinkedIn`, `Morphix`, `Xem CV`) with `↗` icon and automatic viewport edge-flipping.
+    6. Precision 6px inner blue dot (`stiffness: 950, damping: 40`).
+  - **Motion Primitives (`motion/react`):**
+    - `BlurReveal` (opacity + `y: 26` + `blur(8px) → 0` on scroll, ease `[0.22, 1, 0.36, 1]`).
+    - `StaggerGroup` & `StaggerItem` (`rise`, `slideRight`, `scalePop`, `flipUp`, `blur`).
+    - `AnimatedDivider` (`scaleX: 0 → 1` hairline).
+    - `CountUpValue` (ease-out-quart counter for Hero metrics `5`, `120+`, `24`, `3.27`).
+    - `TiltCard` (3D perspective `rotateX`/`rotateY` + mouse-following radial spotlight glow).
+    - `Magnetic` (subtle cursor pull on primary CTA buttons).
 
 ### 5.2 Navigation & Global Chrome
 - **Sticky Header (`h-16`, `backdrop-blur-md`):**
@@ -117,12 +132,12 @@ Redesign Pham Van Sy's (`neuro`, `neuro.io.vn`) portfolio to project the image o
   - Availability badge (green pulsing dot): `Sẵn sàng nhận dự án Freelance & hợp tác kỹ thuật`
   - Greeting + Name: `Xin chào, tôi là` → **`Phạm Văn Sỹ (neuro)`**
   - Headline: `Kỹ sư Phần mềm & AI · Freelance Full-stack & Systems.`
-  - Lead bio: `Trực tiếp thiết kế kiến trúc, lập trình và bàn giao trọn gói hệ thống Web, Backend chịu tải cao, tích hợp AI thực chiến và hạ tầng Cloud/DevOps.`
-  - CTAs:
-    - Primary (`bg-[#2563EB]`): `Nhận tư vấn & Báo giá dự án` (scrolls to `#lien-he`)
-    - Secondary (bordered): `Xem dự án thực tế` (scrolls to `#du-an`)
-    - Tertiary / ghost link: `Xem & Tải CV` (opens CV Modal)
-  - Right Column: Crisp portrait frame (`/profile.webp`) with subtle metadata caption card (`AI Engineer · Viện AIDT HUTECH`, `TP. Thủ Đức, TP.HCM`, quick social links GitHub / LinkedIn / Morphix).
+  - Lead bio (1 crisp sentence): `Thiết kế, lập trình và bàn giao trọn gói Web doanh nghiệp, Backend chịu tải, AI tiếng Việt và hạ tầng Cloud.`
+  - CTAs (wrapped with `Magnetic` on primary):
+    - Primary (`bg-[#2563EB]`): `Xem & Tải CV` (opens CV Modal)
+    - Secondary (bordered): `Xem dự án thực tế →` (scrolls to `#du-an`)
+    - Secondary (bordered): `Trao đổi dự án` (scrolls to `#lien-he`)
+  - Right Column: Clean minimal portrait frame (`/profile.webp`) without heavy metadata slab underneath (matching `khanhduy.web.app` v2 mockup).
   - **4 Hero Metrics Cards:**
     1. `5 sản phẩm` — `Bàn giao thực tế` (`Web doanh nghiệp, AI, Microservices & Native`)
     2. `120+ lượt tải` — `Morphix (Rust)` (`Khởi động < 15 ms · 30+ định dạng offline`)
@@ -135,23 +150,21 @@ Redesign Pham Van Sy's (`neuro`, `neuro.io.vn`) portfolio to project the image o
 - **Heading:** `01. Định vị & Chuyên môn cốt lõi`
 - **Headline:** `Xây dựng trọn gói từ kiến trúc kỹ thuật đến sản phẩm vận hành thật.`
 - **Subtitle:** `Làm việc trực tiếp với khách hàng và đội ngũ kỹ thuật — không qua trung gian, tối ưu hiệu năng, bảo mật và khả năng mở rộng ngay từ bản đầu tiên.`
-- **Part A — 4 Trụ cột Dịch vụ & Năng lực (2×2 grid, replacing BA disciplines):**
-  1. `01` **Website Doanh nghiệp & MVP Sản phẩm** — Thiết kế giao diện hiện đại, song ngữ, chuẩn SEO và tối ưu tốc độ tải với Next.js, React, TypeScript & Tailwind CSS (tiêu biểu: GreenTech `gtsol.vn`).
-  2. `02` **Hệ thống Backend & API Chịu tải** — Thiết kế cơ sở dữ liệu, RESTful API, phân quyền JWT/OAuth2, xử lý đồng thời bằng Redis Lock, Kafka, CQRS/Outbox & tích hợp thanh toán VNPay.
-  3. `03` **Tích hợp AI & NLP Thực chiến** — Fine-tune mô hình ngôn ngữ (PhoBERT), tối ưu suy luận độ trễ thấp qua ONNX Runtime, kết nối LLM/Gemini và đóng gói thành FastAPI service sẵn sàng chạy production.
-  4. `04` **Hạ tầng Cloud, DevOps & Công cụ Native** — Đóng gói Docker/Compose, thiết lập CI/CD và triển khai trên AWS Cloud; phát triển phần mềm desktop/hệ thống siêu nhẹ bằng Rust & C++.
-- **Part B — Quy trình triển khai dự án Freelance 4 bước (4-column horizontal flow):**
-  1. `01 · Làm rõ phạm vi & kiến trúc` — Trao đổi bài toán, chốt tính năng ưu tiên, thiết kế cấu trúc dữ liệu, mốc thời gian và báo giá minh bạch trước khi code.
-  2. `02 · Xây dựng theo từng mốc demo` — Giao bản chạy thử định kỳ mỗi tuần để khách hàng kiểm tra trực quan, điều chỉnh kịp thời và không có bất ngờ cuối kỳ.
-  3. `03 · Đo kiểm hiệu năng & bảo mật` — Kiểm thử API, tối ưu độ trễ, xử lý biên và rà soát bảo mật xác thực/phân quyền trước khi lên môi trường thật.
-  4. `04 · Triển khai & bàn giao toàn bộ mã nguồn` — Đóng gói Docker/CI/CD, cấu hình domain/production, kèm tài liệu kỹ thuật đầy đủ và hỗ trợ ổn định sau bàn giao.
-- **Part C — Khối "Cam kết kỹ thuật khi hợp tác" (replaces `khanhduy.web.app`'s BA capability box):**
-  - 3–4 concise commitment cards answering what freelance clients care about most: *Làm việc trực tiếp 1–1 (Direct Engineering)*, *Bàn giao 100% source code & tài liệu*, *Đo đạc bằng hiệu năng thật (Benchmark-first)*, *Hỗ trợ bảo hành & nâng cấp sau go-live*.
+- **Part A — 4 Trụ cột Dịch vụ & Năng lực (2×2 grid, 1 crisp sentence + inline mono tools line per card):**
+  1. `01` **Website Doanh nghiệp & MVP** — Thiết kế và lập trình trọn gói web song ngữ, chuẩn SEO, tải nhanh trên mọi thiết bị. (`Next.js · React · TypeScript · Tailwind CSS`)
+  2. `02` **Backend & API chịu tải** — Thiết kế CSDL, REST API, bảo mật JWT/OAuth2, Redis Lock chống overselling và thanh toán VNPay. (`Java · Spring Boot · Kafka · Redis · MySQL`)
+  3. `03` **Tích hợp AI & NLP thực chiến** — Fine-tune PhoBERT, tối ưu suy luận ONNX độ trễ thấp và tích hợp LLM qua FastAPI. (`PyTorch · PhoBERT · ONNX Runtime · FastAPI`)
+  4. `04` **Cloud, DevOps & Phần mềm Native** — Triển khai Docker, CI/CD trên AWS Cloud và xây dựng ứng dụng desktop siêu nhẹ. (`AWS Cloud · Docker · CI/CD · Rust · C++`)
+- **Part B — Quy trình triển khai dự án 4 bước (4-column horizontal flow, 1 crisp sentence each; no redundant 3rd commitment block so Section `01` stays airy like `khanhduy.web.app`):**
+  1. `01 · Chốt phạm vi` — Thống nhất tính năng, kiến trúc và mốc thời gian trước khi code.
+  2. `02 · Demo mỗi tuần` — Giao bản chạy thật định kỳ để khách kiểm tra và góp ý sớm.
+  3. `03 · Đo kiểm kỹ` — Test API, tối ưu tốc độ tải và rà soát bảo mật trước khi golive.
+  4. `04 · Bàn giao trọn gói` — Triển khai production, giao 100% source Git và tài liệu vận hành.
 
 #### `02.` Dự án tiêu biểu (`#du-an`)
 - **Heading:** `02. Dự án tiêu biểu`
 - **Subtitle:** `Các hệ thống thực tế đã thiết kế, lập trình và bàn giao từ sản phẩm khách hàng đến mã nguồn mở.`
-- **Layout:** Clean stacked/alternating showcase cards (responsive vertical cards on mobile & clean wide editorial cards on desktop — `[Agent call]`: use vertical editorial showcase grid/stack instead of scroll-hijacked horizontal track so `MorphixSimulator` clicks and `BlurVideo` playback work smoothly without scroll-locking fights, while preserving `khanhduy.web.app`'s exact visual card styling, 4-layer architecture pills, and click-to-open `ProjectModal`).
+- **Layout (Approved in v2):** Concise editorial showcase cards (3 featured 2-column rows for **GreenTech**, **Morphix** with live `MorphixSimulator`, and **Blur** with `BlurVideo`, followed by a compact 2-column row pairing **Neuro Ecommerce API** and **Coral DSP**). Each card displays only crisp low-text essentials (`organization · year`, Title, category, 1-sentence summary, 1-line highlight, compact stack pills, CTA buttons); the full adaptive 4-layer architecture grid (`layers`), Challenge, Architecture, and Outcomes live inside **`ProjectModal`** on click (`data-cursor-label="Xem dự án"`).
 - **Adaptive 4-Slot Architecture Breakdown per card (`[Agent call]`):** Instead of forcing rigid `Product / Frontend / Backend / Infra & AI` labels onto native or backend-only software (which would cause awkward `N/A` cells), every project defines a typed 4-item `layers: readonly [{ label: string; value: string }, { label: string; value: string }, { label: string; value: string }, { label: string; value: string }]` tuple tailored accurately to that project (preserving visual 4-cell symmetry and strict `AssertExact` VI/EN compile-time checks). Where a project has no numerical benchmark (e.g., GreenTech, Neuro Ecommerce API), `ProjectModal` presents verified qualitative outcomes and engineering quality notes without inventing numbers.
   1. **GreenTech Solution (`gtsol.vn`)** — *Freelance · Website Doanh nghiệp Điện mặt trời* (`2025 – 2026`, Khách hàng: GreenTech Solution, Vai trò: Freelance Full-stack Developer — làm trọn gói).
      - Layers: `Phạm vi` (Trọn gói 1 người · Mockup → Production) · `Frontend` (Next.js · Tailwind CSS · Responsive) · `Đa ngôn ngữ` (Song ngữ VI / EN · 6 tuyến trang chính) · `Triển khai` (Live production · `gtsol.vn`).
@@ -218,12 +231,11 @@ Redesign Pham Van Sy's (`neuro`, `neuro.io.vn`) portfolio to project the image o
 #### `05.` Trao đổi nhanh — FAQ (`#trao-doi-nhanh`)
 - **Heading:** `05. Trao đổi nhanh`
 - **Subtitle:** `Một vài câu hỏi thường gặp từ khách hàng và đối tác trước khi bắt đầu một dự án phần mềm.`
-- **5 Accordion Items (pure Freelance Dev perspective, zero BA):**
-  1. **Bạn thường nhận triển khai những loại dự án Freelance nào?** (Website doanh nghiệp song ngữ chuẩn SEO, MVP sản phẩm web, Backend/API chịu tải, tích hợp AI/Chatbot/NLP, hoặc đóng gói & triển khai Docker/AWS.)
-  2. **Quy trình làm việc, báo giá và theo dõi tiến độ diễn ra ra sao?** (Chốt phạm vi & kiến trúc trước → chia mốc thanh toán theo milestone → demo bản chạy thật mỗi tuần để nghiệm thu từng phần.)
-  3. **Sau khi hoàn thành, khách hàng có nhận toàn bộ mã nguồn và tài liệu không?** (Có — bàn giao 100% source code qua Git, hướng dẫn triển khai Docker/môi trường production và tài liệu vận hành để đội nội bộ tiếp quản dễ dàng.)
-  4. **Bạn làm việc độc lập hay có thể phối hợp cùng đội ngũ kỹ thuật của doanh nghiệp?** (Linh hoạt cả hai: có thể tự đảm nhận trọn gói như dự án GreenTech `gtsol.vn`, hoặc tham gia như một kỹ sư Backend/AI/DevOps phối hợp cùng team sẵn có qua Git, PR review và CI/CD.)
-  5. **Chính sách hỗ trợ và bảo hành sau khi sản phẩm chạy thật (go-live)?** (Cam kết đồng hành xử lý lỗi phát sinh sau bàn giao và hỗ trợ nâng cấp tính năng khi sản phẩm mở rộng người dùng.)
+- **4 Accordion Items (concise 1–2 sentence answers, zero BA, matching `khanhduy.web.app` density):**
+  1. **Bạn nhận triển khai những loại dự án Freelance nào?** (Website doanh nghiệp song ngữ, MVP sản phẩm web, Backend/API chịu tải, tích hợp AI/NLP và triển khai Docker/AWS.)
+  2. **Quy trình làm việc và theo dõi tiến độ ra sao?** (Chốt phạm vi & kiến trúc trước khi code, sau đó demo bản chạy thật mỗi tuần để khách nghiệm thu từng mốc.)
+  3. **Khách hàng có nhận toàn bộ mã nguồn sau khi bàn giao?** (Có — bàn giao 100% Git repository, cấu hình triển khai và tài liệu vận hành đầy đủ.)
+  4. **Bạn làm độc lập hay có thể phối hợp cùng team sẵn có?** (Linh hoạt cả hai: tự làm trọn gói như GreenTech `gtsol.vn` hoặc tham gia làm kỹ sư Backend/AI/DevOps cùng đội nội bộ.)
 
 #### `06.` Liên hệ hợp tác (`#lien-he`)
 - **Heading:** `06. Liên hệ hợp tác`
@@ -265,7 +277,7 @@ Redesign Pham Van Sy's (`neuro`, `neuro.io.vn`) portfolio to project the image o
   - `app/i18n/LanguageContext.tsx`: Default to `"vi"`, preserve `localStorage` key `"portfolio-language"`.
   - `app/i18n/translations.ts`: Complete structured VI/EN content dictionary with compile-time `AssertExact` symmetry preserved.
   - `app/components/MorphixSimulator.tsx` & `app/components/BlurVideo.tsx`: Restyled cleanly to match `#FAFAFA`/`#111114` surfaces and `#2563EB` blue accent in both light and dark modes.
-  - New modular components under `app/components/`: `ThemeContext.tsx`, `Navigation.tsx`, `HeroSection.tsx`, `MarqueeStrip.tsx`, `ExpertiseSection.tsx`, `ProjectsSection.tsx`, `ProjectModal.tsx`, `TechEcosystemSection.tsx`, `JourneySection.tsx`, `FaqSection.tsx`, `ContactSection.tsx`, `CvModal.tsx`, `TiltCard.tsx`, `ScrollToTopButton.tsx`, `Footer.tsx`.
+  - New modular components under `app/components/`: `ThemeContext.tsx`, `motion/MotionPrimitives.tsx`, `motion/CustomCursor.tsx`, `Navigation.tsx`, `HeroSection.tsx`, `MarqueeStrip.tsx`, `ExpertiseSection.tsx`, `ProjectsSection.tsx`, `ProjectModal.tsx`, `TechEcosystemSection.tsx`, `JourneySection.tsx`, `FaqSection.tsx`, `ContactSection.tsx`, `CvModal.tsx`, `ScrollToTopButton.tsx`, `Footer.tsx`.
 - **Untouched preserved files:**
   - `app/api/download-cv/route.ts`
   - `public/ads.txt`, `public/cv.pdf`, `public/profile.webp`, `public/Blur_Demo.*`, `public/logos/*`, certificates PDFs.
@@ -279,7 +291,7 @@ The following implementation details were settled cleanly without blocking the u
 2. **Direct Phone & Zalo (`0978 275 054`) displayed in Contact** (taken from `public/cv.pdf`) alongside the Formspree brief form; easy to hide if privacy is preferred.
 3. **Project Showcase (`02`) uses clean vertical editorial cards + Project Modal** rather than scroll-hijacked horizontal pinning, ensuring smooth interaction with `MorphixSimulator` and `BlurVideo` on desktop and mobile.
 4. **Adaptive 4-slot architecture layers per project (`layers` tuple of 4 `{ label, value }` pairs)** instead of fixed `Product / Frontend / Backend / Infra & AI`, keeping visual 4-cell symmetry without awkward `N/A` entries or invented benchmarks on native/backend-only projects.
-5. **No invasive custom cursor dot/ring** replacing the native pointer; subtle 3D tilt + spotlight hover effects on cards are kept instead.
+5. **Custom desktop mouse cursor (`CustomCursor`)** matching `khanhduy.web.app` (ambient radial spotlight, canvas ribbon trail + click sparks, expanding click ripple, magnetic snap/reticle/text ring, `data-cursor-label` pill, 6px precision dot) — explicitly requested by user, gated strictly to `(hover: hover) and (pointer: fine)` and disabled under `prefers-reduced-motion`.
 6. **Verified-only social grid (4 cards: Zalo, GitHub, LinkedIn, Morphix)** — no fabricated Facebook/Instagram/YouTube links.
 
 ---
