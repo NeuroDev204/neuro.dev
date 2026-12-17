@@ -129,8 +129,8 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                 </div>
 
                 <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-12">
-                    {t.hero.metrics.map((m) => (
-                        <StaggerItem key={m.label} preset="scalePop">
+                    {t.hero.metrics.map((m, idx) => (
+                        <StaggerItem key={idx} preset="scalePop">
                             <div className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 sm:p-5 transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50">
                                 <div className="font-display text-2xl sm:text-[26px] font-extrabold text-zinc-950 dark:text-zinc-50">
                                     <CountUpValue value={m.value} />
