@@ -190,16 +190,34 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
     const renderCard = (proj: (typeof t.projects.items)[number], isHorizontal: boolean): React.JSX.Element => (
         <article
             key={proj.id}
-            className={`grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-6 transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50 ${
-                isHorizontal ? "w-[82vw] max-w-[880px] shrink-0 h-full" : ""
+            className={`grid grid-cols-1 lg:grid-cols-[1.04fr_0.96fr] items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50 ${
+                isHorizontal
+                    ? "w-[74vw] max-w-[740px] xl:max-w-[780px] gap-4 xl:gap-5 p-4 xl:p-5 shrink-0 h-full"
+                    : "gap-6 p-6"
             }`}
         >
-            <div className="space-y-3">
-                <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{proj.meta}</div>
-                <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-zinc-50">{proj.title}</h3>
+            <div className={isHorizontal ? "space-y-2 xl:space-y-2.5" : "space-y-3"}>
+                <div className="font-mono text-[11px] xl:text-xs text-zinc-500 dark:text-zinc-400">{proj.meta}</div>
+                <h3
+                    className={`font-display font-bold text-zinc-950 dark:text-zinc-50 ${
+                        isHorizontal ? "text-lg xl:text-[19px] leading-snug" : "text-xl"
+                    }`}
+                >
+                    {proj.title}
+                </h3>
                 <div className="text-xs font-semibold text-[#7C5CBF] dark:text-[#A78BFA]">{proj.category}</div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{proj.summary}</p>
-                <div className="text-[13px] text-zinc-800 dark:text-zinc-200 pl-3 py-2 border-l-2 border-[#7C5CBF] dark:border-[#A78BFA] bg-[#FAFAFA] dark:bg-[#09090B] rounded-r-lg">
+                <p
+                    className={`text-zinc-600 dark:text-zinc-400 leading-relaxed ${
+                        isHorizontal ? "text-[13px] xl:text-sm line-clamp-2" : "text-sm"
+                    }`}
+                >
+                    {proj.summary}
+                </p>
+                <div
+                    className={`text-zinc-800 dark:text-zinc-200 pl-3 py-1.5 border-l-2 border-[#7C5CBF] dark:border-[#A78BFA] bg-[#FAFAFA] dark:bg-[#09090B] rounded-r-lg ${
+                        isHorizontal ? "text-xs xl:text-[12.5px] line-clamp-2" : "text-[13px] py-2"
+                    }`}
+                >
                     <strong>{t.projects.highlightPrefix}</strong> {proj.highlight}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -212,7 +230,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                         </span>
                     ))}
                 </div>
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 pt-0.5">
                     <button
                         type="button"
                         onClick={() => onSelectProject(proj.id)}
@@ -276,11 +294,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
         );
     }
 
+    const topRowItems = t.projects.items.filter((_, idx) => idx % 2 === 0);
+    const bottomRowItems = t.projects.items.filter((_, idx) => idx % 2 === 1);
+
     return (
         <section
             id="du-an"
             ref={containerRef}
-            className="relative scroll-mt-16 lg:h-[340vh] border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
+            className="relative scroll-mt-16 lg:h-[240vh] border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
         >
             {/* Mobile / Tablet vertical stack */}
             <div className="lg:hidden py-16 max-w-6xl mx-auto px-6">
@@ -300,17 +321,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 </div>
             </div>
 
-            {/* Desktop sticky horizontal scroll */}
-            <div className="hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden">
-                <div className="max-w-6xl w-full mx-auto px-6 mb-6 flex items-end justify-between gap-4">
+            {/* Desktop sticky 2-row staggered horizontal scroll */}
+            <div className="hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden py-4">
+                <div className="max-w-6xl w-full mx-auto px-6 mb-4 xl:mb-5 flex items-end justify-between gap-4">
                     <div>
                         <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1">
                             {t.projects.eyebrow}
                         </span>
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                        <h2 className="font-display text-2xl xl:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                             {t.projects.title}
                         </h2>
-                        <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                             {t.projects.subtitle}
                         </p>
                     </div>
@@ -323,9 +344,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 <motion.div
                     ref={trackRef}
                     style={{ x }}
-                    className="flex items-stretch gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12 will-change-transform"
+                    className="flex flex-col gap-4 xl:gap-5 w-max will-change-transform"
                 >
-                    {t.projects.items.map((proj) => renderCard(proj, true))}
+                    <div className="flex items-stretch gap-5 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] pr-12">
+                        {topRowItems.map((proj) => renderCard(proj, true))}
+                    </div>
+                    <div className="flex items-stretch gap-5 pl-[max(8.5rem,calc((100vw-72rem)/2+8.5rem))] pr-12">
+                        {bottomRowItems.map((proj) => renderCard(proj, true))}
+                    </div>
                 </motion.div>
             </div>
         </section>
