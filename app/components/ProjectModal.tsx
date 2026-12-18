@@ -15,7 +15,7 @@ interface ProjectModalProps {
 }
 
 const PROJECT_PREVIEW_SRC: Record<Exclude<ProjectId, "coral">, string> = {
-    "social-heartbeat": "/social-heartbeat-preview.webp",
+    "social-heartbeat": "/social-heartbeat-preview.png",
     greentech: "/greentech-preview.png",
     morphix: "/morphix-preview.png",
     blur: "/blur-demo-poster.webp",
@@ -113,6 +113,7 @@ export function ProjectModal({
                                             src={previewSrc}
                                             alt={project.title}
                                             fill
+                                            unoptimized={project.id === "social-heartbeat"}
                                             sizes="(max-width: 768px) 100vw, 720px"
                                             className="object-cover object-top"
                                         />

@@ -138,9 +138,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                         </div>
                         <div className="relative aspect-[16/10] w-full bg-[#F4F7FA]">
                             <Image
-                                src="/social-heartbeat-preview.webp"
+                                src="/social-heartbeat-preview.png"
                                 alt="Social Heartbeat Dashboard"
                                 fill
+                                unoptimized
                                 sizes="(max-width: 1024px) 100vw, 440px"
                                 className="object-cover object-top"
                             />

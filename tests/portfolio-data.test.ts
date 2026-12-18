@@ -59,14 +59,15 @@ test("translations satisfy project, journey, FAQ, contact, and zero-BA invariant
 });
 
 test("social-heartbeat uses full-bleed 16:10 dashboard preview asset in card and modal", () => {
-    const publicAsset = path.resolve("public/social-heartbeat-preview.webp");
+    const publicAsset = path.resolve("public/social-heartbeat-preview.png");
     assert.equal(fs.existsSync(publicAsset), true);
 
     const cardSource = fs.readFileSync(path.resolve("app/components/ProjectsSection.tsx"), "utf8");
     const modalSource = fs.readFileSync(path.resolve("app/components/ProjectModal.tsx"), "utf8");
 
-    assert.match(cardSource, /case "social-heartbeat":[\s\S]*?src="\/social-heartbeat-preview\.webp"[\s\S]*?object-cover/);
-    assert.match(modalSource, /"social-heartbeat": "\/social-heartbeat-preview\.webp"/);
+    assert.match(cardSource, /case "social-heartbeat":[\s\S]*?src="\/social-heartbeat-preview\.png"[\s\S]*?unoptimized[\s\S]*?object-cover/);
+    assert.match(modalSource, /"social-heartbeat": "\/social-heartbeat-preview\.png"/);
     assert.match(modalSource, /project\.id === "social-heartbeat" \? "aspect-\[16\/10\]" : "aspect-\[16\/8\.5\]"/);
+    assert.match(modalSource, /unoptimized=\{project\.id === "social-heartbeat"\}/);
     assert.match(modalSource, /className="object-cover object-top"/);
 });
