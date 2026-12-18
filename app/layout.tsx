@@ -8,6 +8,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
+  preload: false,
 });
 
 const beVietnam = Be_Vietnam_Pro({
@@ -15,6 +16,7 @@ const beVietnam = Be_Vietnam_Pro({
   weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -22,6 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 const description =

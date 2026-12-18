@@ -118,7 +118,8 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                                         src="/profile.webp"
                                         alt={t.hero.photoAlt}
                                         fill
-                                        priority
+                                        loading="eager"
+                                        fetchPriority="high"
                                         sizes="(max-width: 1024px) 100vw, 420px"
                                         className="object-cover object-top"
                                     />
