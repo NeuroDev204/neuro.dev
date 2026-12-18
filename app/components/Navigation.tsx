@@ -48,19 +48,19 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
 
     return (
         <header className="sticky top-0 z-40 h-16 bg-white/85 dark:bg-[#111114]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300 no-print">
-            <div className="max-w-6xl mx-auto px-6 h-full flex items-center justify-between gap-4">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-4">
                 <a
                     href="#gioi-thieu"
-                    className="inline-flex items-center gap-2.5 font-display font-bold text-[15px] text-zinc-950 dark:text-zinc-50 shrink-0"
+                    className="inline-flex items-center gap-2 sm:gap-2.5 font-display font-bold text-sm sm:text-[15px] text-zinc-950 dark:text-zinc-50 min-w-0"
                 >
                     <Image
                         src="/neuro-icon.webp"
                         alt={t.nav.brandNick}
                         width={28}
                         height={28}
-                        className="w-7 h-7 rounded-md border border-zinc-200 dark:border-zinc-800 object-cover"
+                        className="w-7 h-7 rounded-md border border-zinc-200 dark:border-zinc-800 object-cover shrink-0"
                     />
-                    <span>{t.nav.brandName}</span>
+                    <span className="truncate">{t.nav.brandName}</span>
                 </a>
 
                 <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
@@ -82,7 +82,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                     })}
                 </nav>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <div
                         className="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-zinc-900 p-0.5 text-[11.5px] font-mono font-medium"
                         role="group"
@@ -156,7 +156,7 @@ export function Navigation({ onOpenCv }: NavigationProps): React.JSX.Element {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                        className="md:hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-6 py-4 space-y-2"
+                        className="md:hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-4 sm:px-6 py-4 space-y-2"
                     >
                         {navItems.map((item) => (
                             <a

@@ -51,14 +51,14 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                     onClick={(e) => {
                         if (e.target === e.currentTarget) onClose();
                     }}
-                    className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-zinc-950/65 dark:bg-black/80 backdrop-blur-xs print:static print:block print:p-0 print:bg-white"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-zinc-950/65 dark:bg-black/80 backdrop-blur-xs print:static print:block print:p-0 print:bg-white"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.94, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 14 }}
                         transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                        className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#111114] p-4 sm:p-6 shadow-2xl print:max-h-none print:overflow-visible print:border-0 print:p-0 print:bg-white print:shadow-none"
+                        className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#111114] p-3 sm:p-6 shadow-2xl print:max-h-none print:overflow-visible print:border-0 print:p-0 print:bg-white print:shadow-none"
                     >
                         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800 mb-5 no-print">
                             <div>
@@ -146,7 +146,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
 
                         <div
                             style={{ transform: `scale(${zoom})`, transformOrigin: "top center" }}
-                            className="cv-print-sheet bg-white text-zinc-900 border border-zinc-200 rounded-xl p-6 sm:p-8 text-[11.5px] leading-[1.46] shadow-sm mx-auto max-w-[794px]"
+                            className="cv-print-sheet bg-white text-zinc-900 border border-zinc-200 rounded-xl p-4 sm:p-8 text-[11.5px] leading-[1.46] shadow-sm mx-auto max-w-[794px]"
                         >
                             <div className="flex flex-wrap justify-between items-start gap-3 pb-3 border-b border-zinc-200">
                                 <div>
@@ -230,7 +230,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps): React.JSX.Element {
                                 <div className="font-display text-[12.5px] font-bold text-zinc-950 pb-1 mb-2 border-b border-zinc-100">
                                     04. {previewLang === "vi" ? "Kỹ năng Kỹ thuật" : "Technical Skills"}
                                 </div>
-                                <div className="grid grid-cols-2 gap-x-5 gap-y-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-x-5 gap-y-2">
                                     {cvT.tech.pillars.map((p) => (
                                         <div key={p.id}>
                                             <div className="font-bold text-zinc-950 text-[11px]">{p.title}</div>

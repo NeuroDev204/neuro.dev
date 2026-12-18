@@ -20,9 +20,9 @@ export function JourneySection({ onOpenCv }: JourneySectionProps): React.JSX.Ele
     return (
         <section
             id="hanh-trinh"
-            className="scroll-mt-16 py-20 lg:py-24 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
+            className="scroll-mt-16 py-14 sm:py-20 lg:py-24 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
         >
-            <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <BlurReveal className="flex flex-wrap items-end justify-between gap-4 mb-7">
                     <div>
                         <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">

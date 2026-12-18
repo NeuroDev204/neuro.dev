@@ -53,14 +53,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             case "greentech":
                 return (
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
-                        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
-                            <div className="flex items-center gap-1.5">
-                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                                <span className="ml-2">{t.projects.greentechPreview.windowTitle}</span>
+                        <div className="flex items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0" />
+                                <span className="ml-2 truncate">{t.projects.greentechPreview.windowTitle}</span>
                             </div>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                            <span className="text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">
                                 ● {t.projects.liveStatus}
                             </span>
                         </div>
@@ -78,14 +78,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             case "morphix":
                 return (
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
-                        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
-                            <div className="flex items-center gap-1.5">
-                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                                <span className="ml-2">morphix.neuro.io.vn</span>
+                        <div className="flex items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0" />
+                                <span className="ml-2 truncate">morphix.neuro.io.vn</span>
                             </div>
-                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">Rust · Web</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold shrink-0">Rust · Web</span>
                         </div>
                         <div className="relative aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-900">
                             <Image
@@ -101,14 +101,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             case "blur":
                 return (
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
-                        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
-                            <div className="flex items-center gap-1.5">
-                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                                <span className="ml-2">{t.projects.blurVideo.windowTitle}</span>
+                        <div className="flex items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0" />
+                                <span className="ml-2 truncate">{t.projects.blurVideo.windowTitle}</span>
                             </div>
-                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold shrink-0">
                                 {t.projects.blurVideo.latencyBadge}
                             </span>
                         </div>
@@ -190,10 +190,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
     const renderCard = (proj: (typeof t.projects.items)[number], isHorizontal: boolean): React.JSX.Element => (
         <article
             key={proj.id}
-            className={`grid grid-cols-1 lg:grid-cols-[1.04fr_0.96fr] items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50 ${
+            className={`grid grid-cols-1 items-center rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50 ${
                 isHorizontal
-                    ? "w-[74vw] max-w-[740px] xl:max-w-[780px] gap-4 xl:gap-5 p-4 xl:p-5 shrink-0 h-full"
-                    : "gap-6 p-6"
+                    ? "lg:grid-cols-[1.04fr_0.96fr] w-[74vw] max-w-[740px] xl:max-w-[780px] 2xl:max-w-[840px] gap-4 xl:gap-5 p-4 xl:p-5 shrink-0 h-full"
+                    : "gap-5 sm:gap-6 p-4 sm:p-6 h-full"
             }`}
         >
             <div className={isHorizontal ? "space-y-2 xl:space-y-2.5" : "space-y-3"}>
@@ -301,11 +301,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
         <section
             id="du-an"
             ref={containerRef}
-            className="relative scroll-mt-16 lg:h-[240vh] border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
+            className="relative scroll-mt-16 [@media(min-width:1024px)_and_(min-height:760px)]:h-[240vh] border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors duration-300"
         >
-            {/* Mobile / Tablet vertical stack */}
-            <div className="lg:hidden py-16 max-w-6xl mx-auto px-6">
-                <BlurReveal className="mb-8">
+            {/* Mobile / Tablet / Short-height laptop responsive grid */}
+            <div className="[@media(min-width:1024px)_and_(min-height:760px)]:hidden py-14 sm:py-16 lg:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+                <BlurReveal className="mb-7 sm:mb-8">
                     <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                         {t.projects.eyebrow}
                     </span>
@@ -316,13 +316,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                         {t.projects.subtitle}
                     </p>
                 </BlurReveal>
-                <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                     {t.projects.items.map((proj) => renderCard(proj, false))}
                 </div>
             </div>
 
             {/* Desktop sticky 2-row staggered horizontal scroll */}
-            <div className="hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden py-4">
+            <div className="hidden [@media(min-width:1024px)_and_(min-height:760px)]:flex sticky top-16 h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden py-4">
                 <div className="max-w-6xl w-full mx-auto px-6 mb-4 xl:mb-5 flex items-end justify-between gap-4">
                     <div>
                         <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1">

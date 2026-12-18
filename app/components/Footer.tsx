@@ -26,7 +26,7 @@ export function Footer({ onOpenCv }: FooterProps): React.JSX.Element {
 
     return (
         <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] transition-colors duration-300 no-print">
-            <div className="max-w-6xl mx-auto px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
                 <p className="text-center md:text-left">{t.footer.copyright}</p>
 
                 <div className="flex items-center gap-2">

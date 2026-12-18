@@ -66,23 +66,23 @@ export function ProjectModal({
                     onClick={(e) => {
                         if (e.target === e.currentTarget) onClose();
                     }}
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-zinc-950/65 dark:bg-black/75 backdrop-blur-xs no-print"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-zinc-950/65 dark:bg-black/75 backdrop-blur-xs no-print"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.94, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: 14 }}
                         transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-6 sm:p-7 shadow-2xl"
+                        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 sm:p-7 shadow-2xl"
                     >
-                        <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800 mb-5">
-                            <div>
+                        <div className="flex items-start justify-between gap-3 sm:gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800 mb-4 sm:mb-5">
+                            <div className="min-w-0">
                                 <div className="font-mono text-xs text-[#7C5CBF] dark:text-[#A78BFA] mb-1">
                                     {project.meta}
                                 </div>
                                 <h3
                                     id="project-modal-title"
-                                    className="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50"
+                                    className="font-display text-lg sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50"
                                 >
                                     {project.title}
                                 </h3>

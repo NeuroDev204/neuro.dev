@@ -29,11 +29,11 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
     return (
         <section
             id="gioi-thieu"
-            className="scroll-mt-16 pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-zinc-200/80 dark:border-zinc-800/80"
+            className="scroll-mt-16 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20 border-b border-zinc-200/80 dark:border-zinc-800/80"
         >
-            <div className="max-w-6xl mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <div className="lg:col-span-7 space-y-5">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-5">
                         <BlurReveal immediate delay={0.04} y={16}>
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] text-xs font-medium text-zinc-600 dark:text-zinc-300">
                                 <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.15)]" />
@@ -43,7 +43,7 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
 
                         <BlurReveal immediate delay={0.08} y={20}>
                             <p className="text-sm sm:text-[15px] text-zinc-500 dark:text-zinc-400 mb-1.5">{t.hero.greeting}</p>
-                            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.08]">
+                            <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
                                 {t.hero.name}{" "}
                                 <span className="text-[#7C5CBF] dark:text-[#A78BFA]">{t.hero.nickname}</span>
                             </h1>
@@ -102,7 +102,7 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                                 ))}
                                 <a
                                     href={`mailto:${t.contact.email}`}
-                                    className="ml-1 font-mono text-xs sm:text-[13px] text-zinc-500 dark:text-zinc-400 hover:text-[#7C5CBF] dark:hover:text-[#A78BFA] transition-colors"
+                                    className="w-full sm:w-auto sm:ml-1 font-mono text-xs sm:text-[13px] text-zinc-500 dark:text-zinc-400 hover:text-[#7C5CBF] dark:hover:text-[#A78BFA] transition-colors break-all"
                                 >
                                     {t.contact.email}
                                 </a>
@@ -129,11 +129,11 @@ export function HeroSection({ onOpenCv }: HeroSectionProps): React.JSX.Element {
                     </div>
                 </div>
 
-                <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-12">
+                <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mt-8 sm:mt-12">
                     {t.hero.metrics.map((m, idx) => (
                         <StaggerItem key={idx} preset="scalePop">
-                            <div className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 sm:p-5 transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50">
-                                <div className="font-display text-2xl sm:text-[26px] font-extrabold text-zinc-950 dark:text-zinc-50">
+                            <div className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-3.5 sm:p-5 transition-colors hover:border-[#7C5CBF]/50 dark:hover:border-[#A78BFA]/50">
+                                <div className="font-display text-xl sm:text-[26px] font-extrabold text-zinc-950 dark:text-zinc-50">
                                     <CountUpValue value={m.value} />
                                 </div>
                                 <div className="text-xs sm:text-[13px] font-semibold text-[#7C5CBF] dark:text-[#A78BFA] mt-0.5">

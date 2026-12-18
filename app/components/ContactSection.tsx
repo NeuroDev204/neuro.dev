@@ -87,9 +87,9 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
     return (
         <section
             id="lien-he"
-            className="scroll-mt-16 py-20 lg:py-24 transition-colors duration-300"
+            className="scroll-mt-16 py-14 sm:py-20 lg:py-24 transition-colors duration-300"
         >
-            <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <BlurReveal className="mb-9">
                     <span className="font-mono text-xs font-medium text-[#7C5CBF] dark:text-[#A78BFA] block mb-1.5">
                         {contact.eyebrow}
@@ -315,25 +315,25 @@ export function ContactSection({ onOpenCv }: ContactSectionProps): React.JSX.Ele
 
                 <AnimatedDivider className="my-10" />
 
-                <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <StaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                     {contact.socials.map((social) => {
                         const spotlight =
                             isDark && social.id === "github"
                                 ? "rgba(244, 244, 245, 0.12)"
                                 : `${social.color}${isDark ? "2E" : "1F"}`;
                         return (
-                            <StaggerItem key={social.id} preset="scalePop">
+                            <StaggerItem key={social.id} preset="scalePop" className="min-w-0">
                                 <a
                                     href={social.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     data-cursor-label={social.name}
-                                    className="group block h-full rounded-xl"
+                                    className="group block h-full rounded-xl min-w-0"
                                 >
                                     <TiltCard
                                         maxTilt={6}
                                         spotlightColor={spotlight}
-                                        className="h-full rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 transition-colors group-hover:border-[#7C5CBF]/50 dark:group-hover:border-[#A78BFA]/50"
+                                        className="h-full min-w-0 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#111114] p-3.5 sm:p-4 transition-colors group-hover:border-[#7C5CBF]/50 dark:group-hover:border-[#A78BFA]/50"
                                     >
                                         <div className="flex items-center justify-between mb-3">
                                             <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#FAFAFA] dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
