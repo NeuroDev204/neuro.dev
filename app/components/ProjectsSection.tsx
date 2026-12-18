@@ -127,14 +127,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
             case "social-heartbeat":
                 return (
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
-                        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
-                            <div className="flex items-center gap-1.5">
-                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                                <span className="ml-2">social-heartbeat · event-driven</span>
+                        <div className="flex items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0" />
+                                <span className="ml-2 truncate">social-heartbeat · event-driven</span>
                             </div>
-                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">RabbitMQ</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold shrink-0">RabbitMQ</span>
                         </div>
                         <div className="relative aspect-[16/10] w-full bg-[#F4F7FA]">
                             <Image
@@ -142,7 +142,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                                 alt="Social Heartbeat Dashboard"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 440px"
-                                className="object-contain"
+                                className="object-cover object-top"
                             />
                         </div>
                     </div>

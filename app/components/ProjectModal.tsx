@@ -14,7 +14,7 @@ interface ProjectModalProps {
     onSelectProject: (id: ProjectId) => void;
 }
 
-const PROJECT_PREVIEW_SRC: Partial<Record<ProjectId, string>> = {
+const PROJECT_PREVIEW_SRC: Record<Exclude<ProjectId, "coral">, string> = {
     "social-heartbeat": "/social-heartbeat-preview.webp",
     greentech: "/greentech-preview.png",
     morphix: "/morphix-preview.png",
@@ -33,8 +33,8 @@ export function ProjectModal({
     const project = currentIndex >= 0 ? items[currentIndex] : null;
     const prevProject = currentIndex >= 0 ? items[(currentIndex - 1 + items.length) % items.length] : null;
     const nextProject = currentIndex >= 0 ? items[(currentIndex + 1) % items.length] : null;
-    const previewSrc = project ? PROJECT_PREVIEW_SRC[project.id] : undefined;
-    const isUncroppedPreview = project?.id === "social-heartbeat";
+    const previewSrc =
+        project && project.id !== "coral" ? PROJECT_PREVIEW_SRC[project.id] : undefined;
 
     useEffect(() => {
         if (!project) return;
@@ -105,16 +105,16 @@ export function ProjectModal({
                                 </div>
                                 {previewSrc ? (
                                     <div
-                                        className={`relative aspect-[16/8.5] w-full ${
-                                            isUncroppedPreview ? "bg-[#F4F7FA]" : "bg-zinc-100 dark:bg-zinc-900"
-                                        }`}
+                                        className={`relative ${
+                                            project.id === "social-heartbeat" ? "aspect-[16/10]" : "aspect-[16/8.5]"
+                                        } w-full bg-zinc-100 dark:bg-zinc-900`}
                                     >
                                         <Image
                                             src={previewSrc}
                                             alt={project.title}
                                             fill
                                             sizes="(max-width: 768px) 100vw, 720px"
-                                            className={isUncroppedPreview ? "object-contain" : "object-cover object-top"}
+                                            className="object-cover object-top"
                                         />
                                     </div>
                                 ) : (
