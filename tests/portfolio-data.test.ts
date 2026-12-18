@@ -71,3 +71,15 @@ test("social-heartbeat uses full-bleed 16:10 dashboard preview asset in card and
     assert.match(modalSource, /unoptimized=\{project\.id === "social-heartbeat"\}/);
     assert.match(modalSource, /className="object-cover object-top"/);
 });
+
+test("OpenGraph metadata includes canonical og:url and 1200x630 PNG og-image", () => {
+    const ogAsset = path.resolve("public/og-image.png");
+    const robots = path.resolve("public/robots.txt");
+    assert.equal(fs.existsSync(ogAsset), true);
+    assert.equal(fs.existsSync(robots), true);
+
+    const layoutSource = fs.readFileSync(path.resolve("app/layout.tsx"), "utf8");
+    assert.match(layoutSource, /url:\s*"https:\/\/neuro\.io\.vn\/"/);
+    assert.match(layoutSource, /url:\s*"\/og-image\.png"/);
+    assert.match(layoutSource, /type:\s*"image\/png"/);
+});

@@ -29,6 +29,9 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://neuro.io.vn"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI · Freelance Full-stack",
   description,
   icons: {
@@ -52,17 +55,27 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Pham Van Sy", url: "https://github.com/NeuroDev204" }],
   openGraph: {
+    url: "https://neuro.io.vn/",
+    siteName: "Phạm Văn Sỹ (neuro)",
     title: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI · Freelance Full-stack",
     description,
     type: "website",
     locale: "vi_VN",
-    images: [{ url: "/profile.webp", width: 1000, height: 934, alt: "Phạm Văn Sỹ" }],
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Phạm Văn Sỹ (neuro) — Kỹ sư Phần mềm & AI · Freelance Full-stack",
     description,
-    images: ["/profile.webp"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
