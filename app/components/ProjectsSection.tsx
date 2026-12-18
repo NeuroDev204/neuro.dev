@@ -128,26 +128,22 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                 return (
                     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#FAFAFA] dark:bg-[#09090B] overflow-hidden">
                         <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 px-3.5 py-2 font-mono text-[11px] text-zinc-500">
-                            <span>social-heartbeat · event-driven</span>
+                            <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                                <span className="ml-2">social-heartbeat · event-driven</span>
+                            </div>
                             <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">RabbitMQ</span>
                         </div>
-                        <div className="p-4 flex flex-col justify-center gap-2 font-mono text-[11.5px] aspect-[16/10] w-full">
-                            <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
-                                <span className="text-zinc-700 dark:text-zinc-300">profiles/&lt;org&gt;/</span>
-                                <span className="text-[#7C5CBF] dark:text-[#A78BFA]">Ingestion</span>
-                            </div>
-                            <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
-                                <span className="text-zinc-700 dark:text-zinc-300">NLP · AI Analysis</span>
-                                <span className="text-[#7C5CBF] dark:text-[#A78BFA]">RabbitMQ</span>
-                            </div>
-                            <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
-                                <span className="text-zinc-700 dark:text-zinc-300">ClickHouse · PostgreSQL</span>
-                                <span className="text-zinc-500">Storage</span>
-                            </div>
-                            <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2 flex justify-between">
-                                <span className="text-zinc-700 dark:text-zinc-300">Prometheus · Loki</span>
-                                <span className="text-emerald-600 dark:text-emerald-400">Grafana</span>
-                            </div>
+                        <div className="relative aspect-[16/10] w-full bg-[#F4F7FA]">
+                            <Image
+                                src="/social-heartbeat-preview.webp"
+                                alt="Social Heartbeat Dashboard"
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 440px"
+                                className="object-contain"
+                            />
                         </div>
                     </div>
                 );

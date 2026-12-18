@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { parseStoredTheme, parseStoredLanguage } from "../app/lib/storageParsers.ts";
 import { translations } from "../app/i18n/translations.ts";
 
@@ -54,4 +56,17 @@ test("translations satisfy project, journey, FAQ, contact, and zero-BA invariant
         /khánh duy|khanhduy|business analy|technical ba|\bsrs\b|\bbpmn\b/i.test(serialized),
         false,
     );
+});
+
+test("social-heartbeat uses uncropped dashboard preview asset in card and modal", () => {
+    const publicAsset = path.resolve("public/social-heartbeat-preview.webp");
+    assert.equal(fs.existsSync(publicAsset), true);
+
+    const cardSource = fs.readFileSync(path.resolve("app/components/ProjectsSection.tsx"), "utf8");
+    const modalSource = fs.readFileSync(path.resolve("app/components/ProjectModal.tsx"), "utf8");
+
+    assert.match(cardSource, /src="\/social-heartbeat-preview\.webp"/);
+    assert.match(cardSource, /social-heartbeat[\s\S]*object-contain/);
+    assert.match(modalSource, /\/social-heartbeat-preview\.webp/);
+    assert.match(modalSource, /object-contain/);
 });

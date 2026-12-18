@@ -14,6 +14,14 @@ interface ProjectModalProps {
     onSelectProject: (id: ProjectId) => void;
 }
 
+const PROJECT_PREVIEW_SRC: Partial<Record<ProjectId, string>> = {
+    "social-heartbeat": "/social-heartbeat-preview.webp",
+    greentech: "/greentech-preview.png",
+    morphix: "/morphix-preview.png",
+    blur: "/blur-demo-poster.webp",
+    ecommerce: "/ecommerce.jpg",
+};
+
 export function ProjectModal({
     projectId,
     onClose,
@@ -25,6 +33,8 @@ export function ProjectModal({
     const project = currentIndex >= 0 ? items[currentIndex] : null;
     const prevProject = currentIndex >= 0 ? items[(currentIndex - 1 + items.length) % items.length] : null;
     const nextProject = currentIndex >= 0 ? items[(currentIndex + 1) % items.length] : null;
+    const previewSrc = project ? PROJECT_PREVIEW_SRC[project.id] : undefined;
+    const isUncroppedPreview = project?.id === "social-heartbeat";
 
     useEffect(() => {
         if (!project) return;
@@ -93,49 +103,26 @@ export function ProjectModal({
                                     <span>{project.title}</span>
                                     <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold">{project.category}</span>
                                 </div>
-                                {project.id === "greentech" || project.id === "morphix" || project.id === "blur" || project.id === "ecommerce" ? (
-                                    <div className="relative aspect-[16/8.5] w-full bg-zinc-100 dark:bg-zinc-900">
+                                {previewSrc ? (
+                                    <div
+                                        className={`relative aspect-[16/8.5] w-full ${
+                                            isUncroppedPreview ? "bg-[#F4F7FA]" : "bg-zinc-100 dark:bg-zinc-900"
+                                        }`}
+                                    >
                                         <Image
-                                            src={
-                                                project.id === "greentech"
-                                                    ? "/greentech-preview.png"
-                                                    : project.id === "morphix"
-                                                      ? "/morphix-preview.png"
-                                                      : project.id === "blur"
-                                                        ? "/blur-demo-poster.webp"
-                                                        : "/ecommerce.jpg"
-                                            }
+                                            src={previewSrc}
                                             alt={project.title}
                                             fill
                                             sizes="(max-width: 768px) 100vw, 720px"
-                                            className="object-cover object-top"
+                                            className={isUncroppedPreview ? "object-contain" : "object-cover object-top"}
                                         />
                                     </div>
-                                ) : project.id === "coral" ? (
+                                ) : (
                                     <div className="p-6 flex flex-col items-center justify-center text-center gap-2.5">
                                         <Image src="/logos/coral.svg" alt="Coral DSP" width={48} height={48} className="w-12 h-12" />
                                         <strong className="text-sm text-zinc-950 dark:text-zinc-50">
                                             PipeWire / PulseAudio Virtual Sink · C++ &amp; JUCE
                                         </strong>
-                                    </div>
-                                ) : (
-                                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11.5px]">
-                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
-                                            <div className="text-[#7C5CBF] dark:text-[#A78BFA]">profiles/&lt;org&gt;/</div>
-                                            <div className="text-zinc-500 mt-0.5">Ingestion</div>
-                                        </div>
-                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
-                                            <div className="text-[#7C5CBF] dark:text-[#A78BFA]">RabbitMQ</div>
-                                            <div className="text-zinc-500 mt-0.5">Event Bus</div>
-                                        </div>
-                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
-                                            <div className="text-zinc-900 dark:text-zinc-100">ClickHouse · PG</div>
-                                            <div className="text-zinc-500 mt-0.5">Analytics DB</div>
-                                        </div>
-                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-3 py-2">
-                                            <div className="text-emerald-600 dark:text-emerald-400">Grafana</div>
-                                            <div className="text-zinc-500 mt-0.5">Prometheus · Loki</div>
-                                        </div>
                                     </div>
                                 )}
                             </div>
