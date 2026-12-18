@@ -132,9 +132,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps): Reac
                                 <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 shrink-0" />
                                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0" />
                                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0" />
-                                <span className="ml-2 truncate">social-heartbeat · 6 services</span>
+                                <span className="ml-2 truncate">social-heartbeat</span>
                             </div>
-                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold shrink-0">RabbitMQ · ClickHouse</span>
+                            <span className="text-[#7C5CBF] dark:text-[#A78BFA] font-semibold shrink-0">6 services · RabbitMQ</span>
                         </div>
                         <div className="relative aspect-[16/10] w-full bg-[#F4F7FA]">
                             <Image
